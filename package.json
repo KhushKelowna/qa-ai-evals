@@ -16,7 +16,9 @@
     "sources:sync": "tsx scripts/sync-sources.ts",
     "ask": "tsx scripts/ask.ts",
     "eval:retrieval": "tsx scripts/eval-retrieval.ts",
-    "eval:answers": "tsx scripts/eval-answers.ts"
+    "eval:answers": "tsx scripts/eval-answers.ts",
+    "judge:agreement": "tsx scripts/judge-agreement.ts",
+    "judge:import": "tsx scripts/import-labels.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
