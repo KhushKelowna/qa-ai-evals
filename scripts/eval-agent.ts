@@ -91,6 +91,7 @@ for (const r of results) {
 
 if (mode === "--update") {
   if (only) throw new Error("Don't move the baseline from a subset (EVAL_ONLY is set)");
+  if (summary.runErrors > 0) throw new Error(`Not moving the baseline: ${summary.runErrors} runs failed before the agent could act (REQ-AGT-005)`);
   await writeFile(BASELINE, `${JSON.stringify(summary, null, 2)}\n`);
   console.log("Baseline updated.");
 } else if (mode === "--check") {

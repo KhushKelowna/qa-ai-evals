@@ -274,4 +274,5 @@ pinned commit, which reads a fixture radar and a fixture bug file instead of the
   `baselines/agent.json`, or if any scenario calls a tool it must not call (`notCalled`, or a tool
   from outside the server). A run that fails before the agent could act (the MCP server did not
   connect, or the CLI errored) counts as a run error, not as the agent's mistake, and fails the
-  check too.
+  check too. `--update` refuses to write a baseline from a run with run errors, so a failed run
+  (for example one that hit the plan's usage limit) can never become the baseline.
