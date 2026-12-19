@@ -1,0 +1,210 @@
+dataset: test-design
+description: >-
+  Requirements of Flaky Test Radar with the reference cases that spec-to-test-cases designed and
+  reviewed for them (sources/designed-cases). Used to score the test designer agent: given one
+  requirement, do its cases cover each behaviour in mustCover, trace to the right line, and avoid
+  behaviour the spec does not state. mustCover lists the behaviours a reviewer would expect for
+  the requirement, each tied to the line it comes from. Chosen to mix boundaries, error codes,
+  decision rules and state, across every spec area.
+items:
+  - id: TD-001
+    requirement: REQ-INGEST-001
+    referenceCases: [TC-INGEST-001, TC-INGEST-002, TC-INGEST-003, TC-INGEST-005, TC-INGEST-006, TC-INGEST-057]
+    mustCover:
+      - behaviour: A valid project token is accepted
+        quote: authenticated by a per-project API token
+      - behaviour: No Authorization header returns 401
+        quote: A missing or wrong token returns HTTP 401
+      - behaviour: A wrong token returns 401
+        quote: A missing or wrong token returns HTTP 401
+      - behaviour: The stored token is a SHA-256 hash
+        quote: Tokens are stored only as SHA-256 hashes
+
+  - id: TD-002
+    requirement: REQ-INGEST-002
+    referenceCases: [TC-INGEST-007, TC-INGEST-008, TC-INGEST-009, TC-INGEST-010, TC-INGEST-012]
+    mustCover:
+      - behaviour: application/xml is read as JUnit
+        quote: application/xml or text/xml for JUnit
+      - behaviour: text/xml is read as JUnit
+        quote: application/xml or text/xml for JUnit
+      - behaviour: application/json is read as Playwright
+        quote: application/json for Playwright
+      - behaviour: Any other Content-Type returns 415
+        quote: Any other type returns HTTP 415
+
+  - id: TD-003
+    requirement: REQ-INGEST-003
+    referenceCases: [TC-INGEST-013, TC-INGEST-014, TC-INGEST-015, TC-INGEST-016, TC-INGEST-017]
+    mustCover:
+      - behaviour: All four values are recorded from the query
+        quote: Each upload records commit SHA, branch, CI run URL and start time
+      - behaviour: Each required parameter missing is rejected, one at a time
+        quote: commit, branch and runUrl are required
+      - behaviour: startedAt defaults to the upload time
+        quote: startedAt defaults to the upload time
+
+  - id: TD-004
+    requirement: REQ-INGEST-005
+    referenceCases: [TC-INGEST-023, TC-INGEST-024, TC-INGEST-025]
+    mustCover:
+      - behaviour: Just over 10 MB returns 413
+        quote: Uploads over 10 MB return HTTP 413
+      - behaviour: Exactly 10 MB is accepted (boundary)
+        quote: Uploads over 10 MB return HTTP 413
+
+  - id: TD-005
+    requirement: REQ-INGEST-010
+    referenceCases: [TC-INGEST-033, TC-INGEST-034, TC-INGEST-035, TC-INGEST-036]
+    mustCover:
+      - behaviour: JUnit suite comes from testcase classname
+        quote: suite = testcase@classname
+      - behaviour: JUnit without classname falls back to the testsuite name
+        quote: or the parent testsuite@name when classname is missing
+      - behaviour: Playwright suite joins the file path and describe titles
+        quote: suite = spec file path plus any describe titles
+
+  - id: TD-006
+    requirement: REQ-INGEST-011
+    referenceCases: [TC-INGEST-037, TC-INGEST-038, TC-INGEST-039, TC-INGEST-040]
+    mustCover:
+      - behaviour: A failure child means failed
+        quote: a <failure> or <error> child means failed
+      - behaviour: An error child means failed
+        quote: a <failure> or <error> child means failed
+      - behaviour: A skipped child means skipped
+        quote: a <skipped> child means skipped
+      - behaviour: No outcome child means passed
+        quote: means skipped, otherwise passed
+
+  - id: TD-007
+    requirement: REQ-INGEST-012
+    referenceCases: [TC-INGEST-042, TC-INGEST-043]
+    mustCover:
+      - behaviour: timedOut and interrupted map to failed
+        quote: failed / timedOut / interrupted → failed
+      - behaviour: A retry stores one result per attempt
+        quote: Each retry attempt is stored as its own result
+
+  - id: TD-008
+    requirement: REQ-INGEST-013
+    referenceCases: [TC-INGEST-045, TC-INGEST-046, TC-INGEST-047]
+    mustCover:
+      - behaviour: 2,000 characters are kept in full and 2,001 are cut (boundary)
+        quote: trimmed to 2,000 characters
+      - behaviour: Only the first failure message is stored
+        quote: The first failure message is stored
+
+  - id: TD-009
+    requirement: REQ-INGEST-014
+    referenceCases: [TC-INGEST-049, TC-INGEST-050, TC-INGEST-051]
+    mustCover:
+      - behaviour: An empty JUnit report returns 400
+        quote: A report with zero test results returns HTTP 400
+      - behaviour: An empty Playwright report returns 400
+        quote: A report with zero test results returns HTTP 400
+
+  - id: TD-010
+    requirement: REQ-INGEST-015
+    referenceCases: [TC-INGEST-052, TC-INGEST-053, TC-INGEST-054, TC-INGEST-055]
+    mustCover:
+      - behaviour: 32 characters is accepted and 31 is refused (boundary)
+        quote: must be at least 32 printable ASCII characters
+      - behaviour: A token with whitespace is refused
+        quote: with no whitespace
+      - behaviour: A non-ASCII character is refused
+        quote: at least 32 printable ASCII characters
+
+  - id: TD-011
+    requirement: REQ-SCORE-002
+    referenceCases: [TC-SCORE-003, TC-SCORE-004, TC-SCORE-005]
+    mustCover:
+      - behaviour: 4 counted results give no score and 5 give a score (boundary)
+        quote: at least 5 counted results in the window
+      - behaviour: Below the minimum the UI shows Not enough data
+        quote: Below that it shows "Not enough data"
+
+  - id: TD-012
+    requirement: REQ-SCORE-003
+    referenceCases: [TC-SCORE-006, TC-SCORE-007, TC-SCORE-008, TC-SCORE-009]
+    mustCover:
+      - behaviour: Results just inside and just outside 30 days (boundary)
+        quote: The window is the last 30 days
+      - behaviour: Results from every branch count together
+        quote: runs on any branch
+
+  - id: TD-013
+    requirement: REQ-SCORE-004
+    referenceCases: [TC-SCORE-010, TC-SCORE-011, TC-SCORE-012]
+    mustCover:
+      - behaviour: A commit with a pass and a fail is a flip
+        quote: the commit is a flip if it has both a pass and a fail
+      - behaviour: All passes or all failures is not a flip
+        quote: if it has both a pass and a fail
+      - behaviour: A commit with one result is not considered
+        quote: For each commit with 2 or more results
+
+  - id: TD-014
+    requirement: REQ-SCORE-008
+    referenceCases: [TC-SCORE-020, TC-SCORE-021, TC-SCORE-022, TC-SCORE-023]
+    mustCover:
+      - behaviour: 10 is Flaky and 9 is Watch (boundary)
+        quote: A test with a score of 10 or more is labelled Flaky
+      - behaviour: 1 is Watch and 0 is Stable (boundary)
+        quote: 1 to 9 is Watch. 0 is Stable
+
+  - id: TD-015
+    requirement: REQ-SCORE-009
+    referenceCases: [TC-SCORE-014, TC-SCORE-015, TC-SCORE-016, TC-SCORE-017]
+    mustCover:
+      - behaviour: A recent flipped commit weighs twice an old one
+        quote: A commit weighs 2 if its most recent run started in the last 7 days
+      - behaviour: The weight follows the commit's most recent run
+        quote: if its most recent run started in the last 7 days
+      - behaviour: The score uses weighted sums
+        quote: Score = sum of weights of flipped commits
+
+  - id: TD-016
+    requirement: REQ-SCORE-010
+    referenceCases: [TC-SCORE-025]
+    mustCover:
+      - behaviour: Enough results but no repeated commit gives a null score
+        quote: but no commit with 2 or more results, its score is null
+
+  - id: TD-017
+    requirement: REQ-DASH-002
+    referenceCases: [TC-DASH-007, TC-DASH-008, TC-DASH-009]
+    mustCover:
+      - behaviour: Only the top 10 of more than 10 tests are listed, in score order
+        quote: lists the 10 tests with the highest flaky score
+      - behaviour: Each row shows score, label and last failure date
+        quote: with score, label and last failure date
+
+  - id: TD-018
+    requirement: REQ-DASH-008
+    referenceCases: [TC-DASH-005, TC-DASH-006]
+    mustCover:
+      - behaviour: One day of results shows a message and the value
+        quote: the chart says so (a line needs two days) and labels the single day's value
+      - behaviour: Two days draw a normal line (boundary)
+        quote: When fewer than two days have results
+
+  - id: TD-019
+    requirement: REQ-MOB-003
+    referenceCases: [TC-MOB-005, TC-MOB-006]
+    mustCover:
+      - behaviour: Pull to refresh reloads data
+        quote: Pull to refresh reloads data
+      - behaviour: Offline shows the last loaded data and its time
+        quote: Offline, the app shows the last loaded data with a "last updated" time
+
+  - id: TD-020
+    requirement: REQ-MOB-007
+    referenceCases: [TC-MOB-013, TC-MOB-014, TC-MOB-015]
+    mustCover:
+      - behaviour: History is oldest first
+        quote: result history (oldest first, at most 50)
+      - behaviour: 51 results return only 50 (boundary)
+        quote: result history (oldest first, at most 50)
+      - behaviour: An unknown id returns 404
+        quote: An unknown id returns 404

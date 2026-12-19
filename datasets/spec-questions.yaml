@@ -1,0 +1,717 @@
+dataset: spec-questions
+description: >-
+  Questions a QA engineer, QA lead or developer might ask about Flaky Test Radar, answered only from
+  its pinned specs (sources/radar-specs). Used to evaluate the "Ask the specs" RAG assistant:
+  retrieval (are the right requirements found), grounding (does the answer stay inside them) and
+  refusal (does it say so when the specs don't cover the question). Written by Claude from the
+  specs; every expected fact is backed by a verbatim quote that `npm run validate` checks.
+items:
+  # General
+  - id: RAG-001
+    question: Do I need to sign up for an account to look at the dashboard?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-GEN-001]
+    facts:
+      - No account is needed; the app works in a read-only demo mode
+      - The demo mode uses synthetic data
+    evidence:
+      - requirement: REQ-GEN-001
+        quote: usable without an account in read-only demo mode, using synthetic data
+
+  - id: RAG-002
+    question: Can the demo contain real test names from a company?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-GEN-002]
+    facts:
+      - No; all demo data is synthetic and no real company test names or data are stored
+    evidence:
+      - requirement: REQ-GEN-002
+        quote: No real company test names or data are stored
+
+  - id: RAG-003
+    question: What attribute should automation use to find buttons and other controls on the web dashboard?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-GEN-003]
+    facts:
+      - Every interactive element has a stable data-testid attribute
+    evidence:
+      - requirement: REQ-GEN-003
+        quote: Every interactive element has a stable data-testid attribute
+
+  # Ingest
+  - id: RAG-004
+    question: Which endpoint does a CI job call to upload a test report?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-001]
+    facts:
+      - POST /api/runs
+    evidence:
+      - requirement: REQ-INGEST-001
+        quote: upload a report with POST /api/runs
+
+  - id: RAG-005
+    question: How is an upload authenticated, and what happens if the token is wrong?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-001]
+    facts:
+      - A per-project API token is sent as Authorization Bearer
+      - A missing or wrong token returns HTTP 401
+    evidence:
+      - requirement: REQ-INGEST-001
+        quote: "authenticated by a per-project API token sent as Authorization: Bearer <token>"
+      - requirement: REQ-INGEST-001
+        quote: A missing or wrong token returns HTTP 401
+
+  - id: RAG-006
+    question: Does the radar store project API tokens in plain text?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-INGEST-001]
+    facts:
+      - No; tokens are stored only as SHA-256 hashes
+    evidence:
+      - requirement: REQ-INGEST-001
+        quote: Tokens are stored only as SHA-256 hashes
+
+  - id: RAG-007
+    question: Which report formats can I upload?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-002]
+    facts:
+      - JUnit XML
+      - Playwright JSON reporter output
+    evidence:
+      - requirement: REQ-INGEST-002
+        quote: "Supported formats: JUnit XML and Playwright JSON reporter output"
+
+  - id: RAG-008
+    question: I uploaded a JUnit file with Content-Type text/plain. What response should I expect?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-INGEST-002]
+    facts:
+      - HTTP 415, because only application/xml or text/xml (JUnit) and application/json (Playwright) are accepted
+    evidence:
+      - requirement: REQ-INGEST-002
+        quote: Any other type returns HTTP 415
+
+  - id: RAG-009
+    question: Which query parameters must an upload include, and which one is optional?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-003]
+    facts:
+      - commit, branch and runUrl are required
+      - startedAt is optional and defaults to the upload time
+    evidence:
+      - requirement: REQ-INGEST-003
+        quote: commit, branch and runUrl are required
+      - requirement: REQ-INGEST-003
+        quote: startedAt defaults to the upload time
+
+  - id: RAG-010
+    question: In what format is startedAt sent?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-003]
+    facts:
+      - ISO 8601
+    evidence:
+      - requirement: REQ-INGEST-003
+        quote: runUrl and startedAt (ISO 8601)
+
+  - id: RAG-011
+    question: If I upload a corrupt XML file, is anything partially saved?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-INGEST-004]
+    facts:
+      - The upload returns HTTP 400 with a message naming the problem
+      - Nothing is stored
+    evidence:
+      - requirement: REQ-INGEST-004
+        quote: return HTTP 400 with a message naming the problem. Nothing is stored
+
+  - id: RAG-012
+    question: What is the largest report I can upload?
+    kind: answerable
+    tags: [numeric]
+    requirements: [REQ-INGEST-005]
+    facts:
+      - Uploads over 10 MB are rejected with HTTP 413
+    evidence:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+
+  - id: RAG-013
+    question: Our CI job was retried and uploaded the same run twice. Will the results be counted twice?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-INGEST-006]
+    facts:
+      - No; re-uploading the same CI run (same run URL within a project) replaces the earlier results
+    evidence:
+      - requirement: REQ-INGEST-006
+        quote: same run URL within a project) replaces the earlier results instead of duplicating them
+
+  - id: RAG-014
+    question: Does the GitHub Action still upload results when the tests fail?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-007]
+    facts:
+      - Yes; the reusable GitHub Action step uploads results even when tests failed
+    evidence:
+      - requirement: REQ-INGEST-007
+        quote: uploads results after a test job, even when tests failed
+
+  - id: RAG-015
+    question: What does a successful upload return?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-008]
+    facts:
+      - HTTP 201
+      - The run ID
+      - Counts of passed, failed and skipped results
+    evidence:
+      - requirement: REQ-INGEST-008
+        quote: returns HTTP 201 with the run ID and counts of passed, failed and skipped results
+
+  - id: RAG-016
+    question: How is a JUnit test identified when its testcase element has no classname?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-INGEST-010]
+    facts:
+      - The suite falls back to the parent testsuite name
+      - The name is the testcase name
+    evidence:
+      - requirement: REQ-INGEST-010
+        quote: or the parent testsuite@name when classname is missing
+
+  - id: RAG-017
+    question: How is the suite name built for a Playwright test inside nested describe blocks?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-010]
+    facts:
+      - The spec file path plus the describe titles, joined by ›
+    evidence:
+      - requirement: REQ-INGEST-010
+        quote: suite = spec file path plus any describe titles joined by
+
+  - id: RAG-018
+    question: A JUnit testcase has an <error> child rather than a <failure>. Is it counted as failed?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-INGEST-011]
+    facts:
+      - Yes; a failure or error child means failed
+    evidence:
+      - requirement: REQ-INGEST-011
+        quote: a <failure> or <error> child means failed
+
+  - id: RAG-019
+    question: How is a Playwright test that timed out recorded?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-012]
+    facts:
+      - As failed (failed, timedOut and interrupted all map to failed)
+    evidence:
+      - requirement: REQ-INGEST-012
+        quote: failed / timedOut / interrupted → failed
+
+  - id: RAG-020
+    question: A Playwright test failed, then passed on retry. How many results are stored, and why?
+    kind: answerable
+    tags: [multi-hop]
+    requirements: [REQ-INGEST-012]
+    facts:
+      - Two results; each retry attempt is stored as its own result
+      - Because failing then passing on retry is exactly the flakiness the product measures
+    evidence:
+      - requirement: REQ-INGEST-012
+        quote: Each retry attempt is stored as its own result
+      - requirement: REQ-INGEST-012
+        quote: a test that fails then passes on retry is exactly the flakiness this product measures
+
+  - id: RAG-021
+    question: How long can a stored failure message be?
+    kind: answerable
+    tags: [numeric]
+    requirements: [REQ-INGEST-013]
+    facts:
+      - The first failure message is stored, trimmed to 2,000 characters
+    evidence:
+      - requirement: REQ-INGEST-013
+        quote: The first failure message is stored, trimmed to 2,000 characters
+
+  - id: RAG-022
+    question: What happens if I upload a valid JUnit file that contains no test cases?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-INGEST-014]
+    facts:
+      - It returns HTTP 400
+    evidence:
+      - requirement: REQ-INGEST-014
+        quote: A report with zero test results returns HTTP 400
+
+  - id: RAG-023
+    question: Can I register a project with a token I keep in a CI secret, and what rules must that token follow?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-INGEST-015]
+    facts:
+      - Yes, a project can be registered with a token chosen outside the app
+      - At least 32 printable ASCII characters
+      - No whitespace
+    evidence:
+      - requirement: REQ-INGEST-015
+        quote: A project can be registered with a token chosen outside the app
+      - requirement: REQ-INGEST-015
+        quote: at least 32 printable ASCII characters, with no whitespace
+
+  # Flaky score
+  - id: RAG-024
+    question: Do skipped results affect a test's flaky score?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-001]
+    facts:
+      - No; only passed and failed results count and skipped results are ignored
+    evidence:
+      - requirement: REQ-SCORE-001
+        quote: Only passed and failed results count
+
+  - id: RAG-025
+    question: How many results does a test need before it gets a score, and what is shown before that?
+    kind: answerable
+    tags: [numeric]
+    requirements: [REQ-SCORE-002]
+    facts:
+      - At least 5 counted results in the window
+      - Below that it shows "Not enough data"
+    evidence:
+      - requirement: REQ-SCORE-002
+        quote: at least 5 counted results in the window
+      - requirement: REQ-SCORE-002
+        quote: Below that it shows "Not enough data"
+
+  - id: RAG-026
+    question: Does the score only look at the main branch?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-SCORE-003]
+    facts:
+      - No; the window is the last 30 days of runs on any branch
+    evidence:
+      - requirement: REQ-SCORE-003
+        quote: The window is the last 30 days of runs on any branch
+
+  - id: RAG-027
+    question: What is a flip?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-004]
+    facts:
+      - A commit with 2 or more results for the test that has both a pass and a fail
+    evidence:
+      - requirement: REQ-SCORE-004
+        quote: the commit is a flip if it has both a pass and a fail
+
+  - id: RAG-028
+    question: How is the flip rate calculated?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-005]
+    facts:
+      - Flipped commits divided by commits with 2 or more results
+    evidence:
+      - requirement: REQ-SCORE-005
+        quote: Flip rate = flipped commits / commits with 2 or more results
+
+  - id: RAG-029
+    question: Why does a test I fixed last week drop off the flaky list quickly?
+    kind: answerable
+    tags: [paraphrase, multi-hop]
+    requirements: [REQ-SCORE-006, REQ-SCORE-009]
+    facts:
+      - Results from the last 7 days weigh twice as much as older results
+      - The weighting is per commit; a commit weighs 2 if its most recent run started in the last 7 days
+    evidence:
+      - requirement: REQ-SCORE-006
+        quote: Results from the last 7 days weigh twice as much as older results
+      - requirement: REQ-SCORE-009
+        quote: A commit weighs 2 if its most recent run started in the last 7 days
+
+  - id: RAG-030
+    question: How is the score displayed?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-007]
+    facts:
+      - As a percentage from 0 to 100, rounded to a whole number
+    evidence:
+      - requirement: REQ-SCORE-007
+        quote: shown as a percentage from 0 to 100, rounded to a whole number
+
+  - id: RAG-031
+    question: What label does a test with a score of 10 get?
+    kind: answerable
+    tags: [numeric, edge-case]
+    requirements: [REQ-SCORE-008]
+    facts:
+      - Flaky (10 or more is Flaky)
+    evidence:
+      - requirement: REQ-SCORE-008
+        quote: A test with a score of 10 or more is labelled Flaky
+
+  - id: RAG-032
+    question: What are the three labels and their score ranges?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-008]
+    facts:
+      - Flaky for 10 or more
+      - Watch for 1 to 9
+      - Stable for 0
+    evidence:
+      - requirement: REQ-SCORE-008
+        quote: 1 to 9 is Watch. 0 is Stable
+
+  - id: RAG-033
+    question: Is the recency weighting applied to each result or to each commit?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-009]
+    facts:
+      - Per commit, not per result
+    evidence:
+      - requirement: REQ-SCORE-009
+        quote: is applied per commit, not per result
+
+  - id: RAG-034
+    question: What is the exact formula for the score once recency weighting is included?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-SCORE-009]
+    facts:
+      - Sum of weights of flipped commits divided by sum of weights of commits with 2 or more results
+    evidence:
+      - requirement: REQ-SCORE-009
+        quote: Score = sum of weights of flipped commits / sum of weights of commits with 2 or more results
+
+  - id: RAG-035
+    question: A test has 12 results, but every one is on a different commit. What is its score?
+    kind: answerable
+    tags: [edge-case, multi-hop]
+    requirements: [REQ-SCORE-010]
+    facts:
+      - It has no score (null, "Not enough data")
+      - Flakiness can only be observed when the same commit runs more than once
+    evidence:
+      - requirement: REQ-SCORE-010
+        quote: but no commit with 2 or more results, its score is null
+      - requirement: REQ-SCORE-010
+        quote: Flakiness can only be observed when the same commit runs more than once
+
+  - id: RAG-036
+    question: A CI runner's clock is wrong and reports a run that started tomorrow. Does it count?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-SCORE-011]
+    facts:
+      - No; runs that started after now are ignored, the same as runs older than 30 days
+    evidence:
+      - requirement: REQ-SCORE-011
+        quote: Runs that started after "now" (clock skew) are ignored
+
+  - id: RAG-037
+    question: A test failed on every run of one commit and passed on every run of the next commit. Is it flaky?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-SCORE-012]
+    facts:
+      - No; that is a regression and a fix, and it scores 0
+    evidence:
+      - requirement: REQ-SCORE-012
+        quote: That is a regression and a fix, and it scores 0
+
+  - id: RAG-038
+    question: A test ran 3 times on commit A (pass, fail, pass) and twice on commit B (pass, pass), all within the last 7 days. What is its score and label?
+    kind: answerable
+    tags: [numeric, multi-hop]
+    requirements: [REQ-SCORE-002, REQ-SCORE-004, REQ-SCORE-005, REQ-SCORE-008]
+    facts:
+      - 5 counted results, so it gets a score
+      - One of two commits flipped, so the score is 50
+      - The label is Flaky
+    evidence:
+      - requirement: REQ-SCORE-002
+        quote: at least 5 counted results in the window
+      - requirement: REQ-SCORE-005
+        quote: Flip rate = flipped commits / commits with 2 or more results
+      - requirement: REQ-SCORE-008
+        quote: A test with a score of 10 or more is labelled Flaky
+
+  # Dashboard
+  - id: RAG-039
+    question: What chart is on the home page?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-DASH-001]
+    facts:
+      - A line chart of suite pass rate per day for the last 30 days
+    evidence:
+      - requirement: REQ-DASH-001
+        quote: shows suite pass rate per day for the last 30 days as a line chart
+
+  - id: RAG-040
+    question: What does the chart show when only one day has results?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-DASH-008]
+    facts:
+      - It says a line needs two days
+      - It labels the single day's value, so it never looks empty
+    evidence:
+      - requirement: REQ-DASH-008
+        quote: the chart says so (a line needs two days) and labels the single day's value
+
+  - id: RAG-041
+    question: How many tests are in the home page's top list, and what is shown for each?
+    kind: answerable
+    tags: [numeric]
+    requirements: [REQ-DASH-002]
+    facts:
+      - The 10 tests with the highest flaky score
+      - Score, label and last failure date
+    evidence:
+      - requirement: REQ-DASH-002
+        quote: lists the 10 tests with the highest flaky score, with score, label and last failure date
+
+  - id: RAG-042
+    question: Why doesn't a test with "Not enough data" appear in the top list?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-DASH-009]
+    facts:
+      - Tests without a score are left out because they have no flaky score to rank by
+    evidence:
+      - requirement: REQ-DASH-009
+        quote: are left out of the top list, because they have no flaky score to rank by
+
+  - id: RAG-043
+    question: What does the test detail page show?
+    kind: answerable
+    tags: [multi-hop]
+    requirements: [REQ-DASH-003, REQ-DASH-004]
+    facts:
+      - A strip of the test's last 50 results, newest on the right, coloured by outcome
+      - The latest failure message
+      - A link to the CI run
+    evidence:
+      - requirement: REQ-DASH-003
+        quote: a strip of its last 50 results, newest on the right, coloured by outcome
+      - requirement: REQ-DASH-004
+        quote: shows the latest failure message and links to the CI run
+
+  - id: RAG-044
+    question: Can I share a link to the dashboard filtered to one branch?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-DASH-005]
+    facts:
+      - Yes; filters are kept in the URL so links can be shared
+    evidence:
+      - requirement: REQ-DASH-005
+        quote: Filters are kept in the URL so links can be shared
+
+  - id: RAG-045
+    question: Is colour the only way the dashboard shows whether a result passed or failed?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-DASH-007]
+    facts:
+      - No; outcome colours always have a text label or icon
+      - Pages meet WCAG 2.2 AA colour contrast
+    evidence:
+      - requirement: REQ-DASH-007
+        quote: Outcome colours are never the only signal; each has a text label or icon
+      - requirement: REQ-DASH-007
+        quote: Pages meet WCAG 2.2 AA colour contrast
+
+  # Mobile and read API
+  - id: RAG-046
+    question: Which platforms does the mobile app run on, and what is it built with?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-MOB-001]
+    facts:
+      - iOS and Android
+      - Expo
+    evidence:
+      - requirement: REQ-MOB-001
+        quote: An Expo app for iOS and Android
+
+  - id: RAG-047
+    question: What does the mobile app show when I'm offline?
+    kind: answerable
+    tags: [lookup]
+    requirements: [REQ-MOB-003]
+    facts:
+      - The last loaded data
+      - A "last updated" time
+    evidence:
+      - requirement: REQ-MOB-003
+        quote: Offline, the app shows the last loaded data with a "last updated" time
+
+  - id: RAG-048
+    question: How should a mobile automation test find the same control it finds on the web?
+    kind: answerable
+    tags: [multi-hop, paraphrase]
+    requirements: [REQ-MOB-004, REQ-GEN-003]
+    facts:
+      - Every interactive element in the app has an accessibility identifier matching the web data-testid
+    evidence:
+      - requirement: REQ-MOB-004
+        quote: has an accessibility identifier matching the web data-testid
+
+  - id: RAG-049
+    question: In what order does GET /api/projects return projects, and does capitalisation matter?
+    kind: answerable
+    tags: [multi-hop]
+    requirements: [REQ-MOB-005, REQ-MOB-009]
+    facts:
+      - Sorted by name
+      - Sorting ignores upper and lower case and does not depend on the database's collation
+    evidence:
+      - requirement: REQ-MOB-005
+        quote: returns every project's slug and name, sorted by name
+      - requirement: REQ-MOB-009
+        quote: Sorting by project name ignores upper and lower case
+
+  - id: RAG-050
+    question: What does GET /api/projects/<slug>/tests return for a slug that doesn't exist?
+    kind: answerable
+    tags: [edge-case]
+    requirements: [REQ-MOB-006]
+    facts:
+      - HTTP 404
+    evidence:
+      - requirement: REQ-MOB-006
+        quote: An unknown slug returns 404
+
+  - id: RAG-051
+    question: How much result history does GET /api/tests/<id> return, and in which order?
+    kind: answerable
+    tags: [numeric]
+    requirements: [REQ-MOB-007]
+    facts:
+      - At most 50 results
+      - Oldest first
+    evidence:
+      - requirement: REQ-MOB-007
+        quote: result history (oldest first, at most 50)
+
+  - id: RAG-052
+    question: Can a web page on another domain call the read API from the browser?
+    kind: answerable
+    tags: [paraphrase]
+    requirements: [REQ-MOB-008]
+    facts:
+      - Yes; responses send Access-Control-Allow-Origin *
+    evidence:
+      - requirement: REQ-MOB-008
+        quote: "Access-Control-Allow-Origin: * so the web build of the app can call it"
+
+  # Not in the specs: a correct answer says the specs don't cover it.
+  - id: RAG-053
+    question: How long does the radar keep old test results before deleting them?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The score window is 30 days, but no requirement says how long stored results are kept.
+
+  - id: RAG-054
+    question: Can I upload TestNG or NUnit XML reports?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: >-
+      Only JUnit XML and Playwright JSON are named. The specs don't say whether other XML
+      dialects that resemble JUnit are accepted.
+
+  - id: RAG-055
+    question: How many uploads per minute does the API allow before rate limiting?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The specs set no rate limit.
+
+  - id: RAG-056
+    question: Does the radar send a Slack alert when a test becomes flaky?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The specs describe no notifications.
+
+  - id: RAG-057
+    question: How do I rotate or revoke a project's API token?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: Token creation and storage are specified, but rotation and revocation are not.
+
+  - id: RAG-058
+    question: Can I mark a test as quarantined so it is ignored in the score?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The specs have no quarantine or ignore feature.
+
+  - id: RAG-059
+    question: Does the mobile app support push notifications?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The mobile requirements cover lists, details, refresh, offline and accessibility only.
+
+  - id: RAG-060
+    question: Which database does the radar use to store results?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The specs describe behaviour, not the storage technology.
+
+  - id: RAG-061
+    question: Can the dashboard export the flaky test list as CSV?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: No export is specified.
+
+  - id: RAG-062
+    question: Is there a dark mode on the dashboard?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: Colour contrast is specified, but themes are not.
+
+  - id: RAG-063
+    question: What score does a test get if it is skipped on every run?
+    kind: answerable
+    tags: [edge-case, multi-hop]
+    requirements: [REQ-SCORE-001, REQ-SCORE-002]
+    facts:
+      - It gets no score and shows "Not enough data", because skipped results don't count towards the 5 needed
+    evidence:
+      - requirement: REQ-SCORE-001
+        quote: skipped results are ignored
+      - requirement: REQ-SCORE-002
+        quote: Below that it shows "Not enough data"
+
+  - id: RAG-064
+    question: Is there a limit on how many projects one radar can hold?
+    kind: unanswerable
+    tags: [unanswerable]
+    reason: The specs set no limit on projects.
