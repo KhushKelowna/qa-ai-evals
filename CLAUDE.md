@@ -10,7 +10,7 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 - `sources/<name>/` holds files from other repos at the commit in its `SOURCE.json`. Never edit
   them by hand. Change the other repo, then run `npm run sources:sync -- <name> <full-sha>`.
 - `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`, `REQ-RAG`, `REQ-MET`, `REQ-LLM`,
-  `REQ-JUDGE`, `REQ-ANS`).
+  `REQ-JUDGE`, `REQ-ANS`, `REQ-JV`).
   Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-DATA-004: rejects a quote that is not in the requirement")`.
 - The radar's rules (`REQ-SCORE-…` and the rest) live in its specs. Never re-define them here.
@@ -48,6 +48,8 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
   cache: label the PR `eval-live` (or `eval-baseline` to move the baseline) so the Live eval
   workflow records new answers. Cloud sessions can't run `claude -p` themselves.
 - The judge prompt changes only with a new `JUDGE_VERSION`, and only after asking.
+- `datasets/judge-labels.yaml` holds a person's labels. Never write or change a label yourself:
+  import them with `npm run judge:import -- <file>`, then `npm run judge:agreement -- --update`.
 - `npm run ask -- "<question>"` shows what "Ask the specs" retrieves and the prompt it would send.
 - Never tune the retriever or prompt to one dataset question. A change must help the slice it
   targets without hurting others, and the baseline moves only with `--update` in the same PR.
