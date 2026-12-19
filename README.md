@@ -8,7 +8,7 @@ LLM-as-judge that is itself checked against human labels, and a regression gate 
 
 | AI feature under test | Comes from | What is measured |
 | --- | --- | --- |
-| **Ask the specs**: answers questions about [Flaky Test Radar](https://github.com/KhushKelowna/flaky-test-radar) from its specs and cites requirement IDs | This repo (milestone 2) | Retrieval, grounding, citations, and saying "the specs don't cover that" |
+| **Ask the specs**: answers questions about [Flaky Test Radar](https://github.com/KhushKelowna/flaky-test-radar) from its specs and cites requirement IDs | This repo | Retrieval, grounding, citations, and saying "the specs don't cover that" |
 | **Test designer agent**: drafts test cases from one requirement | [spec-to-test-cases](https://github.com/KhushKelowna/spec-to-test-cases) | Coverage of the behaviours a reviewer expects, trace accuracy, invented behaviour |
 | **Flaky test triage agent**: investigates a flaky test with MCP tools | [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mcp) | Whether it calls the right tools in a safe order |
 
@@ -23,8 +23,8 @@ Part of the AI-first QA lab:
 
 | Milestone | What it adds | State |
 | --- | --- | --- |
-| 1 | Pinned sources, golden datasets, dataset checks, CI | This PR |
-| 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | Planned |
+| 1 | Pinned sources, golden datasets, dataset checks, CI | Done |
+| 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | This PR |
 | 3 | Claude provider (`claude -p`), Promptfoo suites, LLM-as-judge rubrics, first baseline | Planned |
 | 4 | Judge validated against human labels (agreement, Cohen's kappa) | Planned |
 | 5 | Triage agent trajectory checks, test designer scored against the dataset | Planned |
@@ -45,12 +45,52 @@ assistant that always answers can't score well.
 The specs and the designed test cases are copied in at pinned commits
 ([`sources/`](sources/)), so a score always refers to a known input.
 
+## Retrieval results
+
+"Ask the specs" finds requirements with BM25, run locally with no model. The retriever is scored
+on the 53 answerable questions, on every pull request:
+
+| Slice | Questions | hit@1 | hit@5 | recall@5 | MRR |
+| --- | --- | --- | --- | --- | --- |
+| **All** | 53 | 0.679 | 0.943 | 0.910 | 0.796 |
+| Lookup | 21 | 0.762 | 0.952 | 0.952 | 0.849 |
+| Paraphrase | 12 | 0.583 | 0.917 | 0.833 | 0.715 |
+| Edge case | 11 | 0.455 | 0.909 | 0.909 | 0.682 |
+| Multi-hop | 8 | 0.750 | 1.000 | 0.781 | 0.875 |
+| Numeric | 7 | 0.714 | 1.000 | 0.893 | 0.821 |
+
+The numbers are committed in [`baselines/retrieval.json`](baselines/retrieval.json), and CI fails
+a change that makes any of them worse.
+
+**Where retrieval misses**, and why. The dataset was not changed to hide these:
+
+- *"What are the three labels and their score ranges?"* The spec says "labelled", and the
+  stemmer turns that into `labell`, which doesn't match `label`. The right requirement isn't in
+  the top 5.
+- *"If I upload a corrupt XML file, is anything partially saved?"* The spec says "invalid or
+  unsupported files" and "nothing is stored". No word overlaps at all. Even "file" and "files"
+  don't match, because the stemmer turns "files" into `fil`.
+- *"What happens if I upload a valid JUnit file that contains no test cases?"* The spec says
+  "zero test results". Keyword search can't tell that "no test cases" means the same thing.
+- Edge-case and paraphrase questions have the lowest hit@1. Users don't ask in the spec's words,
+  and a keyword retriever pays for that. This gap is what a semantic or hybrid retriever would be
+  measured against.
+
+Questions the specs can't answer still retrieve something, but with a lower top score (median
+4.5 against 8.2 for answerable ones). Saying "the specs don't cover this" is left to the model
+and checked in milestone 3.
+
+Try it: `npm run ask -- "Do retries count as flaky?"` prints the retrieved requirements and the
+exact prompt the model would get.
+
 ## Run it
 
 ```bash
 npm install
 npm run validate      # check the datasets against the pinned sources
 npm test              # unit tests
+npm run eval:retrieval -- --check   # score retrieval against the baseline
+npm run ask -- "How big can an upload be?"
 npm run sources:sync -- radar-specs <commit-sha>   # move a pin
 ```
 
