@@ -1,0 +1,7 @@
+{
+  "key": "1bc2f534cb0bfb5effd9d5d55bf9331337d0fb89c429dffd81c965bfd7b37b89",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:32.403Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the 10 MB limit and that larger uploads return HTTP 413, matching the expected fact and REQ-INGEST-005.\"}"
+}

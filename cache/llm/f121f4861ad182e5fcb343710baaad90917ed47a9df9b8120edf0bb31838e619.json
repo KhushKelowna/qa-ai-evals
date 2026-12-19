@@ -1,0 +1,7 @@
+{
+  "key": "f121f4861ad182e5fcb343710baaad90917ed47a9df9b8120edf0bb31838e619",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:28.218Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states ISO 8601, and the query parameter and default-to-upload-time details are both in REQ-INGEST-003.\"}"
+}

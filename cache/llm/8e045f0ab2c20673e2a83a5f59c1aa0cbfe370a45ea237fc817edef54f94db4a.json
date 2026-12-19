@@ -1,0 +1,7 @@
+{
+  "key": "8e045f0ab2c20673e2a83a5f59c1aa0cbfe370a45ea237fc817edef54f94db4a",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:25.094Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states both expected facts (a line needs two days; the single day's value is labeled so it never looks empty) and all claims are supported by REQ-DASH-008 and REQ-DASH-001.\"}"
+}

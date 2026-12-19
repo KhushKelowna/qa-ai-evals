@@ -1,0 +1,12 @@
+{
+  "cases": 64,
+  "passRate": 0.844,
+  "completeRate": 0.94,
+  "groundedRate": 0.94,
+  "citationPrecision": 0.84,
+  "citationRecall": 0.91,
+  "unsupportedCitations": 0,
+  "wrongRefusals": 3,
+  "wrongAnswersToUnanswerable": 1,
+  "judgeErrors": 0
+}

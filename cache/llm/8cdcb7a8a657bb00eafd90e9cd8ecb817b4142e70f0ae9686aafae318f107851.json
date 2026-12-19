@@ -1,0 +1,7 @@
+{
+  "key": "8cdcb7a8a657bb00eafd90e9cd8ecb817b4142e70f0ae9686aafae318f107851",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:14.897Z",
+  "text": "Automation should use the `data-testid` attribute, since every interactive element on the web dashboard has a stable one [REQ-GEN-003]."
+}

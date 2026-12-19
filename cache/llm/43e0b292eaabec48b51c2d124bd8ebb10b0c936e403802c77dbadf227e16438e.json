@@ -1,0 +1,7 @@
+{
+  "key": "43e0b292eaabec48b51c2d124bd8ebb10b0c936e403802c77dbadf227e16438e",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:12.240Z",
+  "text": "The score is `null` (\"Not enough data\"). Because no commit has 2 or more results, flakiness can't be observed, even though the test has 5 or more counted results [REQ-SCORE-010]."
+}

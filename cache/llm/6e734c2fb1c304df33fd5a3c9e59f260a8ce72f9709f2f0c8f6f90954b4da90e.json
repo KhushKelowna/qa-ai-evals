@@ -1,0 +1,7 @@
+{
+  "key": "6e734c2fb1c304df33fd5a3c9e59f260a8ce72f9709f2f0c8f6f90954b4da90e",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:46.798Z",
+  "text": "Two results are stored, one `failed` for the original attempt and one `passed` for the retry, because each retry attempt is stored as its own result [REQ-INGEST-012]. The product keeps both because a test that fails and then passes on retry is exactly the flakiness it measures [REQ-INGEST-012]."
+}

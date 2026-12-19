@@ -1,0 +1,7 @@
+{
+  "key": "5dd36813585705a2b06fa1cba940d0d5868a209bca303e378c0ee9467f5425e4",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:45.173Z",
+  "text": "Yes. Every read API response includes `Access-Control-Allow-Origin: *`, which lets browsers on other origins read the responses [REQ-MOB-008]. The requirement states this is so the web build of the app can call the API."
+}

@@ -1,0 +1,7 @@
+{
+  "key": "090cfb1159d858292c3af80621a434352aaa14a7cd8bfc377a9da2ee375ef20c",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:39.737Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that the suite falls back to the parent testsuite name and the name is the testcase name, both directly supported by REQ-INGEST-010.\"}"
+}

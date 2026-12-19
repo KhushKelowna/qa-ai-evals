@@ -1,0 +1,7 @@
+{
+  "key": "94e26d4dc0d76e8cb1e43ed8490e740954a8c4a0a14a40856e5430f34501d3be",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:05.434Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the score is a whole-number percentage from 0 to 100 per REQ-SCORE-007, and the added label details match REQ-SCORE-008.\"}"
+}

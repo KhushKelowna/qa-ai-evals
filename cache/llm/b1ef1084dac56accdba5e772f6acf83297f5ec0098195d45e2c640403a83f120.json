@@ -1,0 +1,7 @@
+{
+  "key": "b1ef1084dac56accdba5e772f6acf83297f5ec0098195d45e2c640403a83f120",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:30.603Z",
+  "text": "Based on the requirements, the largest report you can upload is 10 MB, since uploads over 10 MB return HTTP 413 [REQ-INGEST-005]."
+}

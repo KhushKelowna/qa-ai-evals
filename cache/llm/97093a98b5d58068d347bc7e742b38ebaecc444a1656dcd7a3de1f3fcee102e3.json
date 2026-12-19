@@ -1,0 +1,7 @@
+{
+  "key": "97093a98b5d58068d347bc7e742b38ebaecc444a1656dcd7a3de1f3fcee102e3",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:18.793Z",
+  "text": "No. Tokens are stored only as SHA-256 hashes [REQ-INGEST-001]."
+}

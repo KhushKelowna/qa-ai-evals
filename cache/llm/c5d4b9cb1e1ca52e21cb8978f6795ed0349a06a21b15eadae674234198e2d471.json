@@ -1,0 +1,7 @@
+{
+  "key": "c5d4b9cb1e1ca52e21cb8978f6795ed0349a06a21b15eadae674234198e2d471",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:46.516Z",
+  "text": "A stored failure message is trimmed to 2,000 characters [REQ-INGEST-013]. The requirement covers the first failure message, so I can't confirm the same limit for later ones."
+}

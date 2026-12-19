@@ -1,0 +1,7 @@
+{
+  "key": "8ec1bd53ff65fdd2c8450d695a3f616427e763e10a6dcbae8473f6d6d19c3898",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:33.037Z",
+  "text": "{\"complete\": false, \"grounded\": true, \"missingFacts\": [\"Pages meet WCAG 2.2 AA colour contrast\"], \"unsupportedClaims\": [], \"reason\": \"The answer correctly says colour is not the only signal and each has a text label or icon, but it omits the WCAG 2.2 AA colour contrast fact.\"}"
+}

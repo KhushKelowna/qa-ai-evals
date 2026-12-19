@@ -1,0 +1,7 @@
+{
+  "key": "8ee4fbd53809e781a7ad352ecb447615aeb44792abd989e7004034a4177087cf",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:25.842Z",
+  "text": "Each upload must include the `commit`, `branch` and `runUrl` query parameters. The `startedAt` parameter is optional and defaults to the upload time [REQ-INGEST-003]."
+}

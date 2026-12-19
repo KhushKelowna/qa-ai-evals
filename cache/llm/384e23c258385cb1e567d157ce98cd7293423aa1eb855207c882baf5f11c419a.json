@@ -1,0 +1,7 @@
+{
+  "key": "384e23c258385cb1e567d157ce98cd7293423aa1eb855207c882baf5f11c419a",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:27.773Z",
+  "text": "The test detail page shows the latest failure message and a link to the CI run [REQ-DASH-004]. It also shows a strip of the test's last 50 results, newest on the right and coloured by outcome [REQ-DASH-003]."
+}

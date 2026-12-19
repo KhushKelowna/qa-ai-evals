@@ -1,0 +1,7 @@
+{
+  "key": "cd4870fe4d112760a260db185104dfe004e07be5a35b98af8e0bdb7e7a1ed168",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:36.030Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states iOS and Android and that the app is built with Expo, all directly supported by REQ-MOB-001.\"}"
+}

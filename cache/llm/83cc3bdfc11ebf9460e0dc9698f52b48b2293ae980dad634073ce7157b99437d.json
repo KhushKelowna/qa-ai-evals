@@ -1,0 +1,7 @@
+{
+  "key": "83cc3bdfc11ebf9460e0dc9698f52b48b2293ae980dad634073ce7157b99437d",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:57.768Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer says no and states the 30-day window across any branch, matching REQ-SCORE-003; calling it the 'flaky score' is a minor reasonable label.\"}"
+}

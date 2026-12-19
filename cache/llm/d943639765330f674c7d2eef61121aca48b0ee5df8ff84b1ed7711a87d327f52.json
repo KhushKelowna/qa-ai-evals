@@ -1,0 +1,7 @@
+{
+  "key": "d943639765330f674c7d2eef61121aca48b0ee5df8ff84b1ed7711a87d327f52",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:26.525Z",
+  "text": "`startedAt` is sent as a query parameter in ISO 8601 format. If omitted, it defaults to the upload time. [REQ-INGEST-003]"
+}

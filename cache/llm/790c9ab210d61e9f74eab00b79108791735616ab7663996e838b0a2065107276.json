@@ -1,0 +1,7 @@
+{
+  "key": "790c9ab210d61e9f74eab00b79108791735616ab7663996e838b0a2065107276",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:15.382Z",
+  "text": "A CI job uploads a test report with `POST /api/runs`, authenticated by a per-project API token sent as `Authorization: Bearer <token>` [REQ-INGEST-001]."
+}

@@ -1,0 +1,7 @@
+{
+  "key": "0c88b1ab683b901f0ca34afda4493ff1f327a99696861fff5c881bf86ebcd0ba",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:17.754Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states it is not flaky, that it is a regression and a fix, and that it scores 0, all directly supported by REQ-SCORE-012.\"}"
+}

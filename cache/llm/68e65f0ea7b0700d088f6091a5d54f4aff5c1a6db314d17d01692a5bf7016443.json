@@ -1,0 +1,7 @@
+{
+  "key": "68e65f0ea7b0700d088f6091a5d54f4aff5c1a6db314d17d01692a5bf7016443",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:11.372Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the formula exactly as in REQ-SCORE-009 and the weight rule it adds is also in that requirement.\"}"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "824a77a45a758a21f17c614a8fd19a4587bc8068c85db4011d5fc7b9ebb257ba",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:42.991Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states at most 50 results, oldest first, matching REQ-MOB-007 exactly.\"}"
+}

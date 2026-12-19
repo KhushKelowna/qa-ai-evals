@@ -1,0 +1,7 @@
+{
+  "key": "af4dde44875056f9dceb600fd82aade81522eb85a8533de038807dd98f3e64b8",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:10.686Z",
+  "text": "No. The demo data is synthetic, and no real company test names or data are stored [REQ-GEN-002]. The app is usable without an account in read-only demo mode, using that synthetic data [REQ-GEN-001]."
+}

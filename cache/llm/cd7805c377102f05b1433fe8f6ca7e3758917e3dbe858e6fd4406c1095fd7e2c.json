@@ -1,0 +1,7 @@
+{
+  "key": "cd7805c377102f05b1433fe8f6ca7e3758917e3dbe858e6fd4406c1095fd7e2c",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:20.414Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer says no and that tokens are stored only as SHA-256 hashes, matching the expected fact and REQ-INGEST-001.\"}"
+}

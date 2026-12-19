@@ -1,0 +1,7 @@
+{
+  "key": "7b98809db03af665fb57b22549bca169d77cf6f9365cc4ef013a8698782c54dc",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:34.409Z",
+  "text": "The mobile app runs on iOS and Android. It is built as an Expo app [REQ-MOB-001]."
+}

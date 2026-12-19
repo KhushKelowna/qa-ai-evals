@@ -1,0 +1,7 @@
+{
+  "key": "597ebe15e3bba31a637d7a3f1004089260aa31d4c94be41beb20b9116fbdaba9",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:24.880Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states HTTP 415 and the accepted types (application/xml or text/xml for JUnit, application/json for Playwright), all supported by REQ-INGEST-002.\"}"
+}

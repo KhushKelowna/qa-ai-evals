@@ -1,0 +1,7 @@
+{
+  "key": "0f69671259812d70deebb39e357facef465b0baa4e209e81ec5238fec629c080",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:57.623Z",
+  "text": "A test skipped on every run gets no score and shows \"Not enough data,\" because skipped results are ignored [REQ-SCORE-001] and a test needs at least 5 counted results before it gets a score [REQ-SCORE-002]."
+}

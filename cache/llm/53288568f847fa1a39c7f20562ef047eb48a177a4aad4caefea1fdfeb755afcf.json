@@ -1,0 +1,7 @@
+{
+  "key": "53288568f847fa1a39c7f20562ef047eb48a177a4aad4caefea1fdfeb755afcf",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:38.161Z",
+  "text": "`GET /api/projects` returns every project sorted by name, and capitalisation does not matter: the sort ignores upper and lower case and does not depend on the database's collation [REQ-MOB-005] [REQ-MOB-009]."
+}

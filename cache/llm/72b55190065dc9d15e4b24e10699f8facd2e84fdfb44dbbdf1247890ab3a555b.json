@@ -1,0 +1,7 @@
+{
+  "key": "72b55190065dc9d15e4b24e10699f8facd2e84fdfb44dbbdf1247890ab3a555b",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:16.872Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer states automation should use the stable `data-testid` attribute present on every interactive element, which matches REQ-GEN-003 and the expected fact.\"}"
+}

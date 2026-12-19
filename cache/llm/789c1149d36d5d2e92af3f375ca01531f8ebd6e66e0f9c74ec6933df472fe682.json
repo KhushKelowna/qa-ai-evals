@@ -1,0 +1,7 @@
+{
+  "key": "789c1149d36d5d2e92af3f375ca01531f8ebd6e66e0f9c74ec6933df472fe682",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:51.394Z",
+  "text": "Yes. A project can be registered with a token chosen outside the app, such as a CI secret, so the token never has to be printed. That token must be at least 32 printable ASCII characters with no whitespace, because other characters can be changed in transit in the Authorization header [REQ-INGEST-015]."
+}

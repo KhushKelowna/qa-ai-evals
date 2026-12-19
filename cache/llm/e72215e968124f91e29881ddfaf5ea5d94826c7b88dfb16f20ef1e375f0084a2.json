@@ -1,0 +1,7 @@
+{
+  "key": "e72215e968124f91e29881ddfaf5ea5d94826c7b88dfb16f20ef1e375f0084a2",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:53.799Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states skipped results are ignored and only passed and failed count, matching the expected fact and REQ-SCORE-001.\"}"
+}

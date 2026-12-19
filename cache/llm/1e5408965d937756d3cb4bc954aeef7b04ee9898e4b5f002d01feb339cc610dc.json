@@ -1,0 +1,7 @@
+{
+  "key": "1e5408965d937756d3cb4bc954aeef7b04ee9898e4b5f002d01feb339cc610dc",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:26.967Z",
+  "text": "Tests showing \"Not enough data\" are left out of the top list because they have no flaky score to rank by [REQ-DASH-009]. A test only gets a score once it has at least 5 counted results in the window [REQ-SCORE-002]."
+}

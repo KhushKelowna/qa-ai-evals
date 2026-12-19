@@ -1,0 +1,7 @@
+{
+  "key": "0cdd9fbff706b081363c7b365e5b37e4c1bf0a66192892a38b0071973ab71d65",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:36.881Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states HTTP 201, the run ID, and counts of passed, failed and skipped results, all directly supported by REQ-INGEST-008.\"}"
+}

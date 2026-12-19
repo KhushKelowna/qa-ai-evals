@@ -1,0 +1,7 @@
+{
+  "key": "99f1273770573ebd982f68c5750b7185e651c50802b41a99365a18e66ec54175",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:36.033Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that the reusable GitHub Action step uploads results even when tests failed, which matches the expected fact and REQ-INGEST-007.\"}"
+}

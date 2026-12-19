@@ -1,0 +1,7 @@
+{
+  "key": "d05d049298f35057968d1b1a4408cd137b5a3d2a9614605a867c2ddf2fecfdaf",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:41.876Z",
+  "text": "Yes. A JUnit `<error>` child is mapped to `failed` [REQ-INGEST-011], and only `passed` and `failed` results count toward the flaky score [REQ-SCORE-001]."
+}

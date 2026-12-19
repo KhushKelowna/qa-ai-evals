@@ -1,0 +1,7 @@
+{
+  "key": "1865e8e7cc7c20c388e6a19b28f62a088ca57788cf88e1c048fca9a75992a8b8",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:53.175Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that registration with an externally chosen token is possible, and that it needs at least 32 printable ASCII characters with no whitespace, all supported by REQ-INGEST-015.\"}"
+}

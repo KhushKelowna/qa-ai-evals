@@ -1,0 +1,7 @@
+{
+  "key": "56ced010c8b3dafcb10fa7d01e297a232ed3ba3af9ec20ac7c0614cc6fa361ec",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:12.660Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer says no, states the demo data is synthetic with no real company test names or data stored, and the added read-only demo mode claim is supported by REQ-GEN-001.\"}"
+}

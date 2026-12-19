@@ -1,0 +1,7 @@
+{
+  "key": "cd9f09d7b386af9ce2bfd8b390f59a9044ba9e0675ed4bbe05ad31f25d0a4442",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:56.622Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the 5 counted results threshold and the \\\"Not enough data\\\" display, both directly supported by REQ-SCORE-002.\"}"
+}

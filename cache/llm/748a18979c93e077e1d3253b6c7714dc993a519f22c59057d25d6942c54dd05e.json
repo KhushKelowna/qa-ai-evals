@@ -1,0 +1,7 @@
+{
+  "key": "748a18979c93e077e1d3253b6c7714dc993a519f22c59057d25d6942c54dd05e",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:41.243Z",
+  "text": "[REQ-MOB-007] `GET /api/tests/<id>` returns up to 50 entries of the test's result history, ordered oldest first."
+}

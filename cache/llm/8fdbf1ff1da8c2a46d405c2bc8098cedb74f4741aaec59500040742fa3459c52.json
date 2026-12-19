@@ -1,0 +1,7 @@
+{
+  "key": "8fdbf1ff1da8c2a46d405c2bc8098cedb74f4741aaec59500040742fa3459c52",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:59.334Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer states no score and \\\"Not enough data\\\" because skipped results are ignored and 5 counted results are required, all supported by REQ-SCORE-001 and REQ-SCORE-002.\"}"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "55f2d9e75b5f9d9c3de88d6579262377611b3df8a69374cf0e578311e1453557",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:19.610Z",
+  "text": "The score is 0.5: commit A is a flip (pass and fail) and weighs 2 because its most recent run is within 7 days, while commit B weighs 2 but is not a flip, so 2 / (2 + 2) = 0.5 [REQ-SCORE-004][REQ-SCORE-009]. The specs don't cover the label."
+}

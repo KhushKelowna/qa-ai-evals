@@ -1,0 +1,7 @@
+{
+  "key": "39bd74e0f156a0eb4d3db07a7d217a5c50cb7e617df16bdb66b5b68a755d6663",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:07.275Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that a score of 10 or more is labelled Flaky, matching the expected fact and REQ-SCORE-008.\"}"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "555d84f46bf9c8a2adcc48200781edc690abf1db2ef3505a5734aef0dd7b67b1",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:52.129Z",
+  "text": "No. Skipped results are ignored, and only `passed` and `failed` results count toward a test's flaky score [REQ-SCORE-001]."
+}

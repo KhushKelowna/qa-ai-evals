@@ -1,0 +1,7 @@
+{
+  "key": "0415f3bd5fcf574b91d81c5dec1e69e8de155730f0b5e10eb4e591f476f5343e",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:34.709Z",
+  "text": "When offline, the mobile app shows the last loaded data along with a \"last updated\" time [REQ-MOB-003]."
+}

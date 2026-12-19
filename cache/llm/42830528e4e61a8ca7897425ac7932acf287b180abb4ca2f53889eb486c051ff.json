@@ -1,0 +1,7 @@
+{
+  "key": "42830528e4e61a8ca7897425ac7932acf287b180abb4ca2f53889eb486c051ff",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:13.146Z",
+  "text": "No, it doesn't count. Runs that started after \"now\" (clock skew) are ignored, the same as runs older than 30 days [REQ-SCORE-011]."
+}

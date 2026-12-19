@@ -1,0 +1,7 @@
+{
+  "key": "15b7890a89ac043cb8c99888ecab97b48dc91af5f90c3877b1278fe8e8c63963",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:42.333Z",
+  "text": "A Playwright test that times out is recorded as a **failed** result. Each retry attempt is stored as its own result, so a timed-out attempt appears as a separate failed entry [REQ-INGEST-012]."
+}

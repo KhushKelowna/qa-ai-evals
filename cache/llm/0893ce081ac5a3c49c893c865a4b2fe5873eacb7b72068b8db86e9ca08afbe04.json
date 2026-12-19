@@ -1,0 +1,7 @@
+{
+  "key": "0893ce081ac5a3c49c893c865a4b2fe5873eacb7b72068b8db86e9ca08afbe04",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:55.883Z",
+  "text": "No. The flaky score uses the last 30 days of runs on any branch [REQ-SCORE-003]."
+}

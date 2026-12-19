@@ -1,0 +1,7 @@
+{
+  "key": "a6c27638da93ed0167021355a1ce282c57aa1801589ca6758419589bf483b3f4",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:13.732Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states no account is needed, read-only demo mode, and synthetic data, all from REQ-GEN-001; the caveat about own data is an honest statement of absence, not a claim.\"}"
+}
