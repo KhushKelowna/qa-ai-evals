@@ -160,4 +160,35 @@ The judge grades what code can't: whether an answer is correct and stays inside 
 - **REQ-ANS-004:** `npm run eval:answers -- --check` fails if the pass rate, complete rate or
   grounded rate drops more than 5 points below `baselines/answers.json`, or if unsupported
   citations or wrong answers to unanswerable questions rise above it. The margin allows for model
-  non-determinism; milestone 6 measures that non-determinism directly.
+  non-determinism; milestone 6 measures that non-determinism directly. Judge-based rates gate
+  only while the judge is trusted (REQ-JV-004).
+
+## Judge validation (`REQ-JV`)
+
+An LLM judge is a model too, so its verdicts are checked against a person's before they gate
+anything.
+
+- **REQ-JV-001:** Human labels live in `datasets/judge-labels.yaml`. Each label names the
+  question ID, a short hash of the exact answer it grades (the first 12 hex characters of its
+  SHA-256), and the person's `complete` and `grounded` verdicts, using the same definitions as the
+  judge (REQ-JUDGE-002). An optional note says why. The person labels without seeing the judge's
+  verdict.
+- **REQ-JV-002:** A label counts only if its answer hash matches the recorded answer it is
+  compared with. A label for an answer that has since changed is reported as stale and left out.
+- **REQ-JV-003:** For each criterion (complete, grounded) and for the overall pass, the agreement
+  report gives the number of labelled answers, the confusion matrix (judge pass or fail against
+  human pass or fail), accuracy, Cohen's kappa, the false-pass rate (judge passed what the person
+  failed, as a share of the person's fails) and the false-fail rate (judge failed what the person
+  passed, as a share of the person's passes), each rounded to 3 decimals. Kappa is null when it is
+  undefined (both raters gave one value only), and so is a rate whose denominator is 0.
+- **REQ-JV-004:** The judge is *trusted* when at least 40 answers are labelled and the kappa for
+  the overall pass is at least 0.6 (substantial agreement). `npm run judge:agreement` prints the
+  report, the disagreements with both sides' reasons, and the verdict, and writes
+  `baselines/judge-agreement.json` with the judge version.
+- **REQ-JV-005:** Agreement is tied to the judge version. When `JUDGE_VERSION` changes, the
+  stored agreement no longer applies and the judge is untrusted until the answers are labelled
+  against it again.
+
+REQ-ANS-004 is refined by this: while the judge is not trusted, the pass, complete and grounded
+rate checks are printed as warnings and do not fail the build. The checks that need no judge
+(unsupported citations and wrong answers to unanswerable questions) always fail the build.
