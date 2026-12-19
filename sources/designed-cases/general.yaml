@@ -1,0 +1,137 @@
+# Designed from specs/flaky-test-radar/00-overview.md by the test-designer instructions.
+area: GEN
+spec: 00-overview.md
+cases:
+  - id: TC-GEN-001
+    title: Dashboard opens without signing in and shows demo projects
+    traces:
+      - requirement: REQ-GEN-001
+        quote: usable without an account in read-only demo mode
+    technique: happy-path
+    level: ui
+    priority: P1
+    risk: high
+    steps:
+      - Open the dashboard home page in a fresh browser profile with no cookies
+    expected:
+      - No sign-in page or prompt is shown
+      - At least one demo project and its flaky tests are listed
+    confidence:
+      score: 90
+      rationale: -10 what "usable" must show is inferred from the dashboard spec.
+  - id: TC-GEN-002
+    title: Demo mode shows no controls that change data
+    traces:
+      - requirement: REQ-GEN-001
+        quote: usable without an account in read-only demo mode
+    technique: negative
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Open the dashboard home page and a test detail page without signing in
+      - List every button, link and form on both pages
+    expected:
+      - No control uploads, edits or deletes runs, tests or projects
+    assumptions:
+      - Read-only means the web UI offers no way to change data, not only that writes are rejected.
+    confidence:
+      score: 75
+      rationale: -15 assumes read-only means no write controls at all in the UI; -10 the set of controls to inspect
+        is inferred.
+  - id: TC-GEN-003
+    title: Read API answers without credentials
+    traces:
+      - requirement: REQ-GEN-001
+        quote: usable without an account in read-only demo mode
+    technique: happy-path
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Send GET /api/projects with no Authorization header
+    expected:
+      - The response status is 200
+      - The body lists the demo projects
+    confidence:
+      score: 90
+      rationale: -10 that "without an account" covers the read API is inferred from REQ-MOB-005 to 008.
+  - id: TC-GEN-004
+    title: Demo data contains only names from the synthetic generator
+    traces:
+      - requirement: REQ-GEN-002
+        quote: All demo data is synthetic
+    technique: error-guessing
+    level: e2e
+    priority: P2
+    risk: high
+    steps:
+      - Run the demo data seed
+      - List every project name, suite and test name stored
+    expected:
+      - Every stored name appears in the demo generator's word lists
+    assumptions:
+      - A name is synthetic if it comes from the demo generator's own word lists.
+    confidence:
+      score: 55
+      rationale: -15 assumes the generator's word lists are the reference for "synthetic"; -20 the spec gives no
+        observable check; -10 needs database access the spec does not describe.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+  - id: TC-GEN-005
+    title: Every interactive element on the home page has a data-testid
+    traces:
+      - requirement: REQ-GEN-003
+        quote: Every interactive element has a stable data-testid attribute
+    technique: happy-path
+    level: ui
+    priority: P1
+    risk: high
+    steps:
+      - Open the dashboard home page with demo data
+      - Collect every a, button, input, select and element with role button, link, tab or checkbox
+    expected:
+      - Each collected element has a non-empty data-testid attribute
+    confidence:
+      score: 90
+      rationale: -10 which elements count as interactive is inferred.
+  - id: TC-GEN-006
+    title: Every interactive element on a test detail page has a data-testid
+    traces:
+      - requirement: REQ-GEN-003
+        quote: Every interactive element has a stable data-testid attribute
+    technique: happy-path
+    level: ui
+    priority: P1
+    risk: high
+    steps:
+      - Open a test detail page with at least one failure
+      - Collect every interactive element as in TC-GEN-005
+    expected:
+      - Each collected element has a non-empty data-testid attribute
+    confidence:
+      score: 90
+      rationale: -10 which elements count as interactive is inferred.
+  - id: TC-GEN-007
+    title: data-testid values are the same after a reload and with different data
+    traces:
+      - requirement: REQ-GEN-003
+        quote: stable data-testid attribute
+    technique: state-transition
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Record the data-testid values on the home page
+      - Reload the page, then switch to another project
+      - Record the data-testid values again
+    expected:
+      - Elements that exist in both views have the same data-testid values
+      - No data-testid value contains a database ID or a timestamp
+    assumptions:
+      - Stable means a value does not depend on the data shown or on the page load.
+    confidence:
+      score: 70
+      rationale: -15 assumes "stable" means independent of data and reloads; -10 which IDs are allowed in a value
+        is inferred; -5 "stable" is vague.

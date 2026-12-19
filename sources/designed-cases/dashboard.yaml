@@ -1,0 +1,372 @@
+# Designed from specs/flaky-test-radar/03-dashboard.md by the test-designer instructions.
+area: DASH
+spec: 03-dashboard.md
+cases:
+  - id: TC-DASH-001
+    title: Home page shows a daily pass-rate line chart for 30 days
+    traces:
+      - requirement: REQ-DASH-001
+        quote: suite pass rate per day for the last 30 days as a line chart
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed a project with runs on each of the last 30 days
+      - Open the home page
+    expected:
+      - A line chart is shown
+      - It has one point per day for each of the 30 days
+    confidence:
+      score: 90
+      rationale: -10 the chart's exact axes and labels are not specified.
+  - id: TC-DASH-002
+    title: Daily pass rate leaves skipped results out
+    traces:
+      - requirement: REQ-DASH-001
+        quote: shows suite pass rate per day
+    technique: equivalence-partitioning
+    level: ui
+    priority: P2
+    risk: high
+    steps:
+      - Seed one day with 6 passed, 2 failed and 2 skipped results
+      - Open the home page and read that day's value
+    expected:
+      - The value is 75%
+    assumptions:
+      - Skipped results are left out of the pass rate, as they are from the score.
+    confidence:
+      score: 75
+      rationale: -15 assumes pass rate = passed / (passed + failed), consistent with REQ-SCORE-001; -10 REQ-DASH-001
+        and REQ-SCORE-001 interact.
+  - id: TC-DASH-003
+    title: Results are grouped into days in UTC
+    traces:
+      - requirement: REQ-DASH-001
+        quote: pass rate per day
+    technique: error-guessing
+    level: ui
+    priority: P3
+    risk: medium
+    steps:
+      - Seed one passed result at 23:30 UTC on 2026-12-10 and one failed result at 00:30 UTC on 2026-12-11
+      - Open the home page
+    expected:
+      - 2026-12-10 shows 100%
+      - 2026-12-11 shows 0%
+    assumptions:
+      - Days are calendar days in UTC, not the viewer's time zone.
+    confidence:
+      score: 55
+      rationale: -15 assumes UTC days; -10 time zones are left open; -20 the grouping comes from practice, not the
+        spec.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+  - id: TC-DASH-004
+    title: Results older than 30 days are left off the chart
+    traces:
+      - requirement: REQ-DASH-001
+        quote: suite pass rate per day for the last 30 days as a line chart
+    technique: boundary-value
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed runs 31 days ago and 29 days ago
+      - Open the home page
+    expected:
+      - The chart has a point for 29 days ago
+      - The chart has no point for 31 days ago
+    confidence:
+      score: 90
+      rationale: -10 day measurement is left open; 29 and 31 are safe either way.
+  - id: TC-DASH-005
+    title: One day of results shows a message and the day's value
+    traces:
+      - requirement: REQ-DASH-008
+        quote: When fewer than two days have results, the chart says so
+    technique: boundary-value
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed a project with runs on one day only
+      - Open the home page
+    expected:
+      - The chart area says a line needs at least two days
+      - The single day's pass rate is shown as a labelled value
+    confidence:
+      score: 90
+      rationale: -10 the exact message text is not specified.
+  - id: TC-DASH-006
+    title: Two days of results draw a line with no message
+    traces:
+      - requirement: REQ-DASH-008
+        quote: When fewer than two days have results
+    technique: boundary-value
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed a project with runs on two days
+      - Open the home page
+    expected:
+      - A line between the two days is drawn
+      - The fewer-than-two-days message is not shown
+    confidence:
+      score: 95
+      rationale: -5 the absence of the message is the other side of the boundary, not stated directly.
+  - id: TC-DASH-007
+    title: Top list shows the 10 highest-scoring of 11 tests in order
+    traces:
+      - requirement: REQ-DASH-002
+        quote: lists the 10 tests with the highest flaky score
+    technique: boundary-value
+    level: ui
+    priority: P1
+    risk: high
+    steps:
+      - Seed 11 tests with distinct scores 5, 10, 15, ... 55
+      - Open the home page
+    expected:
+      - The list has exactly 10 rows
+      - The first row has score 55 and the last row has score 10
+      - The test with score 5 is not listed
+    confidence:
+      score: 95
+      rationale: -5 descending order is implied by "highest" but not stated.
+  - id: TC-DASH-008
+    title: Each top-list row shows score, label and last failure date
+    traces:
+      - requirement: REQ-DASH-002
+        quote: with score, label and last failure date
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Open the home page with demo data
+    expected:
+      - Each row shows a percentage score
+      - Each row shows a Flaky, Watch or Stable label
+      - Each row shows the date of the test's last failure
+    confidence:
+      score: 90
+      rationale: -10 the date format is not specified.
+  - id: TC-DASH-009
+    title: Top list with fewer than 10 scored tests shows all of them
+    traces:
+      - requirement: REQ-DASH-002
+        quote: lists the 10 tests with the highest flaky score
+    technique: boundary-value
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed a project with 3 scored tests
+      - Open the home page
+    expected:
+      - The list has exactly 3 rows
+    confidence:
+      score: 90
+      rationale: -10 behaviour below 10 is inferred.
+  - id: TC-DASH-010
+    title: Tests with Not enough data are left out of the top list
+    traces:
+      - requirement: REQ-DASH-002
+        quote: lists the 10 tests with the highest flaky score
+    technique: error-guessing
+    level: ui
+    priority: P2
+    risk: high
+    steps:
+      - Seed 2 tests with scores and 1 test with too few results
+      - Open the home page
+    expected:
+      - The list has 2 rows
+      - The test without a score is not listed
+    assumptions:
+      - A test with no score is not one of "the tests with the highest flaky score".
+    confidence:
+      score: 65
+      rationale: -15 assumes null scores are not ranked; -20 the spec says nothing about tests without a score in
+        the list.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+  - id: TC-DASH-011
+    title: Clicking a test opens its detail page
+    traces:
+      - requirement: REQ-DASH-003
+        quote: Clicking a test opens its detail page
+    technique: happy-path
+    level: ui
+    priority: P1
+    risk: medium
+    steps:
+      - Open the home page
+      - Click the first test in the top list
+    expected:
+      - The detail page for that test opens
+      - The page title shows the test's suite and name
+    confidence:
+      score: 90
+      rationale: -10 what the detail page shows as its title is not specified.
+  - id: TC-DASH-012
+    title: Result strip shows the last 50 results with the newest on the right
+    traces:
+      - requirement: REQ-DASH-003
+        quote: a strip of its last 50 results, newest on the right
+    technique: boundary-value
+    level: ui
+    priority: P2
+    risk: high
+    steps:
+      - Seed a test with 51 results where only the oldest is skipped and the newest is failed
+      - Open its detail page
+    expected:
+      - The strip has 50 cells
+      - The rightmost cell is the failed result
+      - No skipped cell is shown
+    confidence:
+      score: 100
+      rationale: Count and order are stated exactly.
+  - id: TC-DASH-013
+    title: Result strip cells are coloured and labelled by outcome
+    traces:
+      - requirement: REQ-DASH-003
+        quote: coloured by outcome
+      - requirement: REQ-DASH-007
+        quote: each has a text label or icon
+    technique: equivalence-partitioning
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed a test with one passed, one failed and one skipped result
+      - Open its detail page
+    expected:
+      - The three cells have three different colours
+      - Each cell has a text label or icon naming its outcome
+    confidence:
+      score: 90
+      rationale: -10 the colours themselves are not specified.
+  - id: TC-DASH-014
+    title: Detail page shows the latest failure message and a CI run link
+    traces:
+      - requirement: REQ-DASH-004
+        quote: shows the latest failure message and links to the CI run
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed a test whose latest failed run has message "expected 2 got 3" and URL https://ci.example.com/runs/9
+      - Open its detail page
+    expected:
+      - The message "expected 2 got 3" is shown
+      - A link to https://ci.example.com/runs/9 is shown
+    confidence:
+      score: 95
+      rationale: -5 which run the link points to (latest failure or latest run) is inferred.
+  - id: TC-DASH-015
+    title: Detail page of a test that never failed shows no failure message
+    traces:
+      - requirement: REQ-DASH-004
+        quote: shows the latest failure message
+    technique: error-guessing
+    level: ui
+    priority: P3
+    risk: low
+    steps:
+      - Open the detail page of a test with only passed results
+    expected:
+      - No failure message area is shown, or it says there are no failures
+    assumptions:
+      - A test with no failures shows no message rather than an empty box.
+    confidence:
+      score: 65
+      rationale: -15 assumes the area is hidden or says "no failures"; -20 the spec gives no outcome.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+  - id: TC-DASH-016
+    title: Choosing a branch filter updates the list and the URL
+    traces:
+      - requirement: REQ-DASH-005
+        quote: Users can filter by project and branch
+      - requirement: REQ-DASH-005
+        quote: Filters are kept in the URL
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Seed test `cart › totals` as flaky only on main and test `checkout › applies coupon` as flaky only on feature/coupons
+      - Open the home page
+      - Choose project demo-shop and branch feature/coupons in the filters
+    expected:
+      - The top list shows `checkout › applies coupon`
+      - The top list does not show `cart › totals`
+      - The URL contains the project and branch
+    confidence:
+      score: 90
+      rationale: -10 the URL parameter names are not specified.
+    review:
+      status: draft
+      notes: 'test-reviewer: "only results from the branch are used" could not be observed; seeded two tests so
+        the filter has a visible effect.'
+  - id: TC-DASH-017
+    title: Opening a shared filter URL applies the filters
+    traces:
+      - requirement: REQ-DASH-005
+        quote: Filters are kept in the URL so links can be shared
+    technique: state-transition
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Copy the URL from TC-DASH-016
+      - Open it in a new browser profile
+    expected:
+      - The filters show demo-shop and feature/coupons
+      - The list matches the one in TC-DASH-016
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-DASH-018
+    title: Project with no runs explains how to upload the first report
+    traces:
+      - requirement: REQ-DASH-006
+        quote: Empty states explain what to do next
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Create a project with no runs
+      - Open the home page filtered to it
+    expected:
+      - The page says there are no runs yet
+      - The page explains how to upload a report, naming POST /api/runs or the GitHub Action
+    confidence:
+      score: 85
+      rationale: -10 the exact text is not specified; -5 "explain" is vague.
+  - id: TC-DASH-019
+    title: Pages pass the WCAG 2.2 AA colour contrast check
+    traces:
+      - requirement: REQ-DASH-007
+        quote: Pages meet WCAG 2.2 AA colour contrast
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Run an automated contrast check (for example axe-core) on the home page and a test detail page
+    expected:
+      - No colour contrast violation is reported
+    confidence:
+      score: 90
+      rationale: -10 the checking tool is not specified; automated checks miss some cases.

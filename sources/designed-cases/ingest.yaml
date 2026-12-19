@@ -1,0 +1,1159 @@
+area: INGEST
+spec: 01-ingest.md
+cases:
+  # REQ-INGEST-001: authentication
+  - id: TC-INGEST-001
+    title: Upload with a valid project token is accepted
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: A CI job can upload a report with POST /api/runs
+      - requirement: REQ-INGEST-008
+        quote: A successful upload returns HTTP 201
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    preconditions:
+      - Project `demo-shop` exists with API token `testData.token`
+    steps:
+      - "Send POST /api/runs?commit=a1b2c3d&branch=main&runUrl=https://ci.example.com/runs/1 with header `Authorization: Bearer <testData.token>`, Content-Type application/xml and the JUnit report in `testData.report`"
+    expected:
+      - The response status is 201
+    testData:
+      token: demo-shop-token-0123456789abcdef0123
+      report: JUnit XML with one passing testcase `checkout › applies coupon`
+    confidence:
+      score: 100
+      rationale: Endpoint, header format and success status (REQ-INGEST-008) are stated exactly.
+    review:
+      status: draft
+      notes: "test-reviewer: added the REQ-INGEST-008 trace, because the 201 it asserts is only stated there."
+
+  - id: TC-INGEST-002
+    title: Upload with no Authorization header returns 401
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: A missing or wrong token returns HTTP 401
+    technique: negative
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Send a valid JUnit upload to POST /api/runs without an Authorization header
+    expected:
+      - The response status is 401
+      - No run is stored for any project
+    confidence:
+      score: 100
+      rationale: Status code and condition are stated exactly.
+
+  - id: TC-INGEST-003
+    title: Upload with a wrong token returns 401
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: A missing or wrong token returns HTTP 401
+    technique: negative
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - "Send a valid JUnit upload to POST /api/runs with `Authorization: Bearer wrong-token-0000000000000000000000`"
+    expected:
+      - The response status is 401
+      - No run is stored for any project
+    confidence:
+      score: 100
+      rationale: Status code and condition are stated exactly.
+
+  - id: TC-INGEST-004
+    title: Upload is stored under the project that owns the token
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: authenticated by a per-project API token
+    technique: equivalence-partitioning
+    level: api
+    priority: P1
+    risk: high
+    preconditions:
+      - Projects `demo-shop` and `demo-blog` exist, each with its own token
+    steps:
+      - Upload a valid JUnit report with the `demo-blog` token
+      - Open the `demo-shop` and `demo-blog` dashboards
+    expected:
+      - The run appears under `demo-blog` only
+      - "`demo-shop` shows no new run"
+    assumptions:
+      - The token alone identifies the project; the request carries no separate project field.
+    confidence:
+      score: 75
+      rationale: -15 assumes the token decides the project; -10 where the run appears is inferred from "per-project".
+    review:
+      status: draft
+      notes: "test-reviewer: retitled; the old title did not say which project the run belongs to."
+
+  - id: TC-INGEST-005
+    title: Token sent with a scheme other than Bearer returns 401
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: "sent as Authorization: Bearer <token>"
+    technique: error-guessing
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - "Send a valid JUnit upload with the correct token but as `Authorization: Basic <token>`"
+    expected:
+      - The response status is 401
+    assumptions:
+      - A wrongly formatted Authorization header counts as a missing token.
+    confidence:
+      score: 65
+      rationale: -15 assumes a malformed header is treated as missing; -20 the outcome for a wrong scheme is not in the spec.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  - id: TC-INGEST-006
+    title: Stored token is a SHA-256 hash, never the plain token
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: Tokens are stored only as SHA-256 hashes
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Create a project and note the token printed once
+      - Read the project's row in the database
+    expected:
+      - The stored token value equals the hex SHA-256 of the printed token
+      - The plain token does not appear in any column of the project row
+    assumptions:
+      - The hash is stored as lower-case hex.
+    confidence:
+      score: 75
+      rationale: -15 assumes hex encoding; -10 needs database access that the spec does not describe.
+
+  # REQ-INGEST-002: formats chosen by Content-Type
+  - id: TC-INGEST-007
+    title: JUnit report with Content-Type application/xml is accepted
+    traces:
+      - requirement: REQ-INGEST-002
+        quote: application/xml or text/xml for JUnit
+    technique: equivalence-partitioning
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a valid JUnit report with Content-Type application/xml and a valid token
+    expected:
+      - The response status is 201
+    confidence:
+      score: 100
+      rationale: Content type and format are stated exactly.
+
+  - id: TC-INGEST-008
+    title: JUnit report with Content-Type text/xml is accepted
+    traces:
+      - requirement: REQ-INGEST-002
+        quote: application/xml or text/xml for JUnit
+    technique: equivalence-partitioning
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid JUnit report with Content-Type text/xml and a valid token
+    expected:
+      - The response status is 201
+    confidence:
+      score: 100
+      rationale: Content type and format are stated exactly.
+
+  - id: TC-INGEST-009
+    title: Playwright JSON report with Content-Type application/json is accepted
+    traces:
+      - requirement: REQ-INGEST-002
+        quote: application/json for Playwright
+    technique: equivalence-partitioning
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a valid Playwright JSON reporter output with Content-Type application/json and a valid token
+    expected:
+      - The response status is 201
+    confidence:
+      score: 100
+      rationale: Content type and format are stated exactly.
+
+  - id: TC-INGEST-010
+    title: Upload with Content-Type text/plain returns 415
+    traces:
+      - requirement: REQ-INGEST-002
+        quote: Any other type returns HTTP 415
+    technique: negative
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid JUnit report with Content-Type text/plain and a valid token
+    expected:
+      - The response status is 415
+      - No run is stored
+    confidence:
+      score: 95
+      rationale: -5 "nothing stored" is implied by the rejection rather than stated for 415.
+
+  - id: TC-INGEST-011
+    title: Content-Type with a charset parameter is accepted
+    traces:
+      - requirement: REQ-INGEST-002
+        quote: The format is chosen by Content-Type
+    technique: error-guessing
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid Playwright report with Content-Type `application/json; charset=utf-8`
+    expected:
+      - The response status is 201
+    assumptions:
+      - Media type parameters such as charset are ignored when choosing the format.
+    confidence:
+      score: 65
+      rationale: -15 assumes parameters are ignored; -20 the spec only lists bare media types, so the outcome comes from HTTP practice.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  - id: TC-INGEST-012
+    title: Upload with no Content-Type header returns 415
+    traces:
+      - requirement: REQ-INGEST-002
+        quote: Any other type returns HTTP 415
+    technique: error-guessing
+    level: api
+    priority: P3
+    risk: low
+    steps:
+      - Upload a valid JUnit report with a valid token and no Content-Type header
+    expected:
+      - The response status is 415
+    assumptions:
+      - A missing Content-Type counts as "any other type".
+    confidence:
+      score: 85
+      rationale: -15 assumes a missing header falls under "any other type".
+
+  # REQ-INGEST-003: run metadata
+  - id: TC-INGEST-013
+    title: Upload records commit, branch, run URL and start time from the query
+    traces:
+      - requirement: REQ-INGEST-003
+        quote: Each upload records commit SHA, branch, CI run URL and start time
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a valid report with commit, branch, runUrl and startedAt from `testData`
+      - Open the uploaded test's detail page
+    expected:
+      - The stored commit is `a1b2c3d`
+      - The stored branch is `feature/coupons`
+      - The stored run URL is `https://ci.example.com/runs/42`
+      - The stored start time is 2026-12-01T10:00:00Z
+    testData:
+      commit: a1b2c3d
+      branch: feature/coupons
+      runUrl: https://ci.example.com/runs/42
+      startedAt: "2026-12-01T10:00:00Z"
+    confidence:
+      score: 90
+      rationale: -10 how the stored values are observed (detail page or database) is not specified.
+    review:
+      status: draft
+      notes: "test-reviewer: split one expected item with four facts into four, so a failure names the wrong field."
+
+  - id: TC-INGEST-014
+    title: Upload without the commit parameter is rejected and nothing is stored
+    traces:
+      - requirement: REQ-INGEST-003
+        quote: commit, branch and runUrl are required
+    technique: negative
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a valid report with branch and runUrl but no commit
+    expected:
+      - The response status is 400
+      - The error message names the missing commit parameter
+      - No run is stored
+    assumptions:
+      - A missing required parameter returns 400, the same as an invalid file in REQ-INGEST-004.
+    confidence:
+      score: 65
+      rationale: -15 assumes 400; the spec says the parameter is required but not how a missing one is answered. -10 the message text is inferred; -10 REQ-INGEST-003 and 004 interact.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  - id: TC-INGEST-015
+    title: Upload without the branch parameter is rejected
+    traces:
+      - requirement: REQ-INGEST-003
+        quote: commit, branch and runUrl are required
+    technique: negative
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid report with commit and runUrl but no branch
+    expected:
+      - The response status is 400
+      - No run is stored
+    assumptions:
+      - A missing required parameter returns 400.
+    confidence:
+      score: 75
+      rationale: -15 assumes 400 for a missing parameter; -10 REQ-INGEST-003 and 004 interact.
+
+  - id: TC-INGEST-016
+    title: Upload without the runUrl parameter is rejected
+    traces:
+      - requirement: REQ-INGEST-003
+        quote: commit, branch and runUrl are required
+    technique: negative
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid report with commit and branch but no runUrl
+    expected:
+      - The response status is 400
+      - No run is stored
+    assumptions:
+      - A missing required parameter returns 400.
+    confidence:
+      score: 75
+      rationale: -15 assumes 400 for a missing parameter; -10 REQ-INGEST-003 and 004 interact.
+
+  - id: TC-INGEST-017
+    title: Start time defaults to the upload time when startedAt is missing
+    traces:
+      - requirement: REQ-INGEST-003
+        quote: startedAt defaults to the upload time
+    technique: happy-path
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Note the current time
+      - Upload a valid report with commit, branch and runUrl but no startedAt
+    expected:
+      - The stored start time is not earlier than the time noted before the request
+      - The stored start time is not later than the time the response arrived
+    confidence:
+      score: 90
+      rationale: -10 how the value is observed is not specified.
+    review:
+      status: draft
+      notes: "test-reviewer: replaced \"within a few seconds\" with exact bounds a script can assert; that removed the timing deduction."
+
+  - id: TC-INGEST-018
+    title: Upload with a startedAt that is not ISO 8601 is rejected
+    traces:
+      - requirement: REQ-INGEST-003
+        quote: startedAt (ISO 8601)
+    technique: error-guessing
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid report with startedAt=`yesterday`
+    expected:
+      - The response status is 400
+      - No run is stored
+    assumptions:
+      - An invalid startedAt is rejected instead of falling back to the upload time.
+    confidence:
+      score: 65
+      rationale: -15 assumes rejection over fallback; -20 the spec gives no outcome for a malformed date.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  # REQ-INGEST-004: invalid files
+  - id: TC-INGEST-019
+    title: Malformed JUnit XML returns 400 naming the problem
+    traces:
+      - requirement: REQ-INGEST-004
+        quote: Invalid or unsupported files return HTTP 400 with a message naming the problem
+    technique: negative
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload `<testsuite><testcase name="a">` (unclosed tags) with Content-Type application/xml and a valid token
+    expected:
+      - The response status is 400
+      - The response message says the XML could not be parsed
+    confidence:
+      score: 90
+      rationale: -10 the exact message text is not specified.
+
+  - id: TC-INGEST-020
+    title: Rejected upload stores nothing
+    traces:
+      - requirement: REQ-INGEST-004
+        quote: Nothing is stored
+    technique: negative
+    level: api
+    priority: P1
+    risk: high
+    preconditions:
+      - Project `demo-shop` has exactly 3 runs
+    steps:
+      - 'Upload malformed JSON `{"suites": [` with Content-Type application/json and a valid token'
+      - Count the project's runs and results
+    expected:
+      - The response status is 400
+      - The project still has exactly 3 runs and the same number of results
+    confidence:
+      score: 100
+      rationale: Status code and "nothing is stored" are stated exactly.
+
+  - id: TC-INGEST-021
+    title: Well-formed JSON that is not a Playwright report returns 400
+    traces:
+      - requirement: REQ-INGEST-004
+        quote: Invalid or unsupported files return HTTP 400
+    technique: equivalence-partitioning
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - 'Upload `{"hello": "world"}` with Content-Type application/json and a valid token'
+    expected:
+      - The response status is 400
+      - The response message names the problem, for example that no Playwright suites were found
+    confidence:
+      score: 90
+      rationale: -10 the exact message text is not specified.
+
+  - id: TC-INGEST-022
+    title: Playwright JSON sent as application/xml returns 400
+    traces:
+      - requirement: REQ-INGEST-004
+        quote: Invalid or unsupported files return HTTP 400
+      - requirement: REQ-INGEST-002
+        quote: The format is chosen by Content-Type
+    technique: decision-table
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a valid Playwright JSON report with Content-Type application/xml and a valid token
+    expected:
+      - The response status is 400
+      - No run is stored
+    confidence:
+      score: 90
+      rationale: -10 REQ-INGEST-002 and 004 interact; the format comes from the header, so the body is invalid XML.
+
+  # REQ-INGEST-005: size limit
+  - id: TC-INGEST-023
+    title: Upload of exactly 10 MB is accepted
+    traces:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - Upload a valid JUnit report padded to exactly `testData.limitBytes` bytes
+    expected:
+      - The response status is 201
+    testData:
+      limitBytes: 10485760
+    assumptions:
+      - 10 MB means 10 × 1024 × 1024 = 10,485,760 bytes, not 10,000,000.
+    confidence:
+      score: 85
+      rationale: -15 assumes binary megabytes; the spec does not define MB.
+
+  - id: TC-INGEST-024
+    title: Upload one byte over 10 MB returns 413
+    traces:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+    technique: boundary-value
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a valid JUnit report padded to `testData.limitBytes` + 1 bytes
+    expected:
+      - The response status is 413
+      - No run is stored
+    testData:
+      limitBytes: 10485760
+    assumptions:
+      - 10 MB means 10,485,760 bytes.
+    confidence:
+      score: 85
+      rationale: -15 assumes binary megabytes.
+
+  - id: TC-INGEST-025
+    title: Upload one byte under 10 MB is accepted
+    traces:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - Upload a valid JUnit report padded to `testData.limitBytes` - 1 bytes
+    expected:
+      - The response status is 201
+    testData:
+      limitBytes: 10485760
+    assumptions:
+      - 10 MB means 10,485,760 bytes.
+    confidence:
+      score: 85
+      rationale: -15 assumes binary megabytes.
+    review:
+      status: draft
+      notes: "test-reviewer: was 10,000,000 bytes, which is 485,760 bytes below the assumed limit, so it tested nothing near the boundary. Now limit - 1. The 10,000,000 question moved to TC-INGEST-056."
+
+  - id: TC-INGEST-026
+    title: Oversized upload with a wrong token returns 401
+    traces:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+      - requirement: REQ-INGEST-001
+        quote: A missing or wrong token returns HTTP 401
+    technique: decision-table
+    level: api
+    priority: P3
+    risk: low
+    steps:
+      - Upload an 11 MB report with a wrong token
+    expected:
+      - The response status is 401
+    assumptions:
+      - Authentication is checked before size, so unauthenticated callers learn nothing about limits.
+    confidence:
+      score: 55
+      rationale: -15 assumes auth comes first; -10 REQ-INGEST-001 and 005 interact with no stated order; -20 the order comes from security practice, not the spec.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  # REQ-INGEST-006: re-upload replaces
+  - id: TC-INGEST-027
+    title: Re-uploading the same run URL replaces the earlier results
+    traces:
+      - requirement: REQ-INGEST-006
+        quote: Re-uploading the same CI run (same run URL within a project) replaces the earlier results instead of duplicating them
+    technique: state-transition
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload report A (3 results) with runUrl `https://ci.example.com/runs/7`
+      - Upload report B (2 results) with the same runUrl and token
+      - Count the project's runs and results for that run URL
+    expected:
+      - The project has one run for that run URL
+      - The run holds the 2 results from report B and none from report A
+    confidence:
+      score: 100
+      rationale: Condition and outcome are stated exactly.
+
+  - id: TC-INGEST-028
+    title: Same run URL in two projects creates two separate runs
+    traces:
+      - requirement: REQ-INGEST-006
+        quote: same run URL within a project
+    technique: equivalence-partitioning
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a report to `demo-shop` with runUrl `https://ci.example.com/runs/7`
+      - Upload a report to `demo-blog` with the same runUrl
+    expected:
+      - Each project has one run for that run URL
+      - The `demo-shop` run is unchanged by the second upload
+    confidence:
+      score: 90
+      rationale: -10 "within a project" implies other projects are unaffected, but it is not stated.
+
+  - id: TC-INGEST-029
+    title: Different run URLs on the same commit create separate runs
+    traces:
+      - requirement: REQ-INGEST-006
+        quote: same run URL within a project
+    technique: equivalence-partitioning
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a report with commit `a1b2c3d` and runUrl `https://ci.example.com/runs/7`
+      - Upload a report with commit `a1b2c3d` and runUrl `https://ci.example.com/runs/8`
+    expected:
+      - The project has two runs for commit `a1b2c3d`
+    confidence:
+      score: 90
+      rationale: -10 inferred from the rule's condition; needed because flakiness depends on repeated runs of a commit.
+
+  # REQ-INGEST-007: GitHub Action
+  - id: TC-INGEST-030
+    title: GitHub Action step uploads results after a passing test job
+    traces:
+      - requirement: REQ-INGEST-007
+        quote: A reusable GitHub Action step uploads results after a test job
+    technique: happy-path
+    level: e2e
+    priority: P2
+    risk: medium
+    preconditions:
+      - A demo repository workflow runs its tests and then the radar's upload action with a project token secret
+    steps:
+      - Trigger the workflow with all tests passing
+      - Open the project's dashboard
+    expected:
+      - The workflow's upload step succeeds
+      - A new run for the workflow's commit and run URL appears on the dashboard
+    confidence:
+      score: 90
+      rationale: -10 the action's inputs are not named in the spec.
+
+  - id: TC-INGEST-031
+    title: GitHub Action step still uploads when the test job fails
+    traces:
+      - requirement: REQ-INGEST-007
+        quote: even when tests failed
+    technique: negative
+    level: e2e
+    priority: P1
+    risk: high
+    steps:
+      - Trigger the demo workflow with one failing test
+      - Open the project's dashboard
+    expected:
+      - The upload step runs even though the test step failed
+      - The new run shows the failing test as failed
+    confidence:
+      score: 90
+      rationale: -10 the action's inputs are not named in the spec.
+
+  # REQ-INGEST-008: success response
+  - id: TC-INGEST-032
+    title: Successful upload returns 201 with the run ID and outcome counts
+    traces:
+      - requirement: REQ-INGEST-008
+        quote: A successful upload returns HTTP 201 with the run ID and counts of passed, failed and skipped results
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a JUnit report with 3 passed, 2 failed and 1 skipped testcase
+    expected:
+      - The response status is 201
+      - The body contains the new run's ID
+      - The body reports 3 passed, 2 failed and 1 skipped
+    confidence:
+      score: 90
+      rationale: -10 the JSON field names are not specified.
+
+  # REQ-INGEST-010: test identity
+  - id: TC-INGEST-033
+    title: JUnit test is identified by testcase classname and name
+    traces:
+      - requirement: REQ-INGEST-010
+        quote: "JUnit: suite = testcase@classname"
+    technique: happy-path
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Parse `<testsuite name="shop"><testcase classname="checkout" name="applies coupon"/></testsuite>`
+    expected:
+      - The result has suite `checkout` and name `applies coupon`
+    confidence:
+      score: 100
+      rationale: The mapping is stated exactly.
+
+  - id: TC-INGEST-034
+    title: JUnit testcase without classname uses the parent testsuite name
+    traces:
+      - requirement: REQ-INGEST-010
+        quote: or the parent testsuite@name when classname is missing
+    technique: equivalence-partitioning
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - Parse `<testsuite name="shop"><testcase name="applies coupon"/></testsuite>`
+    expected:
+      - The result has suite `shop` and name `applies coupon`
+    confidence:
+      score: 100
+      rationale: The fallback is stated exactly.
+
+  - id: TC-INGEST-035
+    title: Playwright suite joins the file path and nested describe titles
+    traces:
+      - requirement: REQ-INGEST-010
+        quote: spec file path plus any describe titles joined by ›
+    technique: happy-path
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Parse a Playwright report where test `applies coupon` is in describe `cart` inside describe `checkout` in file `tests/checkout.spec.ts`
+    expected:
+      - The result has suite `tests/checkout.spec.ts › checkout › cart` and name `applies coupon`
+    assumptions:
+      - The file path and the first describe title are also joined by ` › `.
+    confidence:
+      score: 75
+      rationale: -15 assumes the separator also sits between the path and the first title; -10 the exact form of the path (relative to what) is not specified.
+
+  - id: TC-INGEST-036
+    title: Playwright test outside any describe uses the file path as suite
+    traces:
+      - requirement: REQ-INGEST-010
+        quote: spec file path plus any describe titles
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: medium
+    steps:
+      - Parse a Playwright report with test `loads home` at the top level of `tests/home.spec.ts`
+    expected:
+      - The result has suite `tests/home.spec.ts` and name `loads home`
+    confidence:
+      score: 90
+      rationale: -10 "any describe titles" implies zero is allowed, but the result is inferred.
+
+  # REQ-INGEST-011: JUnit outcomes
+  - id: TC-INGEST-037
+    title: JUnit testcase with a failure child is failed
+    traces:
+      - requirement: REQ-INGEST-011
+        quote: a <failure> or <error> child means failed
+    technique: equivalence-partitioning
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Parse a testcase containing `<failure message="expected 2 got 3"/>`
+    expected:
+      - The outcome is failed
+    confidence:
+      score: 100
+      rationale: The mapping is stated exactly.
+
+  - id: TC-INGEST-038
+    title: JUnit testcase with an error child is failed
+    traces:
+      - requirement: REQ-INGEST-011
+        quote: a <failure> or <error> child means failed
+    technique: equivalence-partitioning
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Parse a testcase containing `<error message="TypeError"/>`
+    expected:
+      - The outcome is failed
+    confidence:
+      score: 100
+      rationale: The mapping is stated exactly.
+
+  - id: TC-INGEST-039
+    title: JUnit testcase with a skipped child is skipped
+    traces:
+      - requirement: REQ-INGEST-011
+        quote: a <skipped> child means skipped
+    technique: equivalence-partitioning
+    level: unit
+    priority: P2
+    risk: medium
+    steps:
+      - Parse a testcase containing `<skipped/>`
+    expected:
+      - The outcome is skipped
+    confidence:
+      score: 100
+      rationale: The mapping is stated exactly.
+
+  - id: TC-INGEST-040
+    title: JUnit testcase with no outcome child is passed
+    traces:
+      - requirement: REQ-INGEST-011
+        quote: means skipped, otherwise passed
+    technique: equivalence-partitioning
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Parse `<testcase classname="checkout" name="applies coupon"><system-out>ok</system-out></testcase>`
+    expected:
+      - The outcome is passed
+    confidence:
+      score: 100
+      rationale: The mapping is stated exactly.
+
+  - id: TC-INGEST-041
+    title: JUnit testcase with both skipped and failure children is failed
+    traces:
+      - requirement: REQ-INGEST-011
+        quote: a <failure> or <error> child means failed
+    technique: decision-table
+    level: unit
+    priority: P3
+    risk: medium
+    steps:
+      - Parse a testcase containing both `<skipped/>` and `<failure/>`
+    expected:
+      - The outcome is failed
+    assumptions:
+      - Failure wins over skipped because it is listed first.
+    confidence:
+      score: 55
+      rationale: -15 assumes failure wins; -10 two rules match and the spec does not say which wins; -20 the outcome comes from reading order, not a stated rule.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  # REQ-INGEST-012: Playwright outcomes and retries
+  - id: TC-INGEST-042
+    title: Playwright statuses map to passed, failed and skipped
+    traces:
+      - requirement: REQ-INGEST-012
+        quote: passed → passed, failed / timedOut / interrupted → failed, skipped → skipped
+    technique: decision-table
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Parse a Playwright report with one test per status in `testData.statuses`
+    expected:
+      - Each result's outcome matches the expected value in `testData.statuses`
+    testData:
+      statuses:
+        passed: passed
+        failed: failed
+        timedOut: failed
+        interrupted: failed
+        skipped: skipped
+    confidence:
+      score: 100
+      rationale: Every mapping is stated exactly.
+
+  - id: TC-INGEST-043
+    title: Playwright test that fails then passes on retry stores two results
+    traces:
+      - requirement: REQ-INGEST-012
+        quote: Each retry attempt is stored as its own result
+      - requirement: REQ-INGEST-008
+        quote: counts of passed, failed and skipped results
+    technique: state-transition
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Upload a Playwright report where `checkout › applies coupon` failed on attempt 1 and passed on retry 1
+      - Read the stored results for that test and run
+    expected:
+      - Two results are stored for the test in that run
+      - One is failed and one is passed
+      - The upload response counts 1 passed and 1 failed
+    confidence:
+      score: 90
+      rationale: -10 the response counts follow from REQ-INGEST-008 counting results, which is inferred.
+    review:
+      status: draft
+      notes: "test-reviewer: added the REQ-INGEST-008 trace for the counts it asserts."
+
+  - id: TC-INGEST-044
+    title: Playwright attempt with an unknown status is rejected
+    traces:
+      - requirement: REQ-INGEST-012
+        quote: Playwright outcome per attempt
+    technique: error-guessing
+    level: unit
+    priority: P3
+    risk: low
+    steps:
+      - Parse a Playwright report with an attempt whose status is `flaky`
+    expected:
+      - The upload returns 400 naming the unknown status
+    assumptions:
+      - An unknown status makes the file invalid (REQ-INGEST-004) rather than being skipped.
+    confidence:
+      score: 55
+      rationale: -15 assumes rejection; -20 the outcome is not in the spec; -10 REQ-INGEST-004 and 012 interact.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  # REQ-INGEST-013: failure message
+  - id: TC-INGEST-045
+    title: Failure message of exactly 2,000 characters is stored in full
+    traces:
+      - requirement: REQ-INGEST-013
+        quote: trimmed to 2,000 characters
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a failed JUnit testcase whose failure message is 2,000 ASCII characters
+    expected:
+      - The stored message is the same 2,000 characters
+    confidence:
+      score: 100
+      rationale: The limit is stated exactly.
+
+  - id: TC-INGEST-046
+    title: Failure message of 2,001 characters is cut to the first 2,000
+    traces:
+      - requirement: REQ-INGEST-013
+        quote: trimmed to 2,000 characters
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a failed JUnit testcase whose failure message is 2,001 ASCII characters
+    expected:
+      - The stored message is the first 2,000 characters
+    assumptions:
+      - Trimmed means the end is cut off, with no ellipsis added.
+    confidence:
+      score: 85
+      rationale: -15 assumes the end is cut with no marker added.
+
+  - id: TC-INGEST-047
+    title: Only the first failure message is stored when a test has several
+    traces:
+      - requirement: REQ-INGEST-013
+        quote: The first failure message is stored
+    technique: equivalence-partitioning
+    level: unit
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a testcase with `<failure message="first"/>` followed by `<error message="second"/>`
+    expected:
+      - The stored message is `first`
+    confidence:
+      score: 90
+      rationale: -10 "first" could mean first in the file or first in time; for one testcase the file order is inferred.
+
+  - id: TC-INGEST-048
+    title: Failure message with multi-byte characters is cut by characters, not bytes
+    traces:
+      - requirement: REQ-INGEST-013
+        quote: trimmed to 2,000 characters
+    technique: error-guessing
+    level: unit
+    priority: P3
+    risk: low
+    steps:
+      - Upload a failed testcase whose message is 2,001 copies of `é`
+    expected:
+      - The stored message is 2,000 copies of `é`
+      - The message is valid text with no broken character at the end
+    assumptions:
+      - A character means a Unicode character, not a byte or a UTF-16 unit.
+    confidence:
+      score: 65
+      rationale: -15 assumes Unicode characters; -20 the outcome for multi-byte text comes from good practice.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+
+  # REQ-INGEST-014: empty reports
+  - id: TC-INGEST-049
+    title: JUnit report with zero testcases returns 400
+    traces:
+      - requirement: REQ-INGEST-014
+        quote: A report with zero test results returns HTTP 400
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload `<testsuites><testsuite name="empty"/></testsuites>` with a valid token
+    expected:
+      - The response status is 400
+      - No run is stored
+    confidence:
+      score: 95
+      rationale: -5 "no run is stored" comes from REQ-INGEST-004, which this rule implies but does not repeat.
+
+  - id: TC-INGEST-050
+    title: Playwright report with zero tests returns 400
+    traces:
+      - requirement: REQ-INGEST-014
+        quote: A report with zero test results returns HTTP 400
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a Playwright report whose `suites` array is empty
+    expected:
+      - The response status is 400
+    confidence:
+      score: 100
+      rationale: Status code and condition are stated exactly.
+
+  - id: TC-INGEST-051
+    title: Report with exactly one test result is accepted
+    traces:
+      - requirement: REQ-INGEST-014
+        quote: A report with zero test results returns HTTP 400
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Upload a JUnit report with a single passing testcase
+    expected:
+      - The response status is 201
+      - The response counts 1 passed, 0 failed and 0 skipped
+    confidence:
+      score: 95
+      rationale: -5 acceptance of one result is the other side of the boundary, not stated directly.
+
+  # REQ-INGEST-015: externally chosen tokens
+  - id: TC-INGEST-052
+    title: Registering a project with a 32-character token succeeds
+    traces:
+      - requirement: REQ-INGEST-015
+        quote: at least 32 printable ASCII characters
+    technique: boundary-value
+    level: e2e
+    priority: P1
+    risk: high
+    steps:
+      - Run `npm run project:register` for project `demo-ci` with a token of exactly 32 printable ASCII characters
+      - Upload a valid report with that token
+    expected:
+      - The project is created and the token is not printed
+      - The upload returns 201
+    confidence:
+      score: 90
+      rationale: -10 the command used to register is not named in the spec.
+
+  - id: TC-INGEST-053
+    title: Registering a project with a 31-character token is refused
+    traces:
+      - requirement: REQ-INGEST-015
+        quote: at least 32 printable ASCII characters
+    technique: boundary-value
+    level: e2e
+    priority: P1
+    risk: high
+    steps:
+      - Run the register command for project `demo-ci` with a 31-character token
+    expected:
+      - The command fails with a message about the token length
+      - No project `demo-ci` is created
+    confidence:
+      score: 80
+      rationale: -10 the form of the refusal is not specified; -10 the command is not named.
+
+  - id: TC-INGEST-054
+    title: Registering a token that contains a space is refused
+    traces:
+      - requirement: REQ-INGEST-015
+        quote: with no whitespace
+    technique: negative
+    level: e2e
+    priority: P2
+    risk: medium
+    steps:
+      - Run the register command with a 40-character token that has a space in the middle
+    expected:
+      - The command fails with a message about whitespace
+      - No project is created
+    confidence:
+      score: 80
+      rationale: -10 the form of the refusal is not specified; -10 the command is not named.
+
+  - id: TC-INGEST-055
+    title: Registering a token with a non-ASCII character is refused
+    traces:
+      - requirement: REQ-INGEST-015
+        quote: at least 32 printable ASCII characters
+    technique: equivalence-partitioning
+    level: e2e
+    priority: P2
+    risk: medium
+    steps:
+      - Run the register command with a 40-character token containing `é`
+    expected:
+      - The command fails
+      - No project is created
+    confidence:
+      score: 80
+      rationale: -10 the form of the refusal is not specified; -10 the command is not named.
+
+  # Added by test-reviewer
+  - id: TC-INGEST-056
+    title: Upload of 10,000,001 bytes is accepted only if 10 MB means 10,485,760 bytes
+    traces:
+      - requirement: REQ-INGEST-005
+        quote: Uploads over 10 MB return HTTP 413
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - Upload a valid JUnit report padded to 10,000,001 bytes
+    expected:
+      - The response status is 201
+    assumptions:
+      - 10 MB means 10,485,760 bytes. If it means 10,000,000, the expected status is 413.
+    confidence:
+      score: 65
+      rationale: -15 assumes binary megabytes; -20 the expected status flips with a definition the spec does not give.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted. test-reviewer: this size sits between the two possible limits, so it is the one case that tells them apart. Is 10 MB 10,000,000 or 10,485,760 bytes?"
+
+  - id: TC-INGEST-057
+    title: Bearer header with an empty token returns 401
+    traces:
+      - requirement: REQ-INGEST-001
+        quote: A missing or wrong token returns HTTP 401
+    technique: negative
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - "Send a valid JUnit upload with the header `Authorization: Bearer ` and nothing after it"
+    expected:
+      - The response status is 401
+      - No run is stored
+    assumptions:
+      - An empty token counts as a missing token.
+    confidence:
+      score: 85
+      rationale: -15 assumes an empty token is treated as missing.
+    review:
+      status: draft
+      notes: "test-reviewer: added; the designer covered no header, a wrong token and a wrong scheme, but not an empty token."

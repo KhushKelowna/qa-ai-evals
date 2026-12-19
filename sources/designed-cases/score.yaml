@@ -1,0 +1,556 @@
+# Designed from specs/flaky-test-radar/02-flaky-score.md by the test-designer instructions.
+area: SCORE
+spec: 02-flaky-score.md
+cases:
+  - id: TC-SCORE-001
+    title: Skipped results do not count towards the 5-result minimum
+    traces:
+      - requirement: REQ-SCORE-001
+        quote: Only passed and failed results count
+      - requirement: REQ-SCORE-001
+        quote: skipped results are ignored
+    technique: equivalence-partitioning
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Score a test with the results in `testData.results`
+    expected:
+      - The score is null ("Not enough data")
+    testData:
+      now: '2026-12-17T12:00:00Z'
+      results: 'commit c1: passed, failed; commit c2: passed, passed; commit c3: skipped, skipped, skipped (4 counted,
+        3 skipped), all within the last 7 days'
+    confidence:
+      score: 100
+      rationale: Both rules are stated exactly.
+  - id: TC-SCORE-002
+    title: Commit with a pass and a skip is not a flip
+    traces:
+      - requirement: REQ-SCORE-001
+        quote: skipped results are ignored
+      - requirement: REQ-SCORE-004
+        quote: the commit is a flip if it has both a pass and a fail
+    technique: decision-table
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Score a test with the results in `testData.results`
+    expected:
+      - The score is 0
+    testData:
+      now: '2026-12-17T12:00:00Z'
+      results: 'c1: passed, passed; c2: passed, passed; c3: passed, skipped'
+    confidence:
+      score: 90
+      rationale: -10 the skipped result also leaves c3 with one counted result, so it drops out of the denominator;
+        inferred from REQ-SCORE-004 and 005 together.
+  - id: TC-SCORE-003
+    title: Four counted results give no score
+    traces:
+      - requirement: REQ-SCORE-002
+        quote: needs at least 5 counted results in the window
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with 4 counted results: c1 passed, failed; c2 passed, passed'
+    expected:
+      - The score is null ("Not enough data")
+    testData: &id001
+      now: '2026-12-17T12:00:00Z'
+    confidence:
+      score: 100
+      rationale: The minimum is stated exactly.
+  - id: TC-SCORE-004
+    title: Exactly 5 counted results give a score
+    traces:
+      - requirement: REQ-SCORE-002
+        quote: needs at least 5 counted results in the window
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with 5 counted results, all older than 7 days: c1 passed, failed; c2 passed, passed, passed'
+    expected:
+      - The score is 50
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: '"At least 5" is stated exactly; 1 flipped / 2 commits.'
+    review:
+      status: draft
+      notes: 'test-reviewer: expected "a number, not null" would pass with any wrong formula. Dates fixed and the
+        exact score asserted.'
+  - id: TC-SCORE-005
+    title: Shows Not enough data below the minimum
+    traces:
+      - requirement: REQ-SCORE-002
+        quote: Below that it shows "Not enough data"
+    technique: happy-path
+    level: ui
+    priority: P2
+    risk: medium
+    steps:
+      - Open the detail page of a test with 3 counted results
+    expected:
+      - The score area shows the text "Not enough data"
+      - No percentage is shown
+    confidence:
+      score: 100
+      rationale: The text is stated exactly.
+  - id: TC-SCORE-006
+    title: Result from 29 days ago is inside the window
+    traces:
+      - requirement: REQ-SCORE-003
+        quote: The window is the last 30 days of runs
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with today''s results c1: passed, passed and c2: passed, passed, plus one failed result on
+        commit c3 run 29 days ago'
+    expected:
+      - The score is 0, not null
+    testData: *id001
+    confidence:
+      score: 90
+      rationale: -10 depends on how a "day" is measured, which the spec leaves open; 29 days is safe either way.
+    review:
+      status: draft
+      notes: 'test-reviewer: "gets a score" was not assertable. c3 has one result, so it only changes the count:
+        the score must be 0, not null.'
+  - id: TC-SCORE-007
+    title: Result from 31 days ago is outside the window
+    traces:
+      - requirement: REQ-SCORE-003
+        quote: The window is the last 30 days of runs
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with today''s results c1: passed, passed and c2: passed, passed, plus one result on commit
+        c3 run 31 days ago'
+    expected:
+      - The score is null because only 4 results are counted
+    testData: *id001
+    confidence:
+      score: 90
+      rationale: -10 day measurement is open; 31 days is outside either way.
+  - id: TC-SCORE-008
+    title: Result exactly 30 days old is inside the window
+    traces:
+      - requirement: REQ-SCORE-003
+        quote: The window is the last 30 days of runs
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with today''s results c1: passed, passed and c2: passed, passed, plus one result on commit
+        c3 run exactly 30 × 24 hours before `testData.now`'
+    expected:
+      - The score is 0, not null
+    testData: *id001
+    assumptions:
+      - The window includes a run started exactly 30 days before now.
+    confidence:
+      score: 75
+      rationale: -15 assumes the boundary is inclusive; -10 time measurement is open.
+    review:
+      status: draft
+      notes: 'test-reviewer: "gets a score" was not assertable; now asserts 0, not null.'
+  - id: TC-SCORE-009
+    title: Results from all branches count together
+    traces:
+      - requirement: REQ-SCORE-003
+        quote: last 30 days of runs on any branch
+    technique: equivalence-partitioning
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with c1 on branch main: passed, passed, passed and c2 on branch feature/coupons: passed, failed,
+        all recent'
+    expected:
+      - The score is 50
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: '"Any branch" is stated exactly; c1 and c2 each weigh 2, one is flipped.'
+    review:
+      status: draft
+      notes: 'test-reviewer: expected now asserts the value instead of "gets a score".'
+  - id: TC-SCORE-010
+    title: Commit with a pass and a fail is a flip
+    traces:
+      - requirement: REQ-SCORE-004
+        quote: the commit is a flip if it has both a pass and a fail
+    technique: happy-path
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with c1: passed, failed; c2: passed, passed; c3: passed, passed (all older than 7 days)'
+    expected:
+      - The score is 33
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: 1 flipped / 3 commits = 33.3, rounded to 33; every rule used is stated.
+  - id: TC-SCORE-011
+    title: Commit with only passes is not a flip
+    traces:
+      - requirement: REQ-SCORE-004
+        quote: For each commit with 2 or more results for the test
+    technique: equivalence-partitioning
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with c1: passed, passed, passed; c2: passed, passed'
+    expected:
+      - The score is 0
+      - The label is Stable
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-SCORE-012
+    title: Commit with only failures is not a flip
+    traces:
+      - requirement: REQ-SCORE-004
+        quote: has both a pass and a fail
+    technique: equivalence-partitioning
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with c1: failed, failed, failed; c2: failed, failed'
+    expected:
+      - The score is 0
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: A flip needs both outcomes; stated exactly.
+  - id: TC-SCORE-013
+    title: Commits with one result are left out of the flip rate
+    traces:
+      - requirement: REQ-SCORE-005
+        quote: Flip rate = flipped commits / commits with 2 or more results
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with c1: passed, failed; c2: passed, passed; c3: failed; c4: passed (all older than 7 days)'
+    expected:
+      - The score is 50, not 25
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: 1 flipped / 2 eligible commits; the denominator is stated exactly.
+  - id: TC-SCORE-014
+    title: Recent flipped commit weighs twice an old stable one
+    traces:
+      - requirement: REQ-SCORE-009
+        quote: A commit weighs 2 if its most recent run started in the last 7 days, otherwise 1
+    technique: decision-table
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with commit A (run 2 days ago): passed, failed; commit B (run 20 days ago): passed, passed,
+        passed'
+    expected:
+      - The score is 67
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: 2 / (2 + 1) = 66.7, rounded to 67; formula stated exactly.
+  - id: TC-SCORE-015
+    title: Old flipped commit weighs half a recent stable one
+    traces:
+      - requirement: REQ-SCORE-009
+        quote: Score = sum of weights of flipped commits / sum of weights of commits with 2 or more results
+    technique: decision-table
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with commit A (run 20 days ago): passed, failed; commit B (run 2 days ago): passed, passed,
+        passed'
+    expected:
+      - The score is 33
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: 1 / (1 + 2) = 33.3, rounded to 33.
+  - id: TC-SCORE-016
+    title: Commit weight follows its most recent run, not its oldest
+    traces:
+      - requirement: REQ-SCORE-009
+        quote: A commit weighs 2 if its most recent run started in the last 7 days
+    technique: state-transition
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with commit A run 20 days ago (passed) and re-run 1 day ago (failed); commit B run 15 days
+        ago: passed, passed, passed'
+    expected:
+      - The score is 67
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: A weighs 2 because its latest run is recent; 2 / 3 rounded.
+  - id: TC-SCORE-017
+    title: Commit last run exactly 7 days ago weighs 2
+    traces:
+      - requirement: REQ-SCORE-009
+        quote: started in the last 7 days
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with commit A, last run exactly 7 × 24 hours before now: passed, failed; commit B run 20 days
+        ago: passed, passed, passed'
+    expected:
+      - The score is 67
+    testData: *id001
+    assumptions:
+      - A run exactly 7 days old is "in the last 7 days".
+    confidence:
+      score: 75
+      rationale: -15 assumes the 7-day boundary is inclusive, as assumed for 30 days; -10 time measurement is open.
+  - id: TC-SCORE-018
+    title: Every commit flipped gives a score of 100
+    traces:
+      - requirement: REQ-SCORE-007
+        quote: a percentage from 0 to 100
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with c1: passed, failed; c2: failed, passed; c3: passed, failed'
+    expected:
+      - The score is 100
+      - The label is Flaky
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: Upper bound and label stated exactly.
+  - id: TC-SCORE-019
+    title: Score of 12.5 rounds to 13
+    traces:
+      - requirement: REQ-SCORE-007
+        quote: rounded to a whole number
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - Score a test with 8 old commits of 2 results each, one of them flipped
+    expected:
+      - The score is 13
+    testData: *id001
+    assumptions:
+      - Halves round up (12.5 → 13), not to even (12.5 → 12).
+    confidence:
+      score: 85
+      rationale: -15 assumes halves round up; the spec does not name a rounding mode.
+  - id: TC-SCORE-020
+    title: Score of 10 is labelled Flaky
+    traces:
+      - requirement: REQ-SCORE-008
+        quote: A test with a score of 10 or more is labelled Flaky
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Label a score of 10
+    expected:
+      - The label is Flaky
+    confidence:
+      score: 100
+      rationale: Boundary and label stated exactly.
+  - id: TC-SCORE-021
+    title: Score of 9 is labelled Watch
+    traces:
+      - requirement: REQ-SCORE-008
+        quote: 1 to 9 is Watch
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Label a score of 9
+    expected:
+      - The label is Watch
+    confidence:
+      score: 100
+      rationale: Boundary and label stated exactly.
+  - id: TC-SCORE-022
+    title: Score of 1 is labelled Watch
+    traces:
+      - requirement: REQ-SCORE-008
+        quote: 1 to 9 is Watch
+    technique: boundary-value
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - Label a score of 1
+    expected:
+      - The label is Watch
+    confidence:
+      score: 100
+      rationale: Boundary and label stated exactly.
+  - id: TC-SCORE-023
+    title: Score of 0 is labelled Stable
+    traces:
+      - requirement: REQ-SCORE-008
+        quote: 0 is Stable
+    technique: boundary-value
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Label a score of 0
+    expected:
+      - The label is Stable
+    confidence:
+      score: 100
+      rationale: Boundary and label stated exactly.
+  - id: TC-SCORE-024
+    title: Raw score of 9.6 is labelled Flaky after rounding to 10
+    traces:
+      - requirement: REQ-SCORE-008
+        quote: A test with a score of 10 or more is labelled Flaky
+      - requirement: REQ-SCORE-007
+        quote: rounded to a whole number
+    technique: decision-table
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - Score a test with one flipped commit run 1 day ago (weight 2) and 19 stable commits of 2 passes each run
+        20 days ago (weight 1 each)
+    expected:
+      - The raw rate is 2 / 21 = 9.52%
+      - The shown score is 10
+      - The label is Flaky
+    testData: *id001
+    assumptions:
+      - Labels are applied to the rounded, shown score, so the number and the label never disagree.
+    confidence:
+      score: 75
+      rationale: -15 assumes the label uses the rounded score; -10 REQ-SCORE-007 and 008 interact and the spec does
+        not say which value the label uses.
+  - id: TC-SCORE-025
+    title: Enough results but no repeated commit gives no score
+    traces:
+      - requirement: REQ-SCORE-010
+        quote: its score is null ("Not enough data")
+    technique: happy-path
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - Score a test with 6 results on 6 different commits, mixing passes and failures
+    expected:
+      - The score is null
+      - The detail page shows "Not enough data"
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: Stated exactly by the clarification.
+  - id: TC-SCORE-026
+    title: Runs dated in the future are ignored
+    traces:
+      - requirement: REQ-SCORE-011
+        quote: Runs that started after "now" (clock skew) are ignored
+    technique: error-guessing
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - Score a test with 4 recent results and one flipped commit whose runs started 1 hour after `testData.now`
+    expected:
+      - Only the 4 recent results are counted
+      - The score is null
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: Stated exactly by the clarification.
+  - id: TC-SCORE-027
+    title: Regression then fix on the next commit scores 0
+    traces:
+      - requirement: REQ-SCORE-012
+        quote: That is a regression and a fix, and it scores 0
+    technique: state-transition
+    level: unit
+    priority: P1
+    risk: high
+    steps:
+      - 'Score a test with c1: failed, failed, failed; c2: passed, passed, passed'
+    expected:
+      - The score is 0
+      - The label is Stable
+    testData: *id001
+    confidence:
+      score: 100
+      rationale: Stated exactly by the clarification.
+  - id: TC-SCORE-028
+    title: Fixed test drops from Flaky to Watch as old flips age out of the 7 days
+    traces:
+      - requirement: REQ-SCORE-006
+        quote: so fixed tests fall off the list quickly
+    technique: state-transition
+    level: unit
+    priority: P2
+    risk: medium
+    steps:
+      - 'Score a test with commit A (run 6 days ago): passed, failed and 9 stable commits of 2 passes each run 1
+        day ago'
+      - Score the same results again with `now` moved 2 days later
+    expected:
+      - The first score is 10 (2 / 20) and the label is Flaky
+      - The second score is 5 (1 / 19) and the label is Watch
+    testData: *id001
+    confidence:
+      score: 85
+      rationale: -10 "quickly" has no stated measure, so the case shows the mechanism with weights from REQ-SCORE-009;
+        -5 "quickly" is vague.
+  - id: TC-SCORE-029
+    title: Commit with one run inside and one outside the window is not eligible
+    traces:
+      - requirement: REQ-SCORE-003
+        quote: The window is the last 30 days of runs
+      - requirement: REQ-SCORE-004
+        quote: For each commit with 2 or more results for the test
+    technique: decision-table
+    level: unit
+    priority: P2
+    risk: high
+    steps:
+      - 'Score a test with c1 run 35 days ago (failed) and re-run 2 days ago (passed); c2 run 1 day ago: passed,
+        passed, passed'
+    expected:
+      - The score is 0
+      - c1 is not counted as a flip
+    testData: *id001
+    confidence:
+      score: 90
+      rationale: -10 REQ-SCORE-003 and 004 interact; the window is applied before grouping by commit, which is inferred.
+    review:
+      status: draft
+      notes: 'test-reviewer: added; no case covered a commit whose runs straddle the window edge.'

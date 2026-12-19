@@ -1,0 +1,341 @@
+# Designed from specs/flaky-test-radar/04-mobile.md by the test-designer instructions.
+area: MOB
+spec: 04-mobile.md
+cases:
+  - id: TC-MOB-001
+    title: App lists the flakiest tests for the chosen project
+    traces:
+      - requirement: REQ-MOB-001
+        quote: lists the flakiest tests for a chosen project
+    technique: happy-path
+    level: mobile
+    priority: P1
+    risk: medium
+    steps:
+      - Open the app on Android
+      - Choose project demo-shop
+    expected:
+      - The list shows demo-shop's tests, highest score first
+    confidence:
+      score: 90
+      rationale: -10 how many tests are listed is not specified.
+  - id: TC-MOB-002
+    title: Choosing another project replaces the list
+    traces:
+      - requirement: REQ-MOB-001
+        quote: for a chosen project
+    technique: state-transition
+    level: mobile
+    priority: P2
+    risk: medium
+    steps:
+      - Choose project demo-shop, then choose demo-blog
+    expected:
+      - The list shows only demo-blog's tests
+    confidence:
+      score: 95
+      rationale: -5 the switch control is not specified.
+  - id: TC-MOB-003
+    title: App runs on iOS as well as Android
+    traces:
+      - requirement: REQ-MOB-001
+        quote: An Expo app for iOS and Android
+    technique: equivalence-partitioning
+    level: mobile
+    priority: P2
+    risk: medium
+    steps:
+      - Repeat TC-MOB-001 on an iOS device or simulator
+    expected:
+      - The list shows the same tests in the same order as on Android
+    confidence:
+      score: 100
+      rationale: Both platforms are stated.
+  - id: TC-MOB-004
+    title: Tapping a test shows its score, label, strip and latest failure
+    traces:
+      - requirement: REQ-MOB-002
+        quote: Tapping a test shows its score, label, result strip and latest failure message
+    technique: happy-path
+    level: mobile
+    priority: P1
+    risk: medium
+    steps:
+      - Tap a test that has failed at least once
+    expected:
+      - The score is shown
+      - The label is shown
+      - A result strip is shown
+      - The latest failure message is shown
+    confidence:
+      score: 100
+      rationale: Every element is stated.
+  - id: TC-MOB-005
+    title: Pull to refresh loads new results
+    traces:
+      - requirement: REQ-MOB-003
+        quote: Pull to refresh reloads data
+    technique: state-transition
+    level: mobile
+    priority: P2
+    risk: medium
+    steps:
+      - Open demo-shop's list
+      - Upload a new run that changes a test's score
+      - Pull down on the list
+    expected:
+      - The changed score is shown without restarting the app
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-MOB-006
+    title: Offline app shows the last loaded data with its time
+    traces:
+      - requirement: REQ-MOB-003
+        quote: Offline, the app shows the last loaded data with a "last updated" time
+    technique: state-transition
+    level: mobile
+    priority: P1
+    risk: medium
+    steps:
+      - Load demo-shop's list online and note the time
+      - Turn on airplane mode
+      - Pull to refresh
+    expected:
+      - The same list is still shown
+      - A "last updated" time equal to the noted time is shown
+    confidence:
+      score: 95
+      rationale: -5 the time format is not specified.
+    review:
+      status: draft
+      notes: 'test-reviewer: removed the app restart: the spec does not say saved data survives a restart, so that
+        is now a separate case with an assumption (TC-MOB-018).'
+  - id: TC-MOB-007
+    title: Offline first launch with no saved data says it cannot load
+    traces:
+      - requirement: REQ-MOB-003
+        quote: Offline, the app shows the last loaded data
+    technique: error-guessing
+    level: mobile
+    priority: P3
+    risk: low
+    steps:
+      - Install the app fresh
+      - Turn on airplane mode and open it
+    expected:
+      - A message says data cannot be loaded offline
+      - No empty list is shown as if there were no tests
+    assumptions:
+      - With no saved data, the app explains it is offline instead of showing an empty list.
+    confidence:
+      score: 65
+      rationale: -15 assumes an explanatory message; -20 the spec gives no outcome when nothing was ever loaded.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+  - id: TC-MOB-008
+    title: Mobile accessibility identifiers match the web data-testid values
+    traces:
+      - requirement: REQ-MOB-004
+        quote: an accessibility identifier matching the web data-testid
+    technique: happy-path
+    level: mobile
+    priority: P2
+    risk: medium
+    steps:
+      - List the accessibility identifiers on the app's list and detail screens
+      - List the data-testid values on the web home and detail pages
+    expected:
+      - Every control that exists on both has the same identifier on both
+    confidence:
+      score: 85
+      rationale: -10 which mobile control "matches" which web element is inferred; -5 needs a mapping the spec does
+        not list.
+  - id: TC-MOB-009
+    title: Projects endpoint returns slug and name sorted by name
+    traces:
+      - requirement: REQ-MOB-005
+        quote: returns every project's slug and name, sorted by name
+    technique: happy-path
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Create projects named Zeta, alpha and Beta
+      - Send GET /api/projects
+    expected:
+      - Every project is returned with its slug and name
+      - They are sorted alpha, Beta, Zeta
+    assumptions:
+      - Sorting by name ignores upper and lower case.
+    confidence:
+      score: 75
+      rationale: -15 assumes sorting ignores case; -10 the sort collation is not specified.
+  - id: TC-MOB-010
+    title: Tests endpoint returns tests flakiest first with all fields
+    traces:
+      - requirement: REQ-MOB-006
+        quote: returns the project's tests with score, label, counts and last failure time, flakiest first
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Send GET /api/projects/demo-shop/tests
+    expected:
+      - Each test has score, label, counts and last failure time
+      - Tests are ordered by score, highest first
+    confidence:
+      score: 90
+      rationale: -10 the JSON field names and the order of tests without a score are not specified.
+  - id: TC-MOB-011
+    title: Tests endpoint with a branch returns only that branch
+    traces:
+      - requirement: REQ-MOB-006
+        quote: An optional branch query narrows to one branch
+    technique: equivalence-partitioning
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Send GET /api/projects/demo-shop/tests?branch=feature/coupons
+    expected:
+      - Scores and counts only use results from feature/coupons
+    confidence:
+      score: 95
+      rationale: -5 how a branch with a slash is encoded in the query is inferred.
+  - id: TC-MOB-012
+    title: Tests endpoint for an unknown project returns 404
+    traces:
+      - requirement: REQ-MOB-006
+        quote: An unknown slug returns 404
+    technique: negative
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Send GET /api/projects/no-such-project/tests
+    expected:
+      - The response status is 404
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-MOB-013
+    title: Single-test endpoint returns history oldest first
+    traces:
+      - requirement: REQ-MOB-007
+        quote: result history (oldest first, at most 50)
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Send GET /api/tests/<id> for a test with 10 results
+    expected:
+      - The history has 10 entries
+      - Each entry is later than the one before it
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-MOB-014
+    title: Single-test endpoint returns the 50 newest results when there are 51
+    traces:
+      - requirement: REQ-MOB-007
+        quote: oldest first, at most 50
+    technique: boundary-value
+    level: api
+    priority: P2
+    risk: high
+    steps:
+      - Send GET /api/tests/<id> for a test with 51 results
+    expected:
+      - The history has 50 entries
+      - The oldest of the 51 results is not included
+    assumptions:
+      - '"At most 50" keeps the newest 50.'
+    confidence:
+      score: 85
+      rationale: -15 assumes the 50 kept are the newest, as on the web strip (REQ-DASH-003).
+  - id: TC-MOB-015
+    title: Single-test endpoint with an unknown id returns 404
+    traces:
+      - requirement: REQ-MOB-007
+        quote: An unknown id returns 404
+    technique: negative
+    level: api
+    priority: P2
+    risk: medium
+    steps:
+      - Send GET /api/tests/does-not-exist
+    expected:
+      - The response status is 404
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-MOB-016
+    title: Read responses carry generatedAt, ISO dates and an open CORS header
+    traces:
+      - requirement: REQ-MOB-008
+        quote: Every read response is JSON with generatedAt (ISO time)
+      - requirement: REQ-MOB-008
+        quote: 'and Access-Control-Allow-Origin: * so the web build'
+    technique: happy-path
+    level: api
+    priority: P1
+    risk: high
+    steps:
+      - Send GET /api/projects, /api/projects/demo-shop/tests and /api/tests/<id>
+    expected:
+      - Each body has a generatedAt that parses as ISO 8601
+      - Every date in each body is an ISO 8601 string
+      - 'Each response has the header Access-Control-Allow-Origin: *'
+    confidence:
+      score: 100
+      rationale: Stated exactly.
+  - id: TC-MOB-017
+    title: 404 responses from the read API also allow any origin
+    traces:
+      - requirement: REQ-MOB-008
+        quote: Every read response is JSON
+    technique: error-guessing
+    level: api
+    priority: P3
+    risk: medium
+    steps:
+      - Send GET /api/tests/does-not-exist
+    expected:
+      - The response is JSON
+      - 'The response has the header Access-Control-Allow-Origin: *'
+    assumptions:
+      - '"Every read response" includes 404 responses, so the web app can show the error.'
+    confidence:
+      score: 65
+      rationale: -15 assumes error responses count as read responses; -20 the spec does not mention errors here.
+    review:
+      status: approved
+      notes: "Approved by Harry on 2026-12-17: assumptions accepted."
+  - id: TC-MOB-018
+    title: Offline data is still shown after the app restarts
+    traces:
+      - requirement: REQ-MOB-003
+        quote: Offline, the app shows the last loaded data
+    technique: state-transition
+    level: mobile
+    priority: P2
+    risk: medium
+    steps:
+      - Load demo-shop's list online
+      - Turn on airplane mode
+      - Close the app completely and open it again
+    expected:
+      - The same list is shown
+      - The "last updated" time is shown
+    assumptions:
+      - '"Last loaded data" is kept on the device, not only in memory.'
+    confidence:
+      score: 85
+      rationale: -15 assumes saved data survives a restart.
+    review:
+      status: draft
+      notes: 'test-reviewer: split from TC-MOB-006, which assumed persistence without saying so.'
