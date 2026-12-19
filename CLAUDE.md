@@ -9,7 +9,7 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 
 - `sources/<name>/` holds files from other repos at the commit in its `SOURCE.json`. Never edit
   them by hand. Change the other repo, then run `npm run sources:sync -- <name> <full-sha>`.
-- `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`).
+- `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`, `REQ-RAG`, `REQ-MET`).
   Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-DATA-004: rejects a quote that is not in the requirement")`.
 - The radar's rules (`REQ-SCORE-…` and the rest) live in its specs. Never re-define them here.
@@ -41,7 +41,10 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 
 ## Commands
 
-- `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate`
+- `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate` / `npm run eval:retrieval -- --check`
+- `npm run ask -- "<question>"` shows what "Ask the specs" retrieves and the prompt it would send.
+- Never tune the retriever or prompt to one dataset question. A change must help the slice it
+  targets without hurting others, and the baseline moves only with `--update` in the same PR.
 - `npm run sources:sync -- <radar-specs|designed-cases> [<commit-sha>]`
 - Run all of them before every commit. CI runs all of them. Never merge with CI red or running.
 

@@ -60,3 +60,50 @@ Datasets live in `datasets/*.yaml`. Every item has a stable ID, and IDs are neve
   summary: items per dataset, answerable and unanswerable counts, spec areas covered, and the
   review status of the reference cases.
 - **REQ-VAL-003:** CI runs the check on every pull request, so a broken dataset cannot merge.
+
+## Ask the specs (`REQ-RAG`)
+
+A small retrieval-augmented assistant that answers questions about Flaky Test Radar from its
+pinned specs. It is the system under test for the spec question dataset.
+
+- **REQ-RAG-001:** The knowledge base is one chunk per requirement in the pinned specs: its ID,
+  area, section and text. Withdrawn requirements are left out. One chunk per requirement means a
+  citation always names exactly one requirement.
+- **REQ-RAG-002:** Retrieval is BM25 (k1 = 1.2, b = 0.75) over each chunk's section heading and
+  text, run locally with no model or API. Text is lowercased and split into words and numbers;
+  common English words are dropped and words lose the suffixes `-ing`, `-ed`, `-es` and `-s`, the
+  same rules as qa-radar-mcp's duplicate search, except that numbers are kept as written because
+  "10 MB" and "2,000 characters" matter in a spec.
+- **REQ-RAG-003:** A search returns the top `k` chunks (default 5) with a score above 0, best
+  first. Ties keep the order of the specs, so results are repeatable.
+- **REQ-RAG-004:** The answer prompt gives the model only the retrieved chunks, each labelled with
+  its ID, and tells it to answer only from them, cite every requirement it uses as
+  `[REQ-AREA-NNN]`, and reply with exactly `The specs don't cover this.` when the chunks don't
+  answer the question.
+- **REQ-RAG-005:** `npm run ask -- "<question>"` prints the retrieved chunks with their scores and
+  the prompt that would be sent, so a person can see what the model sees.
+
+## Metrics (`REQ-MET`)
+
+Deterministic metrics run on every pull request, with no model and no cost.
+
+- **REQ-MET-001:** Retrieval is scored on answerable questions only. For each question:
+  hit@k is 1 if any expected requirement is in the top k; recall@k is the share of expected
+  requirements in the top k; reciprocal rank is 1 / the rank of the first expected requirement,
+  or 0 if none is retrieved.
+- **REQ-MET-002:** A retrieval report gives hit@1, hit@5, recall@5 and MRR over all answerable
+  questions and for each tag, each rounded to 3 decimals, plus the questions that missed at 5.
+- **REQ-MET-003:** Citations are read from an answer as every distinct `REQ-…-NNN` inside square
+  brackets, in order of first appearance.
+- **REQ-MET-004:** Citation checks for one answer: a citation is *unsupported* if it was not in
+  the retrieved chunks (the model cited something it was not shown); citation precision is the
+  share of citations that are expected requirements; citation recall is the share of expected
+  requirements cited. With no citations, precision is 0 for an answerable question.
+- **REQ-MET-005:** An answer is an *abstention* when, ignoring case, surrounding whitespace,
+  curly quotes and a final full stop, it equals `The specs don't cover this`. An abstention on an
+  answerable question is a wrong refusal; anything else on an unanswerable question is a wrong
+  answer.
+- **REQ-MET-006:** `npm run eval:retrieval` scores the retriever on the spec questions and writes
+  the report to `reports/retrieval.json`. With `--check` it fails if any overall metric is below
+  the committed `baselines/retrieval.json`, and with `--update` it rewrites the baseline. CI runs
+  the check, so a change that makes retrieval worse cannot merge unnoticed.
