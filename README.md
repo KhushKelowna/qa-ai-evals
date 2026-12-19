@@ -24,8 +24,8 @@ Part of the AI-first QA lab:
 | Milestone | What it adds | State |
 | --- | --- | --- |
 | 1 | Pinned sources, golden datasets, dataset checks, CI | Done |
-| 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | This PR |
-| 3 | Claude provider (`claude -p`), Promptfoo suites, LLM-as-judge rubrics, first baseline | Planned |
+| 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | Done |
+| 3 | Claude provider (`claude -p`), Promptfoo suite, LLM-as-judge, first live baseline | This PR |
 | 4 | Judge validated against human labels (agreement, Cohen's kappa) | Planned |
 | 5 | Triage agent trajectory checks, test designer scored against the dataset | Planned |
 | 6 | Weekly live run as a regression gate, flaky evals tracked on the radar, results write-up | Planned |
@@ -83,6 +83,38 @@ and checked in milestone 3.
 Try it: `npm run ask -- "Do retries count as flaky?"` prints the retrieved requirements and the
 exact prompt the model would get.
 
+## Answer eval and LLM-as-judge
+
+Retrieval is half of RAG. The other half is whether the answer is right, cites what it used and
+stays inside the spec. [`evals/spec-questions.yaml`](evals/spec-questions.yaml) is a
+[Promptfoo](https://www.promptfoo.dev/) suite that, for every question:
+
+1. retrieves the top 5 requirements with BM25,
+2. asks **Claude Haiku** to answer from those requirements only, citing `[REQ-…]` IDs, or to say
+   exactly "The specs don't cover this.",
+3. grades the answer:
+
+| Check | How | Applies to |
+| --- | --- | --- |
+| Says "the specs don't cover this" | Code | Unanswerable questions (no judge needed) |
+| Doesn't refuse, cites at least one requirement | Code | Answerable |
+| Cites nothing it wasn't shown | Code | Answerable |
+| **Complete**: every expected fact is there, none contradicted | **Claude Sonnet as judge** | Answerable |
+| **Grounded**: every claim is supported by the requirement text | **Claude Sonnet as judge** | Answerable |
+
+The judge's rubric and JSON verdict format are in
+[`src/lib/judge/judge.ts`](src/lib/judge/judge.ts), versioned as `judge-v1`. A bigger model
+grades a smaller one, the judge never sees the dataset's evidence quotes, and the answer goes
+inside tags so it can't instruct the judge. Milestone 4 checks the judge against human labels
+before its verdicts are trusted to gate anything.
+
+**No API key, no per-call bill.** Every model call runs the Claude Code CLI (`claude -p`, no
+tools, no MCP, an empty working folder) with a Claude plan token, `CLAUDE_CODE_OAUTH_TOKEN`.
+The calls refuse to run if `ANTHROPIC_API_KEY` is set. Every answer and verdict is recorded in
+[`cache/llm/`](cache/llm/). Pull requests replay those recordings for free, and a missing one
+fails with a message to run the live eval. The live eval runs only when the owner labels a PR
+`eval-live` or `eval-baseline`, or starts the workflow by hand.
+
 ## Run it
 
 ```bash
@@ -91,11 +123,12 @@ npm run validate      # check the datasets against the pinned sources
 npm test              # unit tests
 npm run eval:retrieval -- --check   # score retrieval against the baseline
 npm run ask -- "How big can an upload be?"
+npm run eval:answers -- --check     # replay recorded answers and judge verdicts
+EVAL_MODE=live npm run eval:answers  # call Claude (needs Claude Code signed in)
 npm run sources:sync -- radar-specs <commit-sha>   # move a pin
 ```
 
-Model calls (from milestone 3) go through the Claude Code CLI with a Claude subscription token
-(`CLAUDE_CODE_OAUTH_TOKEN`), not a paid API key.
+`EVAL_ONLY=RAG-001,RAG-053` limits a run to some questions.
 
 ## How this is built with Claude Code
 
