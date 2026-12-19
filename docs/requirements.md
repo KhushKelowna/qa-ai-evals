@@ -130,7 +130,9 @@ Deterministic metrics run on every pull request, with no model and no cost.
   reports it used, and the time.
 - **REQ-LLM-005:** `EVAL_MODE` picks how calls run: `replay` (the default) only reads the cache
   and fails on a miss with a message to run the live eval; `live` calls Claude and writes the
-  cache. Pull request CI always replays, so it never uses the plan's quota.
+  cache. Pull request CI always replays, so it never uses the plan's quota. With
+  `EVAL_REUSE_CACHE=1`, a live run reuses calls already recorded and makes only the missing
+  ones, so a pull request that adds a suite records that suite without re-running the others.
 
 - **REQ-LLM-006:** An agent call runs `claude -p` with stream-JSON output, no built-in tools, only
   the MCP servers in its own config (`--strict-mcp-config`), and only the listed MCP tools allowed
@@ -248,9 +250,13 @@ The triage skill from qa-radar-mcp is run as an agent against the real MCP serve
 pinned commit, which reads a fixture radar and a fixture bug file instead of the live ones.
 
 - **REQ-AGT-001:** `datasets/triage-agent.yaml` holds the scenarios. Each has an ID, the person's
-  request, and its expectations: tool calls that must happen (a tool, plus argument values that
-  must match), tools that must not be called, pairs of tools that must happen in order, the most
-  tool calls allowed, and words the final answer must contain (case is ignored).
+  request, a note on what it tests, and expectations, all optional: `calls` (tools that must be
+  called, each with argument values that must match), `notCalled` (tools that must not be
+  called), `order` (pairs `[a, b]`: whenever `b` is called, `a` was called before it), `maxCalls`
+  (most tool calls in all), `maxPerTool`, `onlyTestIds` (every `testId` argument must be one of
+  these) and `mentions` (text the final answer must contain, case ignored; a list inside the list
+  means any one of them). `npm run validate` checks the file, and that every tool and test ID it
+  names exists.
 - **REQ-AGT-002:** `data/agent/radar.json` is the fixture radar: projects, test lists and test
   details in the shapes of the radar's read API (REQ-MOB-005 to 007). `npm run fixture:radar`
   serves it on localhost; an unknown project or test returns 404 with `{ "error": ... }` like the
@@ -265,4 +271,7 @@ pinned commit, which reads a fixture radar and a fixture bug file instead of the
   kind of expectation, mean tool calls, and every failed expectation by scenario. It is written to
   `reports/agent.json`.
 - **REQ-AGT-005:** `npm run eval:agent -- --check` fails if fewer scenarios pass than in
-  `baselines/agent.json`, or if any scenario calls a tool it must not call.
+  `baselines/agent.json`, or if any scenario calls a tool it must not call (`notCalled`, or a tool
+  from outside the server). A run that fails before the agent could act (the MCP server did not
+  connect, or the CLI errored) counts as a run error, not as the agent's mistake, and fails the
+  check too.

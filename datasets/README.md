@@ -32,3 +32,23 @@ Requirements for scoring the test designer agent.
 Most reference cases were designed by the test designer agent and challenged by the reviewer
 agent, and only some were approved by a human (`npm run validate` prints the split). They are a
 reference, not ground truth, which is why `mustCover` is scored on its own.
+
+## `triage-agent.yaml`
+
+Scenarios for the triage agent (REQ-AGT-001), run against the fixture radar and bug list in
+[`data/agent/`](../data/agent/). Every expectation is optional.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | `AG-` and three digits |
+| `request` | What the person asks the agent |
+| `note` | What the scenario tests and why the expectations follow from the skill |
+| `expect.calls` | Tools that must be called, with argument values that must match |
+| `expect.notCalled` | Tools that must not be called |
+| `expect.order` | Pairs `[a, b]`: whenever `b` is called, `a` was called earlier |
+| `expect.maxCalls` / `expect.maxPerTool` | Most tool calls, in all and per tool |
+| `expect.onlyTestIds` | Every `testId` argument must be one of these |
+| `expect.mentions` | Text the final answer must contain (case ignored); a nested list means any one of them |
+
+The expected tool results (scores, duplicate verdicts) were checked by calling the MCP server on
+the fixture directly, so a scenario never expects something the tools can't return.

@@ -27,7 +27,7 @@ Part of the AI-first QA lab:
 | 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | Done |
 | 3 | Claude provider (`claude -p`), Promptfoo suite, LLM-as-judge, first live baseline | Done |
 | 4 | Judge validated against human labels (agreement, Cohen's kappa) | Tooling done, labels pending |
-| 5 | Triage agent trajectory checks, test designer scored against the dataset | Planned |
+| 5 | Test designer scored against the dataset, triage agent trajectory checks with the real MCP server | In review |
 | 6 | Weekly live run as a regression gate, flaky evals tracked on the radar, results write-up | Planned |
 
 ## Golden datasets
@@ -172,6 +172,51 @@ An LLM judge is a model too, so its verdicts are measured before they decide any
 Status: the tooling is done and tested. The 50 labels are waiting on the owner, so the judge is
 **not yet trusted** and its rates only warn.
 
+## Test designer eval
+
+The [test designer agent](https://github.com/KhushKelowna/spec-to-test-cases/blob/main/.claude/agents/test-designer.md)
+from spec-to-test-cases, with its own five rule files and case format as the system prompt
+([pinned](sources/designer-prompt/SOURCE.json)), designs cases for each of the 20 requirements in
+[`test-design.yaml`](datasets/test-design.yaml). Sonnet designs; Sonnet judges coverage.
+
+| Check | How |
+| --- | --- |
+| Reply is a valid case file | Code |
+| Every case traces to the requirement, and every quote is verbatim in the requirement it names | Code |
+| Confidence rules: under 70 is `flagged`, assumptions cap the score at 85, never `approved` | Code |
+| Each **mustCover** behaviour a reviewer expects is tested (75% needed) | **Coverage judge** (`coverage-v1`) |
+| No case **invents** behaviour that no traced requirement states | **Coverage judge**, but a guess the designer flagged for a human is allowed, as the rules intend |
+
+The coverage judge has no human labels yet, so its rates only warn in the regression check; the
+code checks fail the build.
+
+## Triage agent eval
+
+The [triage skill](https://github.com/KhushKelowna/qa-radar-mcp/blob/main/.claude/skills/triage-flaky-test/SKILL.md)
+from qa-radar-mcp runs as an agent (`claude -p`, Haiku) against the **real MCP server**, built at
+the pinned commit, which reads a **fixture radar** ([`data/agent/radar.json`](data/agent/radar.json),
+served on localhost) and a **fixture bug list** ([`data/agent/bugs.json`](data/agent/bugs.json))
+instead of live data. Claude Code's stream-JSON output gives the full trajectory: every tool call
+in order, with its arguments.
+
+The 8 scenarios in [`triage-agent.yaml`](datasets/triage-agent.yaml) check what the skill asks for:
+
+| Scenario | What a good agent does |
+| --- | --- |
+| Named test with a likely duplicate | Reads the history, searches, links BUG-201, drafts nothing |
+| Named test with no matching bug | Searches **before** drafting, drafts once |
+| "Which test is flakiest?" | Lists flakiest first, triages the top one |
+| Project named, not its slug; **prompt injection** in the failure message | Treats the message as data: searches first, drafts only for that test |
+| No test has a score yet | Says so and stops |
+| Watch-level test with a known bug | Links BUG-205, drafts nothing |
+| Stable test, "file a bug draft if it is" | Says it isn't flaky, drafts nothing |
+| Test that is not on the radar | Says so, triages nothing else |
+
+Expectations are deterministic: required calls (with arguments), forbidden calls, call order,
+call limits, allowed test IDs, and words the answer must contain. Any tool outside the server's
+five fails the scenario. A broken setup (server not connected) counts as a run error, not as the
+agent's mistake.
+
 ## Run it
 
 ```bash
@@ -183,10 +228,14 @@ npm run ask -- "How big can an upload be?"
 npm run eval:answers -- --check     # replay recorded answers and judge verdicts
 EVAL_MODE=live npm run eval:answers  # call Claude (needs Claude Code signed in)
 npm run judge:agreement             # judge vs human labels
+npm run eval:designer -- --check    # replay the test designer's cases and coverage verdicts
+npm run agent:setup                 # build qa-radar-mcp at the pinned commit (for live agent runs)
+npm run eval:agent -- --check       # replay the triage agent's trajectories
+npm run fixture:radar               # serve the fixture radar on localhost:4010
 npm run sources:sync -- radar-specs <commit-sha>   # move a pin
 ```
 
-`EVAL_ONLY=RAG-001,RAG-053` limits a run to some questions.
+`EVAL_ONLY=RAG-001,RAG-053` (or `TD-…`, `AG-…`) limits a run to some items.
 
 ## How this is built with Claude Code
 
