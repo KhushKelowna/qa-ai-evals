@@ -223,20 +223,24 @@ The test designer agent from spec-to-test-cases is scored on the 20 items in
   that requirement exists; a case scoring below 70 is `flagged`; a case with assumptions scores 85
   or less; no case is `approved` or `rejected`. The case count is reported next to the reference
   count, but does not pass or fail anything.
-- **REQ-TD-004:** A coverage judge (`COVERAGE_VERSION`, Sonnet) sees the requirement text, the
-  item's mustCover behaviours (without their quotes) and the cases. It replies with JSON only: for
-  each behaviour, whether a case covers it and which case IDs do, and the IDs of cases that check
-  behaviour the requirement text does not state, with a reason. Anything else is a judge error,
-  which fails the item.
-- **REQ-TD-005:** An item passes when the reply parses, every check in REQ-TD-003 holds, at least
-  75% of its mustCover behaviours are covered and no case is judged invented. The summary reports
-  pass rate, parse rate, trace and quote validity, rule violations, mustCover coverage, invented
-  cases per item, cases per item against the reference, and judge errors. It is written to
+- **REQ-TD-004:** A coverage judge (`COVERAGE_VERSION`, Sonnet) sees the text of the item's
+  requirement and of every other existing requirement the cases trace to, the item's mustCover
+  behaviours (without their quotes) and the cases. It replies with JSON only: for each behaviour,
+  whether a case covers it and which case IDs do, and the cases whose expected results are stated
+  in none of the requirement texts given, with a reason. Anything else is a judge error, which
+  fails the item.
+- **REQ-TD-005:** A case the judge names is *invented* only if it is not `flagged`: the rules let a
+  designer guess (error guessing costs 20 confidence points, an assumption 15), as long as the
+  guess goes to a person. An item passes when the reply parses, every check in REQ-TD-003 holds,
+  at least 75% of its mustCover behaviours are covered and no case is invented. The summary
+  reports pass rate, parse rate, trace and quote validity, rule violations, mustCover coverage,
+  invented cases, cases per item against the reference, and judge errors. It is written to
   `reports/designer.json`.
-- **REQ-TD-006:** `npm run eval:designer -- --check` fails if the pass rate or mustCover coverage
-  drops more than 5 points below `baselines/designer.json`, or if the parse rate, quote validity or
-  rule checks get worse at all. Judge-based rates warn only, as the coverage judge has no human
-  labels yet.
+- **REQ-TD-006:** `npm run eval:designer -- --check` compares with `baselines/designer.json`. It
+  fails if the parse rate, target trace rate or quote validity drops at all, or rule violations
+  rise. A drop of more than 5 points in the pass rate or mustCover coverage is a warning only,
+  because both rest on the coverage judge, which has no human labels yet (REQ-JV-004 applies the
+  same rule to the answer judge).
 
 ## Triage agent eval (`REQ-AGT`)
 
