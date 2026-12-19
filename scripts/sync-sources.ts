@@ -3,9 +3,11 @@
  *
  *   npm run sources:sync -- radar-specs              re-fetch at the pinned commit
  *   npm run sources:sync -- radar-specs <sha>        move the pin
+ *
+ * New sources start from a SOURCE.json written by hand in sources/<name>/.
  */
-import { readdir, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { parseSource, rawFileUrl } from "../src/lib/sources/source.ts";
 import { casesFrom, loadSource, requirementsFrom, SOURCE_NAMES, SOURCES_DIR, type SourceName } from "./load.ts";
 
@@ -32,13 +34,18 @@ async function main(): Promise<void> {
   const summary =
     name === "radar-specs"
       ? `${requirementsFrom(contents).length} requirements`
-      : `${casesFrom(contents).length} test cases`;
+      : name === "designed-cases"
+        ? `${casesFrom(contents).length} test cases`
+        : `${contents.size} files`;
 
   const dir = join(SOURCES_DIR, name);
   for (const file of await readdir(dir)) {
-    if (file !== "SOURCE.json") await rm(join(dir, file));
+    if (file !== "SOURCE.json") await rm(join(dir, file), { recursive: true });
   }
-  for (const [file, text] of contents) await writeFile(join(dir, file), text);
+  for (const [file, text] of contents) {
+    await mkdir(dirname(join(dir, file)), { recursive: true });
+    await writeFile(join(dir, file), text);
+  }
   await writeFile(join(dir, "SOURCE.json"), `${JSON.stringify(source, null, 2)}\n`);
   console.log(`Synced ${name}: ${source.files.length} files, ${summary}, from ${source.repo}@${source.commit.slice(0, 7)}`);
 }

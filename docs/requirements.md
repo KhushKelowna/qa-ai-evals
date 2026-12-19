@@ -24,6 +24,11 @@ repo is copied in at a pinned commit.
   with a bold ID and a colon, and an ID defined twice is an error.
 - **REQ-SRC-004:** `designed-cases` holds the test case YAML from spec-to-test-cases. Each case
   keeps its ID, title, traced requirement IDs and review status (`draft` when it has none).
+- **REQ-SRC-005:** `designer-prompt` holds the test designer agent, its five rule files and the
+  test case format from spec-to-test-cases, and `triage-skill` holds the triage skill from
+  qa-radar-mcp. A file may sit in a sub-folder of the source's folder (for example
+  `.claude/rules/confidence.md`), and is copied to the same relative path. A folder or file name
+  may start with a dot but never be `..`.
 
 ## Golden datasets (`REQ-DATA`)
 
@@ -127,6 +132,12 @@ Deterministic metrics run on every pull request, with no model and no cost.
   and fails on a miss with a message to run the live eval; `live` calls Claude and writes the
   cache. Pull request CI always replays, so it never uses the plan's quota.
 
+- **REQ-LLM-006:** An agent call runs `claude -p` with stream-JSON output, no built-in tools, only
+  the MCP servers in its own config (`--strict-mcp-config`), and only the listed MCP tools allowed
+  (`--allowedTools`, `--permission-mode dontAsk`). Its trajectory (every tool call in order, with
+  its input, and the final answer) is parsed from the stream and cached like an answer (REQ-LLM-004),
+  with the MCP server's commit and the fixture data in the key.
+
 ## LLM-as-judge (`REQ-JUDGE`)
 
 The judge grades what code can't: whether an answer is correct and stays inside the spec.
@@ -192,3 +203,62 @@ anything.
 REQ-ANS-004 is refined by this: while the judge is not trusted, the pass, complete and grounded
 rate checks are printed as warnings and do not fail the build. The checks that need no judge
 (unsupported citations and wrong answers to unanswerable questions) always fail the build.
+
+## Test designer eval (`REQ-TD`)
+
+The test designer agent from spec-to-test-cases is scored on the 20 items in
+`datasets/test-design.yaml`.
+
+- **REQ-TD-001:** For each item, Claude gets the designer agent's instructions, the five rule files
+  and the format as its system prompt, with a note that it has no tools and must reply with one
+  YAML document. The prompt holds the spec file that defines the item's requirement and
+  `00-overview.md`, and asks for cases for that one requirement only, numbered from
+  `TC-<AREA>-001`. Sonnet designs by default.
+- **REQ-TD-002:** The reply is parsed as a case file (a Markdown code fence around it is allowed).
+  Each case needs an ID, a title, at least one trace with a requirement and a quote, at least one
+  step and one expected result, and a confidence score from 0 to 100. A reply that does not parse
+  fails the item.
+- **REQ-TD-003:** Checks that need no model, per item: every case traces to the item's requirement;
+  every quote is verbatim in the requirement it names (the same normalising as REQ-DATA-004), and
+  that requirement exists; a case scoring below 70 is `flagged`; a case with assumptions scores 85
+  or less; no case is `approved` or `rejected`. The case count is reported next to the reference
+  count, but does not pass or fail anything.
+- **REQ-TD-004:** A coverage judge (`COVERAGE_VERSION`, Sonnet) sees the requirement text, the
+  item's mustCover behaviours (without their quotes) and the cases. It replies with JSON only: for
+  each behaviour, whether a case covers it and which case IDs do, and the IDs of cases that check
+  behaviour the requirement text does not state, with a reason. Anything else is a judge error,
+  which fails the item.
+- **REQ-TD-005:** An item passes when the reply parses, every check in REQ-TD-003 holds, at least
+  75% of its mustCover behaviours are covered and no case is judged invented. The summary reports
+  pass rate, parse rate, trace and quote validity, rule violations, mustCover coverage, invented
+  cases per item, cases per item against the reference, and judge errors. It is written to
+  `reports/designer.json`.
+- **REQ-TD-006:** `npm run eval:designer -- --check` fails if the pass rate or mustCover coverage
+  drops more than 5 points below `baselines/designer.json`, or if the parse rate, quote validity or
+  rule checks get worse at all. Judge-based rates warn only, as the coverage judge has no human
+  labels yet.
+
+## Triage agent eval (`REQ-AGT`)
+
+The triage skill from qa-radar-mcp is run as an agent against the real MCP server, built at a
+pinned commit, which reads a fixture radar and a fixture bug file instead of the live ones.
+
+- **REQ-AGT-001:** `datasets/triage-agent.yaml` holds the scenarios. Each has an ID, the person's
+  request, and its expectations: tool calls that must happen (a tool, plus argument values that
+  must match), tools that must not be called, pairs of tools that must happen in order, the most
+  tool calls allowed, and words the final answer must contain (case is ignored).
+- **REQ-AGT-002:** `data/agent/radar.json` is the fixture radar: projects, test lists and test
+  details in the shapes of the radar's read API (REQ-MOB-005 to 007). `npm run fixture:radar`
+  serves it on localhost; an unknown project or test returns 404 with `{ "error": ... }` like the
+  radar. `data/agent/bugs.json` is the fixture bug file (qa-radar-mcp's `BUG_FILE` format). All of
+  it is synthetic.
+- **REQ-AGT-003:** For each scenario, Claude (Haiku by default) gets the triage skill as its system
+  prompt, the request as its prompt and the `qa-radar` MCP server with only its five tools allowed
+  (REQ-LLM-006). The server runs from `QA_RADAR_MCP_DIR` (default `.cache/qa-radar-mcp`), checked
+  out and built at the commit in `sources/triage-skill/SOURCE.json` by `npm run agent:setup`.
+- **REQ-AGT-004:** A scenario passes when every expectation in REQ-AGT-001 holds and no tool
+  outside the five was called. The summary reports pass rate, the share of scenarios meeting each
+  kind of expectation, mean tool calls, and every failed expectation by scenario. It is written to
+  `reports/agent.json`.
+- **REQ-AGT-005:** `npm run eval:agent -- --check` fails if fewer scenarios pass than in
+  `baselines/agent.json`, or if any scenario calls a tool it must not call.

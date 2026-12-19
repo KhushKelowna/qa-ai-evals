@@ -1,0 +1,14 @@
+{
+  "repo": "KhushKelowna/spec-to-test-cases",
+  "commit": "1e2e3db4e09aa946af198f3d9562c4033e48020e",
+  "path": ".",
+  "files": [
+    ".claude/agents/test-designer.md",
+    ".claude/rules/test-design.md",
+    ".claude/rules/naming.md",
+    ".claude/rules/priority.md",
+    ".claude/rules/risk.md",
+    ".claude/rules/confidence.md",
+    "docs/test-case-format.md"
+  ]
+}

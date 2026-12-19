@@ -9,7 +9,7 @@ export const ROOT = join(import.meta.dirname, "..");
 export const SOURCES_DIR = join(ROOT, "sources");
 export const DATASETS_DIR = join(ROOT, "datasets");
 
-export const SOURCE_NAMES = ["radar-specs", "designed-cases"] as const;
+export const SOURCE_NAMES = ["radar-specs", "designed-cases", "designer-prompt", "triage-skill"] as const;
 export type SourceName = (typeof SOURCE_NAMES)[number];
 
 export async function loadSource(name: SourceName): Promise<Source> {
