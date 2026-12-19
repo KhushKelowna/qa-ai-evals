@@ -115,6 +115,41 @@ The calls refuse to run if `ANTHROPIC_API_KEY` is set. Every answer and verdict 
 fails with a message to run the live eval. The live eval runs only when the owner labels a PR
 `eval-live` or `eval-baseline`, or starts the workflow by hand.
 
+### First live results (judge-v1, Haiku answering, Sonnet judging)
+
+| Slice | Cases | Pass | Complete | Grounded |
+| --- | --- | --- | --- | --- |
+| **All** | 64 | 0.844 | 0.94 | 0.94 |
+| Lookup | 21 | 0.857 | 1.00 | 0.90 |
+| Paraphrase | 12 | 0.750 | 0.818 | 1.00 |
+| Edge case | 11 | 0.818 | 1.00 | 0.90 |
+| Multi-hop | 8 | 0.750 | 0.75 | 1.00 |
+| Numeric | 7 | 0.857 | 0.857 | 1.00 |
+| Unanswerable | 11 | 0.909 | n/a | n/a |
+
+Citation precision is 0.84 and recall 0.91, with no unsupported citations and no judge errors.
+The run made 114 model calls: 64 answers and 50 verdicts.
+
+**What the 10 failures show:**
+
+- **Retrieval errors become refusals.** The 3 wrong refusals (RAG-011, 022, 032) are exactly the 3
+  questions that retrieval missed. The model was right to say "the specs don't cover this" about
+  what it was shown. The fix belongs in retrieval, not in the prompt.
+- **One confident "No" where the specs are silent.** Asked whether TestNG or NUnit reports work
+  (RAG-054), the model said no, because only JUnit XML and Playwright JSON are named. Those tools
+  usually write JUnit-style XML, so the specs don't settle it, and the dataset expects "the specs
+  don't cover this". Reasonable people could label this either way, which is the kind of call the
+  human labels in milestone 4 are for.
+- **Missed facts in multi-part answers.** For example, RAG-045 says colour isn't the only signal
+  but leaves out the WCAG 2.2 AA contrast rule.
+- **A judge that may be too strict.** RAG-007 failed as "not grounded" only because the answer
+  named the product, and RAG-018 failed for the phrase "flaky score". Neither is a real error. This
+  is why milestone 4 checks the judge against human labels before its verdicts gate anything: a
+  judge that fails good answers makes the numbers look worse than the system is.
+
+Pull requests now replay these 114 recorded calls (no model, no cost) and are checked against
+[`baselines/answers.json`](baselines/answers.json).
+
 ## Run it
 
 ```bash
