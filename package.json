@@ -20,6 +20,8 @@
     "eval:designer": "tsx scripts/eval-designer.ts",
     "eval:agent": "tsx scripts/eval-agent.ts",
     "agent:setup": "tsx scripts/agent-setup.ts",
+    "junit": "tsx scripts/junit.ts",
+    "eval:flakiness": "tsx scripts/eval-flakiness.ts",
     "fixture:radar": "tsx scripts/fixture-radar.ts",
     "judge:agreement": "tsx scripts/judge-agreement.ts",
     "judge:import": "tsx scripts/import-labels.ts"

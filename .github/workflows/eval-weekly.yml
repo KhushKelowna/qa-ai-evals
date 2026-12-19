@@ -1,0 +1,120 @@
+name: Weekly eval
+
+# The regression gate (REQ-REG-001): every suite runs live on main, without the cache, against its
+# baseline. A model can change behind the same name, and replays can't see that.
+# Uses the owner's plan through CLAUDE_CODE_OAUTH_TOKEN, never an API key (REQ-LLM-001).
+#
+# Flaky evals (REQ-REG-003): the triage agent suite runs 3 times on the same commit, and every
+# run is uploaded to Flaky Test Radar (project qa-ai-evals) when FLAKY_RADAR_TOKEN is set.
+
+on:
+  schedule:
+    - cron: "0 5 * * 0"
+  workflow_dispatch:
+    inputs:
+      repeat-suites:
+        description: Suites to repeat (space-separated answers, designer, agent)
+        default: agent
+      repeats:
+        description: Runs of each repeated suite (the first one is the gate)
+        default: "3"
+
+concurrency:
+  group: eval-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FLAKY_RADAR_TOKEN: ${{ secrets.FLAKY_RADAR_TOKEN }}
+      EVAL_MODE: live
+      EVAL_REUSE_CACHE: "0"
+      REPEAT_SUITES: ${{ inputs.repeat-suites || 'agent' }}
+      REPEATS: ${{ inputs.repeats || '3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.353
+      - name: Check the token
+        shell: bash
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret (claude setup-token) first."
+            exit 1
+          fi
+      - name: Build qa-radar-mcp
+        run: npm run agent:setup
+      - name: Run the suites
+        shell: bash
+        run: |
+          mkdir -p reports/repeats reports/junit
+          status=0
+          for suite in answers designer agent; do
+            runs=1
+            if [[ " $REPEAT_SUITES " == *" $suite "* ]]; then runs=$REPEATS; fi
+            for run in $(seq 1 "$runs"); do
+              # The first run of each suite is the gate; repeats only measure flakiness.
+              mode=report; if [ "$run" = 1 ]; then mode=--check; fi
+              echo "::group::$suite run $run of $runs ($mode)"
+              if ! npm run "eval:$suite" -- "$mode" 2>&1 | tee "reports/$suite-output-$run.txt"; then
+                if [ "$run" = 1 ]; then status=1; fi
+              fi
+              echo "::endgroup::"
+              if [ -f "reports/$suite.json" ]; then
+                cp "reports/$suite.json" "reports/repeats/$suite-$run.json"
+                npm run --silent junit -- "$suite" "reports/junit/$suite-$run.xml"
+              fi
+            done
+            if [ "$runs" -gt 1 ]; then
+              npm run --silent eval:flakiness -- reports/repeats/"$suite"-*.json | tee "reports/$suite-flakiness.txt"
+            fi
+          done
+          exit $status
+      # The radar's own upload action (REQ-REG-003), pinned. It needs no install.
+      - name: Get the radar upload action
+        if: (success() || failure()) && env.FLAKY_RADAR_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: KhushKelowna/flaky-test-radar
+          ref: 1071da626b82e0c7b67ab09178cfc8806f94dc2a
+          path: .radar-action
+          sparse-checkout: action
+      - name: Upload every run to Flaky Test Radar
+        if: (success() || failure()) && env.FLAKY_RADAR_TOKEN != ''
+        shell: bash
+        run: |
+          for file in reports/junit/*.xml; do
+            echo "Uploading $file"
+            INPUT_TOKEN="$FLAKY_RADAR_TOKEN" INPUT_REPORT="$file" INPUT_RADAR_URL="https://flaky-test-radar.vercel.app" \
+            INPUT_FORMAT=junit INPUT_COMMIT="$GITHUB_SHA" INPUT_BRANCH="$GITHUB_REF_NAME" \
+            INPUT_RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID#$(basename "$file" .xml)" \
+            INPUT_FAIL_ON_ERROR=false node .radar-action/action/upload.mjs
+          done
+      - name: No radar token
+        if: env.FLAKY_RADAR_TOKEN == ''
+        run: echo "::notice::FLAKY_RADAR_TOKEN is not set, so the runs were not uploaded to Flaky Test Radar."
+      - name: Job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Weekly eval'
+            for suite in answers designer agent; do
+              echo "### $suite"
+              echo '```'
+              tail -n 25 "reports/$suite-output-1.txt" 2>/dev/null || echo "No results."
+              cat "reports/$suite-flakiness.txt" 2>/dev/null || true
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

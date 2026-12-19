@@ -276,3 +276,26 @@ pinned commit, which reads a fixture radar and a fixture bug file instead of the
   connect, or the CLI errored) counts as a run error, not as the agent's mistake, and fails the
   check too. `--update` refuses to write a baseline from a run with run errors, so a failed run
   (for example one that hit the plan's usage limit) can never become the baseline.
+
+## Regression gate and flaky evals (`REQ-REG`)
+
+A model can change behind the same name, and the same prompt can pass one run and fail the next.
+Recorded replays cannot see either, so a scheduled live run does.
+
+- **REQ-REG-001:** Every week (Sunday 05:00 UTC) and on demand, the Weekly eval workflow runs the
+  answer, test designer and triage agent suites live on `main`, without reusing the cache, and
+  checks each against its baseline. A regression fails the workflow; the job summary shows every
+  suite's results. The weekly run commits nothing.
+- **REQ-REG-002:** Each suite's report lists every item it graded. `npm run junit -- <suite>
+  <file>` turns `reports/<answers|designer|agent>.json` into JUnit XML: one test case per item,
+  named by its ID, in a test suite named after the eval suite, with a `failure` that lists why
+  the item failed. Names and messages are escaped for XML.
+- **REQ-REG-003:** The weekly run repeats the triage agent suite 3 times (a manual run can choose
+  the suites and the count). Every repeat's JUnit report is uploaded to Flaky Test Radar, project
+  `qa-ai-evals`, against the same commit, with the radar's own upload action, so an eval that both
+  passes and fails on one commit gets a flaky score like any test (REQ-SCORE in the radar's
+  specs). The upload runs only when the `FLAKY_RADAR_TOKEN` secret is set, and a failed upload
+  only warns.
+- **REQ-REG-004:** `npm run eval:flakiness -- <report> <report> ...` reads repeated reports of
+  one suite and prints, per item, how many runs it passed, the items that both passed and failed
+  (flaky evals), and their share of all items. It writes `reports/flakiness.json`.
