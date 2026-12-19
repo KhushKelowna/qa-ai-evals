@@ -1,0 +1,7 @@
+{
+  "key": "273a432f562c9c553e3c56ce49f6b192a27217b28a9994bfdd5e16dd8f9b3a15",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:46:36.952Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-004\"]},{\"behaviour\":2,\"covered\":false,\"caseIds\":[]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-006\",\"reason\":\"REQ-INGEST-012/013 do not say each attempt keeps its own message; the case invents this reading, and it does not test that only the first failure message is stored.\"}]}"
+}

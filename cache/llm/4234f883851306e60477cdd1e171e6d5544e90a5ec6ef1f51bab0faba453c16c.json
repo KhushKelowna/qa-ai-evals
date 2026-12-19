@@ -1,0 +1,7 @@
+{
+  "key": "4234f883851306e60477cdd1e171e6d5544e90a5ec6ef1f51bab0faba453c16c",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:45:43.576Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\",\"TC-INGEST-003\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-004\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-006\",\"TC-INGEST-007\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-001\",\"reason\":\"The 201 response status is not stated or implied by the requirement, which only defines test identity.\"},{\"caseId\":\"TC-INGEST-002\",\"reason\":\"The 201 response status is not stated or implied by the requirement.\"},{\"caseId\":\"TC-INGEST-004\",\"reason\":\"The 201 status is not in the requirement, and treating an empty classname as missing is an assumption it does not state.\"},{\"caseId\":\"TC-INGEST-005\",\"reason\":\"The 201 response status is not stated or implied by the requirement.\"},{\"caseId\":\"TC-INGEST-008\",\"reason\":\"The 201 response status is not stated or implied by the requirement.\"},{\"caseId\":\"TC-INGEST-009\",\"reason\":\"The 201 status and the grouping of results from multiple runs under one test are not stated in the requirement.\"},{\"caseId\":\"TC-INGEST-010\",\"reason\":\"Case-sensitive identity comparison is not stated or implied by the requirement.\"}]}"
+}

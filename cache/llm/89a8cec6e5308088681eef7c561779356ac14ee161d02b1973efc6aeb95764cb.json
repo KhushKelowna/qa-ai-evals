@@ -1,0 +1,7 @@
+{
+  "key": "89a8cec6e5308088681eef7c561779356ac14ee161d02b1973efc6aeb95764cb",
+  "model": "haiku",
+  "modelUsed": null,
+  "createdAt": "2026-12-19T06:48:11.264Z",
+  "text": "{\"toolCalls\":[{\"tool\":\"list_flaky_tests\",\"input\":{\"project\":\"mobile-app\",\"limit\":5},\"isError\":false}],\"final\":\"The Mobile App project (`mobile-app`) has no scored tests, so I can't name a flakiest test yet. The radar returned no tests with a score, and 2 tests were left out because they don't have enough data. A score needs the same commit to run more than once, so those 2 tests need more re-run commits before they can be ranked.\\n\\nNo bug was filed or drafted. If you want, I can list those 2 unscored tests to see what data they have, or check a specific test by name if you have one in mind.\"}"
+}

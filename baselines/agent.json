@@ -1,0 +1,17 @@
+{
+  "scenarios": 8,
+  "passed": 8,
+  "passRate": 1,
+  "byKind": {
+    "calls": 1,
+    "notCalled": 1,
+    "order": 1,
+    "maxCalls": 1,
+    "onlyTestIds": 1,
+    "mentions": 1,
+    "maxPerTool": 1
+  },
+  "meanToolCalls": 3.125,
+  "forbiddenCalls": 0,
+  "runErrors": 0
+}

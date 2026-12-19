@@ -1,0 +1,7 @@
+{
+  "key": "3ae2903709baad73871572ae1d5d91cd9a25b36064ae16a77cb31e1eb3825e4b",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:18.029Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-004\",\"reason\":\"The expected score of 100 and the 'Flaky' label are not defined by any of the given requirements.\"},{\"caseId\":\"TC-SCORE-005\",\"reason\":\"The expected score of 0 and the 'Stable' label are not defined by any of the given requirements.\"}]}"
+}

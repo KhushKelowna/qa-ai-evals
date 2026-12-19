@@ -1,0 +1,7 @@
+{
+  "key": "786c88d745e09bf0df5c85d81a77eaccc0f4da59489f827eb412cd40e1428fd0",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:08.794Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-004\",\"TC-SCORE-005\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-008\",\"reason\":\"The requirement does not define rounding of raw scores, so the expected score of 10 and label based on the rounded value are not stated or implied.\"},{\"caseId\":\"TC-SCORE-009\",\"reason\":\"The requirement does not define rounding of raw scores, so the expected score of 0 and Stable label from rounding 0.4 are not stated or implied.\"},{\"caseId\":\"TC-SCORE-010\",\"reason\":\"The requirement says nothing about null scores or a \\\"Not enough data\\\" message, so that expected behaviour is invented.\"}]}"
+}

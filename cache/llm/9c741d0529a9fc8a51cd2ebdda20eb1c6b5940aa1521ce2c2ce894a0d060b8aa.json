@@ -1,0 +1,7 @@
+{
+  "key": "9c741d0529a9fc8a51cd2ebdda20eb1c6b5940aa1521ce2c2ce894a0d060b8aa",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:46:07.658Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-006\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-003\",\"reason\":\"It expects that no run is stored after a zero-result upload, which REQ-INGEST-014 does not state or imply (the cited REQ-INGEST-004 concerns invalid files and is not among the given requirement texts).\"},{\"caseId\":\"TC-INGEST-004\",\"reason\":\"It expects a 201 status and a response body reporting passed/failed/skipped counts, none of which is stated or implied by the requirement.\"},{\"caseId\":\"TC-INGEST-005\",\"reason\":\"It expects a 201 status and passed/failed/skipped counts in the response, and treats a skipped-only report as non-empty, none of which the requirement states.\"},{\"caseId\":\"TC-INGEST-007\",\"reason\":\"It expects a 401 for a wrong token and an authentication-before-content ordering, which the requirement does not state or imply.\"}]}"
+}

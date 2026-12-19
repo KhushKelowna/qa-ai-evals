@@ -1,0 +1,7 @@
+{
+  "key": "99a2bee217e12f54071714ced9017b9889f6934c3f147d7f17c1f8eb4b8937ee",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:49.916Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-007\",\"TC-SCORE-009\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-003\",\"TC-SCORE-006\",\"TC-SCORE-007\",\"TC-SCORE-008\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\",\"TC-SCORE-004\",\"TC-SCORE-005\",\"TC-SCORE-009\",\"TC-SCORE-010\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-008\",\"reason\":\"It expects a run exactly 7 days old to weigh 2, but the requirement does not say whether the 7-day boundary is inclusive, and the case itself admits this is an assumption.\"}]}"
+}

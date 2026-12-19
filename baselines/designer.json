@@ -1,0 +1,14 @@
+{
+  "items": 20,
+  "passRate": 0.1,
+  "parseRate": 0.95,
+  "targetTraceRate": 1,
+  "quoteValidity": 0.976,
+  "ruleViolations": 0,
+  "coverage": 0.979,
+  "inventedCases": 30,
+  "casesPerItem": 8.316,
+  "referenceCasesPerItem": 3.4,
+  "flaggedShare": 0.234,
+  "judgeErrors": 0
+}

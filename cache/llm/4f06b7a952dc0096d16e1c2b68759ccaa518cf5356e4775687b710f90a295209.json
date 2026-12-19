@@ -1,0 +1,7 @@
+{
+  "key": "4f06b7a952dc0096d16e1c2b68759ccaa518cf5356e4775687b710f90a295209",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:45:59.585Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-006\",\"TC-INGEST-007\",\"TC-INGEST-009\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-010\",\"reason\":\"The requirement does not say that an unlisted status is rejected with a 400 response, a message, or that nothing is stored.\"},{\"caseId\":\"TC-INGEST-006\",\"reason\":\"The requirement does not state that response counts of 1 passed and 1 failed are returned, nor that results are stored in attempt order.\"}]}"
+}

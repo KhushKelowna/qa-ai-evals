@@ -1,0 +1,7 @@
+{
+  "key": "814b7163b11d531b8a069536f024c214f65e8f1d747830c4876dabb6511e6bf0",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:31.490Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-DASH-001\",\"TC-DASH-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-DASH-002\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-DASH-005\",\"reason\":\"The 30-day window and the rule that older results are not charted are not stated or implied by REQ-DASH-008.\"}]}"
+}

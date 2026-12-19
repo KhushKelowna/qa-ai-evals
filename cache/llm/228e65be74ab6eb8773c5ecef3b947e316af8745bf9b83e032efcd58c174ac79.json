@@ -1,0 +1,7 @@
+{
+  "key": "228e65be74ab6eb8773c5ecef3b947e316af8745bf9b83e032efcd58c174ac79",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:46:49.556Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-004\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-004\",\"reason\":\"It expects a \\\"Not enough data\\\" outcome, which the window requirement does not state or imply.\"},{\"caseId\":\"TC-SCORE-005\",\"reason\":\"It relies on a 5-result minimum and a \\\"Not enough data\\\" message, neither of which appears in the requirement.\"},{\"caseId\":\"TC-SCORE-006\",\"reason\":\"It expects future-dated runs to be excluded and the score to be 0, a rule that comes from REQ-SCORE-011, which was not provided, and not from the window requirement.\"}]}"
+}

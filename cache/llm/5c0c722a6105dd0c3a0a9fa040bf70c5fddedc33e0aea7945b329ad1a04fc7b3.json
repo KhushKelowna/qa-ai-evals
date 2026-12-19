@@ -1,0 +1,7 @@
+{
+  "key": "5c0c722a6105dd0c3a0a9fa040bf70c5fddedc33e0aea7945b329ad1a04fc7b3",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:28.834Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-DASH-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-DASH-001\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-DASH-005\",\"reason\":\"The requirement does not define display for fewer than 10 tests, and the case asserts no placeholder rows as expected behaviour.\"},{\"caseId\":\"TC-DASH-006\",\"reason\":\"The requirement does not state how ties at the rank 10 cut-off are handled, yet the case asserts truncation to 10 rows.\"},{\"caseId\":\"TC-DASH-007\",\"reason\":\"The requirement says nothing about tests without a score being excluded from the list.\"},{\"caseId\":\"TC-DASH-009\",\"reason\":\"The requirement does not define how a never-failed test's last failure date is displayed, yet the case expects an empty-value indicator.\"}]}"
+}

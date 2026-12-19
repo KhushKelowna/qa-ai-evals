@@ -1,0 +1,7 @@
+{
+  "key": "0b40473d07c33d9d7dadd12eb1b722f043d572a70ea38f3535b01624dcba87a5",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:45:48.227Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-004\"]},{\"behaviour\":4,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-005\",\"reason\":\"The expected counts (1 passed, 2 failed, 1 skipped) cannot be checked against the requirements, and with the report content unspecified the 2 failed count is unsupported unless it includes an error-child test, which is only an assumption.\"},{\"caseId\":\"TC-INGEST-006\",\"reason\":\"The requirement does not say what happens when a testcase has both failure and skipped children, so the expected 'failed' outcome relies on an invented precedence rule.\"},{\"caseId\":\"TC-INGEST-007\",\"reason\":\"The expected single stored result per test for a testcase with both failure and error children is not stated or implied by the requirements.\"}]}"
+}
