@@ -35,3 +35,6 @@ jobs:
       # REQ-MET-006: retrieval may not get worse than the committed baseline.
       - name: Retrieval eval against the baseline
         run: npm run eval:retrieval -- --check
+      # REQ-LLM-005, REQ-ANS-004: replay the recorded answers (no model calls) against the baseline.
+      - name: Answer eval (replayed) against the baseline
+        run: npm run eval:answers -- --check
