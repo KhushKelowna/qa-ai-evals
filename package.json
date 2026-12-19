@@ -15,12 +15,14 @@
     "validate": "tsx scripts/validate.ts",
     "sources:sync": "tsx scripts/sync-sources.ts",
     "ask": "tsx scripts/ask.ts",
-    "eval:retrieval": "tsx scripts/eval-retrieval.ts"
+    "eval:retrieval": "tsx scripts/eval-retrieval.ts",
+    "eval:answers": "tsx scripts/eval-answers.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "22.20.8",
     "eslint": "10.17.0",
+    "promptfoo": "0.128.0",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",

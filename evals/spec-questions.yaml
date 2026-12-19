@@ -1,0 +1,10 @@
+# Promptfoo suite for "Ask the specs" (REQ-ANS). Run with npm run eval:answers.
+description: Ask the specs - answers to questions about Flaky Test Radar
+prompts:
+  - file://prompts/answer.ts
+providers:
+  - id: file://providers/claude.ts
+    label: claude-code:haiku
+    config:
+      model: haiku
+tests: file://tests/spec-questions.ts
