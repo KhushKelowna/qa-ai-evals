@@ -4,7 +4,7 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { flakiness, itemsFromReport, SUITES, type Suite } from "../src/lib/reports/junit.ts";
+import { flakiness, itemsFromReport, SUITES, type Suite } from "../src/lib/junit/junit.ts";
 import { ROOT } from "./load.ts";
 
 const files = process.argv.slice(2);

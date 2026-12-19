@@ -5,7 +5,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { z } from "zod";
-import { itemsFromReport, SUITES, toJunit } from "../src/lib/reports/junit.ts";
+import { itemsFromReport, SUITES, toJunit } from "../src/lib/junit/junit.ts";
 import { ROOT } from "./load.ts";
 
 const suite = z.enum(SUITES).parse(process.argv[2]);
