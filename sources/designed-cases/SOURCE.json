@@ -1,0 +1,12 @@
+{
+  "repo": "KhushKelowna/spec-to-test-cases",
+  "commit": "1e2e3db4e09aa946af198f3d9562c4033e48020e",
+  "path": "test-cases",
+  "files": [
+    "general.yaml",
+    "ingest.yaml",
+    "score.yaml",
+    "dashboard.yaml",
+    "mobile.yaml"
+  ]
+}

@@ -1,0 +1,58 @@
+# qa-ai-evals
+
+Evaluations for the AI features of the AI-first QA lab, written with Claude Code: a RAG assistant
+over [Flaky Test Radar](https://github.com/KhushKelowna/flaky-test-radar)'s specs, the test
+designer agent from [spec-to-test-cases](https://github.com/KhushKelowna/spec-to-test-cases) and
+the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mcp).
+
+## Source of truth
+
+- `sources/<name>/` holds files from other repos at the commit in its `SOURCE.json`. Never edit
+  them by hand. Change the other repo, then run `npm run sources:sync -- <name> <full-sha>`.
+- `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`).
+  Update it first when behaviour changes, and reference the IDs in test names, e.g.
+  `it("REQ-DATA-004: rejects a quote that is not in the requirement")`.
+- The radar's rules (`REQ-SCORE-…` and the rest) live in its specs. Never re-define them here.
+
+## Datasets
+
+- Golden datasets live in `datasets/` (format in `datasets/README.md`). Every expected fact is
+  backed by a verbatim quote from the pinned specs. Never add an expected answer the spec does
+  not support; if the spec is silent, the question is `unanswerable`.
+- Never change an expected answer to make a model pass. Fix the model, the prompt or the dataset
+  for a reason you state in the PR.
+- Run `npm run validate` after every change to `datasets/` or `sources/`.
+
+## Stack
+
+- TypeScript (strict, ES modules, run with `tsx`), Vitest, ESLint, `yaml`, `zod`. Node 22+.
+- Pure logic (schemas, metrics, scoring) goes in `src/lib/` with no file, network or model
+  access, and every exported function there gets unit tests, written first. Scripts in
+  `scripts/` do the I/O and stay thin.
+- No `any`. Validate all external input (YAML, JSON, model output, CLI arguments) at the boundary.
+
+## Models and cost
+
+- Model calls go through the Claude Code CLI (`claude -p`) with `CLAUDE_CODE_OAUTH_TOKEN`.
+  Never use `ANTHROPIC_API_KEY` or any paid per-use API, and never pass `--bare` (it ignores the
+  OAuth token).
+- Pull requests replay cached model outputs and cost nothing. Only the scheduled or labelled
+  live run calls a model.
+
+## Commands
+
+- `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate`
+- `npm run sources:sync -- <radar-specs|designed-cases> [<commit-sha>]`
+- Run all of them before every commit. CI runs all of them. Never merge with CI red or running.
+
+## Git workflow
+
+- One milestone per branch (`milestone-N/<topic>`) and PR. Small Conventional Commits
+  (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `ci:`). Keep the `Co-Authored-By: Claude` trailer.
+- PR descriptions list the requirement IDs covered and how the change was verified.
+
+## Where Claude should ask instead of guessing
+
+- New dependencies beyond the stack above (Promptfoo is approved for milestone 3).
+- Changing a metric's definition, a judge rubric or a regression threshold once it exists.
+- Anything that would put real company data, prompts or code in this repo. Everything is synthetic.

@@ -1,0 +1,13 @@
+{
+  "repo": "KhushKelowna/flaky-test-radar",
+  "commit": "1071da626b82e0c7b67ab09178cfc8806f94dc2a",
+  "path": "specs",
+  "files": [
+    "README.md",
+    "00-overview.md",
+    "01-ingest.md",
+    "02-flaky-score.md",
+    "03-dashboard.md",
+    "04-mobile.md"
+  ]
+}
