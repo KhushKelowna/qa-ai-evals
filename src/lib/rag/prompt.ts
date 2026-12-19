@@ -2,6 +2,10 @@ import type { Chunk } from "./chunks.ts";
 
 export const ABSTAIN = "The specs don't cover this.";
 
+/** The answering model's system prompt; the rules are repeated in each message (REQ-RAG-004). */
+export const ANSWER_SYSTEM_PROMPT =
+  "You answer questions about a software product only from the requirements given in the message. Follow the message's instructions exactly.";
+
 /** The prompt for one question, grounded in the retrieved chunks only (REQ-RAG-004). */
 export function buildAnswerPrompt(question: string, chunks: readonly Chunk[]): string {
   const context =

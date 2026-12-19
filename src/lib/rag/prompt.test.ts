@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ABSTAIN, buildAnswerPrompt } from "./prompt.ts";
+import { ABSTAIN, ANSWER_SYSTEM_PROMPT, buildAnswerPrompt } from "./prompt.ts";
 
 const CHUNKS = [
   { id: "REQ-INGEST-005", area: "INGEST", section: "Ingest", text: "Uploads over 10 MB return HTTP 413." },
@@ -30,5 +30,11 @@ describe("buildAnswerPrompt", () => {
 
   it("REQ-RAG-004: says so when nothing was retrieved", () => {
     expect(buildAnswerPrompt("Dark mode?", [])).toContain("(no requirements matched)");
+  });
+});
+
+describe("ANSWER_SYSTEM_PROMPT", () => {
+  it("REQ-RAG-004: keeps the model to the requirements in the message", () => {
+    expect(ANSWER_SYSTEM_PROMPT).toMatch(/only from the requirements/i);
   });
 });
