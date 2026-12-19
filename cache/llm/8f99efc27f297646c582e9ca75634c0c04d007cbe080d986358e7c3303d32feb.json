@@ -1,0 +1,7 @@
+{
+  "key": "8f99efc27f297646c582e9ca75634c0c04d007cbe080d986358e7c3303d32feb",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:53.974Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-MOB-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-MOB-005\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-MOB-010\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-MOB-006\",\"reason\":\"The requirement does not say which results are kept when there are more than 50, so asserting that the newest 50 are kept and the oldest dropped is not stated or implied.\"},{\"caseId\":\"TC-MOB-007\",\"reason\":\"The requirement does not say that a test with no results exists or returns 200 with an empty history.\"},{\"caseId\":\"TC-MOB-008\",\"reason\":\"The requirement does not define the latest failure as the most recent failed result or specify that it contains a message.\"},{\"caseId\":\"TC-MOB-009\",\"reason\":\"The requirement does not state that a test that never failed returns 200 with an empty or absent latest failure.\"},{\"caseId\":\"TC-MOB-011\",\"reason\":\"The requirement only specifies 404 for an unknown id, not for a malformed id.\"}]}"
+}

@@ -17,6 +17,10 @@
     "ask": "tsx scripts/ask.ts",
     "eval:retrieval": "tsx scripts/eval-retrieval.ts",
     "eval:answers": "tsx scripts/eval-answers.ts",
+    "eval:designer": "tsx scripts/eval-designer.ts",
+    "eval:agent": "tsx scripts/eval-agent.ts",
+    "agent:setup": "tsx scripts/agent-setup.ts",
+    "fixture:radar": "tsx scripts/fixture-radar.ts",
     "judge:agreement": "tsx scripts/judge-agreement.ts",
     "judge:import": "tsx scripts/import-labels.ts"
   },

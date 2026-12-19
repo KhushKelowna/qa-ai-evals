@@ -1,0 +1,7 @@
+{
+  "key": "d36dcefb2003639b596f686abbc34ca751091b299927caf9cd50b525d658224a",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:44.982Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-MOB-001\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-MOB-003\",\"TC-MOB-004\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-MOB-002\",\"reason\":\"The requirement says nothing about list ordering or flakiness-based reordering after a refresh.\"},{\"caseId\":\"TC-MOB-007\",\"reason\":\"The requirement does not state what the app shows or does when offline with no previously loaded data (no data, no crash).\"}]}"
+}

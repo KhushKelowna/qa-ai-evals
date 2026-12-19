@@ -10,7 +10,7 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 - `sources/<name>/` holds files from other repos at the commit in its `SOURCE.json`. Never edit
   them by hand. Change the other repo, then run `npm run sources:sync -- <name> <full-sha>`.
 - `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`, `REQ-RAG`, `REQ-MET`, `REQ-LLM`,
-  `REQ-JUDGE`, `REQ-ANS`, `REQ-JV`).
+  `REQ-JUDGE`, `REQ-ANS`, `REQ-JV`, `REQ-TD`, `REQ-AGT`).
   Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-DATA-004: rejects a quote that is not in the requirement")`.
 - The radar's rules (`REQ-SCORE-…` and the rest) live in its specs. Never re-define them here.

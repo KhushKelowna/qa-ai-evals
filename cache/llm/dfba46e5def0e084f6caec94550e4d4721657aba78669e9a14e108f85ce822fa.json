@@ -1,0 +1,7 @@
+{
+  "key": "dfba46e5def0e084f6caec94550e4d4721657aba78669e9a14e108f85ce822fa",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:45:29.980Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-002\",\"reason\":\"It expects that no run is stored for the rejected upload, which REQ-INGEST-005 and the other given requirements do not state or imply (it is inferred from REQ-INGEST-004, which is not provided).\"},{\"caseId\":\"TC-INGEST-005\",\"reason\":\"It expects 401 to take precedence over 413 for an oversized upload, but no given requirement defines the order of authentication and size checks.\"}]}"
+}

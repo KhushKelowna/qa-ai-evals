@@ -1,0 +1,7 @@
+{
+  "key": "997c4e04ef6d35650779bf84ca4ec8a8e7fa8d3d0e57b7dd586c8a8cabe5e3f3",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:46:25.583Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-002\",\"TC-SCORE-004\",\"TC-SCORE-005\",\"TC-SCORE-006\",\"TC-SCORE-007\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-006\",\"reason\":\"The requirement says nothing about results being grouped by commit, so expecting 5 results across 5 commits to show Not enough data contradicts the plain 'at least 5 counted results' rule.\"}]}"
+}

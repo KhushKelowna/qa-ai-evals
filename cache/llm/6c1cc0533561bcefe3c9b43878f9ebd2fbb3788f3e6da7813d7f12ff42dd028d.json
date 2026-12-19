@@ -1,0 +1,7 @@
+{
+  "key": "6c1cc0533561bcefe3c9b43878f9ebd2fbb3788f3e6da7813d7f12ff42dd028d",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:45:40.235Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-004\",\"TC-INGEST-005\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-003\",\"reason\":\"The requirement does not state a 400 status for a missing required parameter, and REQ-INGEST-004 is not among the texts given.\"},{\"caseId\":\"TC-INGEST-004\",\"reason\":\"The requirement does not state a 400 status for a missing required parameter, and REQ-INGEST-004 is not among the texts given.\"},{\"caseId\":\"TC-INGEST-005\",\"reason\":\"The requirement does not state a 400 status for a missing required parameter, and REQ-INGEST-004 is not among the texts given.\"},{\"caseId\":\"TC-INGEST-006\",\"reason\":\"The requirement says nothing about empty values being treated as missing or about a 400 rejection.\"},{\"caseId\":\"TC-INGEST-009\",\"reason\":\"The requirement does not say that a non-ISO 8601 startedAt is rejected with 400 rather than falling back to the upload time.\"}]}"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "6b73b9ab70609050cd7381e7e47b80d805d6658f0fafe8a58c65f3ff6bf1e5a7",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:47:00.046Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\",\"TC-SCORE-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-005\",\"TC-SCORE-006\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-SCORE-003\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-010\",\"reason\":\"It expects a score of 100 and a 'Flaky' label, but none of the requirements define a score calculation or labels.\"}]}"
+}

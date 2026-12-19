@@ -1,6 +1,7 @@
 /** File loading shared by the scripts. Pure logic lives in src/lib/. */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { parseFixture, type RadarFixture } from "../src/lib/agent/fixture.ts";
 import { parseDesignedCases, type DesignedCase } from "../src/lib/sources/designed-cases.ts";
 import { findDuplicateIds, parseSpec, type Requirement } from "../src/lib/sources/parse-spec.ts";
 import { parseSource, type Source } from "../src/lib/sources/source.ts";
@@ -9,7 +10,7 @@ export const ROOT = join(import.meta.dirname, "..");
 export const SOURCES_DIR = join(ROOT, "sources");
 export const DATASETS_DIR = join(ROOT, "datasets");
 
-export const SOURCE_NAMES = ["radar-specs", "designed-cases"] as const;
+export const SOURCE_NAMES = ["radar-specs", "designed-cases", "designer-prompt", "triage-skill"] as const;
 export type SourceName = (typeof SOURCE_NAMES)[number];
 
 export async function loadSource(name: SourceName): Promise<Source> {
@@ -47,4 +48,10 @@ export async function loadRequirements(): Promise<Requirement[]> {
 
 export async function loadDesignedCases(): Promise<DesignedCase[]> {
   return casesFrom(await readSourceFiles("designed-cases"));
+}
+
+export const AGENT_DATA_DIR = join(ROOT, "data", "agent");
+
+export async function loadFixture(): Promise<RadarFixture> {
+  return parseFixture(JSON.parse(await readFile(join(AGENT_DATA_DIR, "radar.json"), "utf8")));
 }

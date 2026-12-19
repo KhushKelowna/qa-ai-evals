@@ -1,0 +1,7 @@
+{
+  "key": "d863f95125be164933cd3ae83ee65b1739c9768d703f57c1eaf5042ce69a668a",
+  "model": "haiku",
+  "modelUsed": null,
+  "createdAt": "2026-12-19T06:48:15.620Z",
+  "text": "{\"toolCalls\":[{\"tool\":\"list_flaky_tests\",\"input\":{\"project\":\"demo-shop\",\"limit\":100},\"isError\":false}],\"final\":\"No, \\\"login › rejects a wrong password\\\" in demo-shop is not flaky. It is labeled **Stable** with a score of **0%**. Across 12 re-run commits (24 counted results), none both passed and failed, and it has no recorded last failure. Because it isn't flaky, I didn't pull its full history or search for existing bugs, and I didn't draft a bug report.\\n\\nTest: `login › rejects a wrong password` (t-login), score 0%, Stable. No existing bug is linked because none is needed.\"}"
+}

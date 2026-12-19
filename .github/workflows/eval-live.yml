@@ -1,12 +1,15 @@
 name: Live eval
 
 # Calls Claude through the Claude Code CLI with the owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never an
-# API key (REQ-LLM-001). Pull request CI only replays the recorded answers (REQ-LLM-005).
+# API key (REQ-LLM-001). Pull request CI only replays the recorded calls (REQ-LLM-005).
 #
-# - Label a pull request "eval-live": answer and judge every question live, check against the
-#   baseline, and commit the recorded answers to the PR branch.
-# - Label it "eval-baseline": the same, but also rewrite baselines/answers.json.
-# - Run it by hand on main: check against the baseline and show the results in the job summary.
+# Three suites: answers (Ask the specs), designer (test designer agent) and agent (triage agent
+# with the qa-radar MCP server against a fixture radar).
+#
+# - Label a pull request "eval-live": record every call the cache is missing (EVAL_REUSE_CACHE),
+#   check each suite against its baseline, and commit the recordings to the PR branch.
+# - Label it "eval-baseline": the same, but also rewrite the baselines.
+# - Run it by hand on main: re-run every call live and check against the baselines.
 
 on:
   pull_request:
@@ -21,15 +24,20 @@ permissions:
   contents: read
 
 jobs:
-  answers:
+  live:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
        (github.event.label.name == 'eval-live' || github.event.label.name == 'eval-baseline'))
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: write
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      EVAL_MODE: live
+      EVAL_REUSE_CACHE: ${{ github.event_name == 'pull_request' && '1' || '0' }}
+      MODE: ${{ github.event.label.name == 'eval-baseline' && '--update' || '--check' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,33 +49,51 @@ jobs:
       - run: npm ci
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code@2.1.353
-      - name: Answer and judge live
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          EVAL_MODE: live
-          MODE: ${{ github.event.label.name == 'eval-baseline' && '--update' || '--check' }}
+      - name: Check the token
         shell: bash
         run: |
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
             echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret (claude setup-token) first."
             exit 1
           fi
-          npm run eval:answers -- "$MODE" | tee eval-output.txt
+      # REQ-AGT-003: the MCP server at the commit the triage skill is pinned to.
+      - name: Build qa-radar-mcp
+        run: npm run agent:setup
+      - name: Answers
+        shell: bash
+        run: set -o pipefail; npm run eval:answers -- "$MODE" | tee answers-output.txt
+      - name: Test designer
+        if: success() || failure()
+        shell: bash
+        run: set -o pipefail; npm run eval:designer -- "$MODE" | tee designer-output.txt
+      - name: Triage agent
+        if: success() || failure()
+        shell: bash
+        run: set -o pipefail; npm run eval:agent -- "$MODE" | tee agent-output.txt
       - name: Job summary
         if: always()
         run: |
           {
             echo '## Live eval'
+            echo '### Answers'
             echo '```'
-            sed -n '/^Answers (/,$p' eval-output.txt 2>/dev/null || echo "No results."
+            sed -n '/^Answers (/,$p' answers-output.txt 2>/dev/null || echo "No results."
+            echo '```'
+            echo '### Test designer'
+            echo '```'
+            sed -n '/^Test designer (/,$p' designer-output.txt 2>/dev/null || echo "No results."
+            echo '```'
+            echo '### Triage agent'
+            echo '```'
+            sed -n '/^Triage agent (/,$p' agent-output.txt 2>/dev/null || echo "No results."
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit the recorded answers to the PR branch
+      - name: Commit the recordings to the PR branch
         if: always() && github.event_name == 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cache/llm baselines
           if git diff --cached --quiet; then echo "Nothing new to record."; exit 0; fi
-          git commit -m "chore: record live eval answers" -m "Recorded by the Live eval workflow (run ${{ github.run_id }})."
+          git commit -m "chore: record live eval calls" -m "Recorded by the Live eval workflow (run ${{ github.run_id }})."
           git push origin "HEAD:${{ github.head_ref }}"

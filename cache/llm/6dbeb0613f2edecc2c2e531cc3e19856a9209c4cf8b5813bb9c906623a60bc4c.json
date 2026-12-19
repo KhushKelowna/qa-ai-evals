@@ -1,0 +1,7 @@
+{
+  "key": "6dbeb0613f2edecc2c2e531cc3e19856a9209c4cf8b5813bb9c906623a60bc4c",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:46:38.231Z",
+  "text": "{\"behaviours\": [{\"behaviour\": 1, \"covered\": true, \"caseIds\": [\"TC-INGEST-001\", \"TC-INGEST-002\"]}, {\"behaviour\": 2, \"covered\": true, \"caseIds\": [\"TC-INGEST-004\", \"TC-INGEST-005\"]}, {\"behaviour\": 3, \"covered\": true, \"caseIds\": [\"TC-INGEST-006\"]}], \"unsupportedCases\": [{\"caseId\": \"TC-INGEST-009\", \"reason\": \"It expects a 201 status and a stored run from POST /api/runs, but the requirement says nothing about the upload endpoint, its status codes or run storage.\"}]}"
+}

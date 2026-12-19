@@ -1,0 +1,7 @@
+{
+  "key": "b5475e96cd3251b22cefb577cf520bc719cf693d3587c16dd9173689765bed2e",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T06:45:15.721Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\"]},{\"behaviour\":4,\"covered\":true,\"caseIds\":[\"TC-INGEST-004\",\"TC-INGEST-005\",\"TC-INGEST-006\",\"TC-INGEST-007\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-004\",\"reason\":\"It expects that no run is stored after a 415, which the requirement does not state or imply.\"},{\"caseId\":\"TC-INGEST-008\",\"reason\":\"It expects a Content-Type with a charset parameter to be accepted with 201, but the requirement does not say parameters are ignored.\"},{\"caseId\":\"TC-INGEST-009\",\"reason\":\"It expects media types to be matched case-insensitively, which the requirement does not state.\"}]}"
+}
