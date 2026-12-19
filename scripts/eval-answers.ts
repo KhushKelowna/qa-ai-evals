@@ -8,12 +8,19 @@ import { join } from "node:path";
 import { z } from "zod";
 import { resolveMode } from "../src/lib/llm/claude-cli.ts";
 import { AnswerSummarySchema, CaseResultSchema, checkAnswerBaseline, summarizeAnswers, type CaseResult } from "../src/lib/metrics/answers.ts";
+import { isTrusted, StoredAgreementSchema } from "../src/lib/judge/agreement.ts";
+import { JUDGE_VERSION } from "../src/lib/judge/judge.ts";
 import { ROOT } from "./load.ts";
 
 const mode = z.enum(["report", "--check", "--update"]).parse(process.argv[2] ?? "report");
 const evalMode = resolveMode(process.env);
 const OUTPUT = join(ROOT, "reports", "promptfoo-answers.json");
 const BASELINE = join(ROOT, "baselines", "answers.json");
+
+async function judgeTrusted(): Promise<boolean> {
+  const stored = await readFile(join(ROOT, "baselines", "judge-agreement.json"), "utf8").catch(() => null);
+  return isTrusted(stored === null ? null : StoredAgreementSchema.parse(JSON.parse(stored)), JUDGE_VERSION);
+}
 
 await mkdir(join(ROOT, "reports"), { recursive: true });
 const code = await new Promise<number | null>((resolve, reject) => {
@@ -74,8 +81,11 @@ if (errors.length > 0) {
     console.log("No baselines/answers.json yet. Label the PR eval-baseline to record one.");
     process.exit(1);
   }
-  const problems = checkAnswerBaseline(report.overall, AnswerSummarySchema.parse(JSON.parse(baseline)));
-  for (const p of problems) console.log(`REGRESSION: ${p}`);
-  if (problems.length > 0) process.exitCode = 1;
+  const trusted = await judgeTrusted();
+  console.log(trusted ? "The judge is trusted (REQ-JV-004): judge-based rates gate." : "The judge is not trusted yet (REQ-JV-004): judge-based rates only warn.");
+  const { failures, warnings } = checkAnswerBaseline(report.overall, AnswerSummarySchema.parse(JSON.parse(baseline)), trusted);
+  for (const w of warnings) console.log(`WARNING: ${w}`);
+  for (const f of failures) console.log(`REGRESSION: ${f}`);
+  if (failures.length > 0) process.exitCode = 1;
   else console.log("No regression against baselines/answers.json.");
 }

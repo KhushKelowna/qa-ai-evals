@@ -38,3 +38,6 @@ jobs:
       # REQ-LLM-005, REQ-ANS-004: replay the recorded answers (no model calls) against the baseline.
       - name: Answer eval (replayed) against the baseline
         run: npm run eval:answers -- --check
+      # REQ-JV-004: the committed judge agreement must match the labels and recorded verdicts.
+      - name: Judge agreement is up to date
+        run: npm run judge:agreement -- --check

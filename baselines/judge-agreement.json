@@ -1,0 +1,48 @@
+{
+  "judgeVersion": "judge-v1",
+  "judgedAnswers": 50,
+  "passN": 0,
+  "passKappa": null,
+  "complete": {
+    "n": 0,
+    "matrix": {
+      "bothPass": 0,
+      "judgePassHumanFail": 0,
+      "judgeFailHumanPass": 0,
+      "bothFail": 0
+    },
+    "accuracy": null,
+    "kappa": null,
+    "falsePassRate": null,
+    "falseFailRate": null
+  },
+  "grounded": {
+    "n": 0,
+    "matrix": {
+      "bothPass": 0,
+      "judgePassHumanFail": 0,
+      "judgeFailHumanPass": 0,
+      "bothFail": 0
+    },
+    "accuracy": null,
+    "kappa": null,
+    "falsePassRate": null,
+    "falseFailRate": null
+  },
+  "pass": {
+    "n": 0,
+    "matrix": {
+      "bothPass": 0,
+      "judgePassHumanFail": 0,
+      "judgeFailHumanPass": 0,
+      "bothFail": 0
+    },
+    "accuracy": null,
+    "kappa": null,
+    "falsePassRate": null,
+    "falseFailRate": null
+  },
+  "stale": [],
+  "unmatched": [],
+  "trusted": false
+}

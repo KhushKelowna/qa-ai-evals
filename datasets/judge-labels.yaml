@@ -1,0 +1,7 @@
+dataset: judge-labels
+description: >-
+  A person's own verdicts on the answers the judge graded, made without seeing the judge's
+  verdict, in the labelling page. Same definitions as the judge (REQ-JUDGE-002). Used by
+  npm run judge:agreement to measure how far the judge can be trusted (REQ-JV).
+labeller: repository owner
+items: []

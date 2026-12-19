@@ -142,16 +142,23 @@ export const RATE_MARGIN = 0.05;
 const RATES = ["passRate", "completeRate", "groundedRate"] as const;
 const COUNTS = ["unsupportedCitations", "wrongAnswersToUnanswerable"] as const;
 
-/** REQ-ANS-004 */
-export function checkAnswerBaseline(current: AnswerSummary, baseline: AnswerSummary): string[] {
-  const problems: string[] = [];
+/** REQ-ANS-004; judge-based rates only warn while the judge is not trusted (REQ-JV-004). */
+export function checkAnswerBaseline(
+  current: AnswerSummary,
+  baseline: AnswerSummary,
+  judgeTrusted: boolean,
+): { failures: string[]; warnings: string[] } {
+  const failures: string[] = [];
+  const warnings: string[] = [];
   for (const name of RATES) {
     if (current[name] < round(baseline[name] - RATE_MARGIN)) {
-      problems.push(`${name} dropped from ${baseline[name]} to ${current[name]} (more than ${RATE_MARGIN * 100} points)`);
+      (judgeTrusted ? failures : warnings).push(
+        `${name} dropped from ${baseline[name]} to ${current[name]} (more than ${RATE_MARGIN * 100} points)`,
+      );
     }
   }
   for (const name of COUNTS) {
-    if (current[name] > baseline[name]) problems.push(`${name} rose from ${baseline[name]} to ${current[name]}`);
+    if (current[name] > baseline[name]) failures.push(`${name} rose from ${baseline[name]} to ${current[name]}`);
   }
-  return problems;
+  return { failures, warnings };
 }

@@ -113,17 +113,24 @@ describe("checkAnswerBaseline", () => {
   };
 
   it("REQ-ANS-004: allows a drop of up to 5 points", () => {
-    expect(checkAnswerBaseline({ ...baseline, passRate: 0.75, groundedRate: 0.851 }, baseline)).toEqual([]);
+    expect(checkAnswerBaseline({ ...baseline, passRate: 0.75, groundedRate: 0.851 }, baseline, true)).toEqual({ failures: [], warnings: [] });
   });
 
-  it("REQ-ANS-004: fails a drop of more than 5 points", () => {
-    expect(checkAnswerBaseline({ ...baseline, completeRate: 0.84 }, baseline)).toEqual([
+  it("REQ-ANS-004: fails a drop of more than 5 points when the judge is trusted", () => {
+    expect(checkAnswerBaseline({ ...baseline, completeRate: 0.84 }, baseline, true).failures).toEqual([
       "completeRate dropped from 0.9 to 0.84 (more than 5 points)",
     ]);
   });
 
-  it("REQ-ANS-004: fails any rise in unsupported citations or wrong answers to unanswerable questions", () => {
-    expect(checkAnswerBaseline({ ...baseline, unsupportedCitations: 2, wrongAnswersToUnanswerable: 2 }, baseline)).toEqual([
+  it("REQ-JV-004: only warns about judge-based rates while the judge is not trusted", () => {
+    expect(checkAnswerBaseline({ ...baseline, completeRate: 0.84 }, baseline, false)).toEqual({
+      failures: [],
+      warnings: ["completeRate dropped from 0.9 to 0.84 (more than 5 points)"],
+    });
+  });
+
+  it("REQ-ANS-004: fails any rise in unsupported citations or wrong answers to unanswerable questions, trusted or not", () => {
+    expect(checkAnswerBaseline({ ...baseline, unsupportedCitations: 2, wrongAnswersToUnanswerable: 2 }, baseline, false).failures).toEqual([
       "unsupportedCitations rose from 1 to 2",
       "wrongAnswersToUnanswerable rose from 1 to 2",
     ]);

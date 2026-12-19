@@ -25,8 +25,8 @@ Part of the AI-first QA lab:
 | --- | --- | --- |
 | 1 | Pinned sources, golden datasets, dataset checks, CI | Done |
 | 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | Done |
-| 3 | Claude provider (`claude -p`), Promptfoo suite, LLM-as-judge, first live baseline | This PR |
-| 4 | Judge validated against human labels (agreement, Cohen's kappa) | Planned |
+| 3 | Claude provider (`claude -p`), Promptfoo suite, LLM-as-judge, first live baseline | Done |
+| 4 | Judge validated against human labels (agreement, Cohen's kappa) | Tooling done, labels pending |
 | 5 | Triage agent trajectory checks, test designer scored against the dataset | Planned |
 | 6 | Weekly live run as a regression gate, flaky evals tracked on the radar, results write-up | Planned |
 
@@ -150,6 +150,28 @@ The run made 114 model calls: 64 answers and 50 verdicts.
 Pull requests now replay these 114 recorded calls (no model, no cost) and are checked against
 [`baselines/answers.json`](baselines/answers.json).
 
+## Is the judge right? (human labels)
+
+An LLM judge is a model too, so its verdicts are measured before they decide anything.
+
+1. The person who owns the repo grades every answer the judge graded (50 answers), using the
+   same two questions, *complete?* and *grounded?*, in a labelling page that hides the judge's
+   verdict. Labels are stored in [`datasets/judge-labels.yaml`](datasets/judge-labels.yaml), each
+   tied to a hash of the exact answer, so a label never silently carries over to a changed
+   answer.
+2. `npm run judge:agreement` compares the two for each criterion and for the overall pass. It
+   reports the confusion matrix, accuracy, **Cohen's kappa** (agreement beyond chance), the
+   **false-pass rate** (bad answers the judge let through) and the **false-fail rate** (good
+   answers it rejected), and lists every disagreement with both sides' reasons.
+3. **Trust rule:** the judge is trusted at 40 or more labels and a pass kappa of at least 0.6.
+   Until then, judge-based rates in the regression check only warn. The checks that need no judge
+   (unsupported citations, answering what the specs don't cover) always fail the build. Agreement
+   is tied to `judge-v1`, so changing the judge prompt makes it untrusted again until it is
+   re-labelled.
+
+Status: the tooling is done and tested. The 50 labels are waiting on the owner, so the judge is
+**not yet trusted** and its rates only warn.
+
 ## Run it
 
 ```bash
@@ -160,6 +182,7 @@ npm run eval:retrieval -- --check   # score retrieval against the baseline
 npm run ask -- "How big can an upload be?"
 npm run eval:answers -- --check     # replay recorded answers and judge verdicts
 EVAL_MODE=live npm run eval:answers  # call Claude (needs Claude Code signed in)
+npm run judge:agreement             # judge vs human labels
 npm run sources:sync -- radar-specs <commit-sha>   # move a pin
 ```
 
