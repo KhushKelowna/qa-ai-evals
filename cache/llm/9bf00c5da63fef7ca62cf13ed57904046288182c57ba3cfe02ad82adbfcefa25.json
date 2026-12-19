@@ -1,0 +1,7 @@
+{
+  "key": "9bf00c5da63fef7ca62cf13ed57904046288182c57ba3cfe02ad82adbfcefa25",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:47.006Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer says yes and cites the Access-Control-Allow-Origin: * header on read responses, which matches the expected fact and REQ-MOB-008.\"}"
+}

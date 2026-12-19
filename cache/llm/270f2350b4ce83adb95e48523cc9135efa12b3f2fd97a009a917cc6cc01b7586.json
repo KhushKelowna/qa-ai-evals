@@ -1,0 +1,7 @@
+{
+  "key": "270f2350b4ce83adb95e48523cc9135efa12b3f2fd97a009a917cc6cc01b7586",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:11.995Z",
+  "text": "No, you don't need an account to use the app in read-only demo mode, which shows synthetic data [REQ-GEN-001]. The requirements don't say whether viewing your own data requires an account."
+}

@@ -1,0 +1,7 @@
+{
+  "key": "d6920d18cc942db512d9fb52912115de4188c1ba70f89c1f65e37743c1119118",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:23.079Z",
+  "text": "Uploading with `Content-Type: text/plain` is not a supported format, so the server returns HTTP 415. Only `application/xml` and `text/xml` (JUnit) and `application/json` (Playwright) are accepted [REQ-INGEST-002]."
+}

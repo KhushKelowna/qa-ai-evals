@@ -1,0 +1,7 @@
+{
+  "key": "331afd3b1f401ac657b4301cf6829d0abd734d8adcee1929451f2d259f0fb260",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:29.513Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states all three expected facts (50-result strip newest on right coloured by outcome, latest failure message, CI run link) and each is supported by REQ-DASH-003 and REQ-DASH-004.\"}"
+}

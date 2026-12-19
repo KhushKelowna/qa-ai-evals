@@ -1,0 +1,7 @@
+{
+  "key": "bfc4e0bd0050945d2f4aeac11235f82ceaffaed5d3ab4880ff725d8432cab908",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:44.095Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states a timed-out Playwright test is recorded as failed and the retry-attempt claim is supported by REQ-INGEST-012.\"}"
+}

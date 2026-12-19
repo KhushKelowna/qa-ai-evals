@@ -1,0 +1,7 @@
+{
+  "key": "ea9a15b0f51dc9e3757f0bae33f375933849d6d811246ee9dd10cab0390e850e",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:25.889Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states 10 tests with highest flaky score and shows score, label, last failure date, all from REQ-DASH-002; the score format claim is supported by REQ-SCORE-007.\"}"
+}

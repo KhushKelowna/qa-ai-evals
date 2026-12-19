@@ -1,0 +1,7 @@
+{
+  "key": "64c346c5fc6c5605a162d404c51b47ac4e176aeb0c4ad74eab50791c25a562da",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:27.481Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states commit, branch and runUrl are required and startedAt is optional defaulting to upload time, all matching REQ-INGEST-003.\"}"
+}

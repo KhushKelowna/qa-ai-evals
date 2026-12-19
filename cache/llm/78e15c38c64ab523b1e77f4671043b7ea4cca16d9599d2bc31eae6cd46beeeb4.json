@@ -1,0 +1,7 @@
+{
+  "key": "78e15c38c64ab523b1e77f4671043b7ea4cca16d9599d2bc31eae6cd46beeeb4",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:10.331Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states weighting is per commit, not per result, and the weight details match REQ-SCORE-009.\"}"
+}

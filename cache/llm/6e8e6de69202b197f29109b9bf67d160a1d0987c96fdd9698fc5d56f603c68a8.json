@@ -1,0 +1,7 @@
+{
+  "key": "6e8e6de69202b197f29109b9bf67d160a1d0987c96fdd9698fc5d56f603c68a8",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:38.669Z",
+  "text": "For Playwright, the suite is the spec file path followed by any `describe` titles, joined with ` › ` in nesting order. The test title is the name, not part of the suite. [REQ-INGEST-010]"
+}

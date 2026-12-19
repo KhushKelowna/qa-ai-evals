@@ -1,0 +1,7 @@
+{
+  "key": "97299d15a0331dfc2156e96462090597f0e39c728cf76569be9187037b8c6d4e",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:33.515Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that re-uploading the same run URL within a project replaces earlier results rather than duplicating them, matching the expected fact and REQ-INGEST-006.\"}"
+}

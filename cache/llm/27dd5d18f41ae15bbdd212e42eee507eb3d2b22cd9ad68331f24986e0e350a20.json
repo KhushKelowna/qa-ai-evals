@@ -1,0 +1,7 @@
+{
+  "key": "27dd5d18f41ae15bbdd212e42eee507eb3d2b22cd9ad68331f24986e0e350a20",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:21.348Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the line chart of daily suite pass rate for the last 30 days, and the extra fewer-than-two-days detail is supported by REQ-DASH-008.\"}"
+}

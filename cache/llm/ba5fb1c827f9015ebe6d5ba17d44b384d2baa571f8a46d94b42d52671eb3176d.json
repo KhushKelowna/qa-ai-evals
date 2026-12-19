@@ -1,0 +1,7 @@
+{
+  "key": "ba5fb1c827f9015ebe6d5ba17d44b384d2baa571f8a46d94b42d52671eb3176d",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:23.252Z",
+  "text": "When fewer than two days have results, the chart says so, noting that a line needs two days, and labels the single day's value so it doesn't look empty [REQ-DASH-008]. The dashboard otherwise shows suite pass rate per day for the last 30 days as a line chart [REQ-DASH-001]."
+}

@@ -9,7 +9,8 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 
 - `sources/<name>/` holds files from other repos at the commit in its `SOURCE.json`. Never edit
   them by hand. Change the other repo, then run `npm run sources:sync -- <name> <full-sha>`.
-- `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`, `REQ-RAG`, `REQ-MET`).
+- `docs/requirements.md` holds this repo's requirements (`REQ-SRC`, `REQ-DATA`, `REQ-VAL`, `REQ-RAG`, `REQ-MET`, `REQ-LLM`,
+  `REQ-JUDGE`, `REQ-ANS`).
   Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-DATA-004: rejects a quote that is not in the requirement")`.
 - The radar's rules (`REQ-SCORE-…` and the rest) live in its specs. Never re-define them here.
@@ -25,7 +26,8 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 
 ## Stack
 
-- TypeScript (strict, ES modules, run with `tsx`), Vitest, ESLint, `yaml`, `zod`. Node 22+.
+- TypeScript (strict, ES modules, run with `tsx`), Vitest, ESLint, `yaml`, `zod`, Promptfoo (runs
+  the answer suite in `evals/`). Node 22+.
 - Pure logic (schemas, metrics, scoring) goes in `src/lib/` with no file, network or model
   access, and every exported function there gets unit tests, written first. Scripts in
   `scripts/` do the I/O and stay thin.
@@ -42,6 +44,10 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 ## Commands
 
 - `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate` / `npm run eval:retrieval -- --check`
+- `npm run eval:answers -- --check` replays `cache/llm/`. A changed prompt or dataset misses the
+  cache: label the PR `eval-live` (or `eval-baseline` to move the baseline) so the Live eval
+  workflow records new answers. Cloud sessions can't run `claude -p` themselves.
+- The judge prompt changes only with a new `JUDGE_VERSION`, and only after asking.
 - `npm run ask -- "<question>"` shows what "Ask the specs" retrieves and the prompt it would send.
 - Never tune the retriever or prompt to one dataset question. A change must help the slice it
   targets without hurting others, and the baseline moves only with `--update` in the same PR.
@@ -56,6 +62,6 @@ the triage agent from [qa-radar-mcp](https://github.com/KhushKelowna/qa-radar-mc
 
 ## Where Claude should ask instead of guessing
 
-- New dependencies beyond the stack above (Promptfoo is approved for milestone 3).
+- New dependencies beyond the stack above and Promptfoo.
 - Changing a metric's definition, a judge rubric or a regression threshold once it exists.
 - Anything that would put real company data, prompts or code in this repo. Everything is synthetic.

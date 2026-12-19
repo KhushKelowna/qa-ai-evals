@@ -1,0 +1,7 @@
+{
+  "key": "d3fd87bf0ac529585c09dc0605241c17ab6bd96f6bedbdc8fbe83360d90967aa",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:54.968Z",
+  "text": "A test needs at least 5 counted results in the window before it gets a score. Until then, it shows \"Not enough data\" [REQ-SCORE-002]."
+}

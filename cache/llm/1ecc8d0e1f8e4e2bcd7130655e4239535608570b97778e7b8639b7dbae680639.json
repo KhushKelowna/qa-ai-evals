@@ -1,0 +1,7 @@
+{
+  "key": "1ecc8d0e1f8e4e2bcd7130655e4239535608570b97778e7b8639b7dbae680639",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:32.263Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer states that filters including branch are kept in the URL so links can be shared, matching the expected fact and REQ-DASH-005.\"}"
+}

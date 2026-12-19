@@ -1,0 +1,7 @@
+{
+  "key": "df093be30bd1d160cdad2d49565450a0580837bd67b6a36b06da9c9e80c3f664",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:34.212Z",
+  "text": "Yes. The reusable GitHub Action step uploads results after a test job, even when tests failed [REQ-INGEST-007]."
+}

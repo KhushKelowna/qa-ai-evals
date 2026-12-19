@@ -1,0 +1,7 @@
+{
+  "key": "01bfa260861c5035b2df1edff22d6aa62beaa2cc07e7ae207c77da8aa933870e",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:00.087Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states a flip is a commit with 2+ results for the test having both a pass and a fail, matching the expected fact, and the flip rate claim is supported by REQ-SCORE-005.\"}"
+}

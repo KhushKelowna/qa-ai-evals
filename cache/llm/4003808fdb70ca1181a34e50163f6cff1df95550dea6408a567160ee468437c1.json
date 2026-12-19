@@ -1,0 +1,7 @@
+{
+  "key": "4003808fdb70ca1181a34e50163f6cff1df95550dea6408a567160ee468437c1",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:40.490Z",
+  "text": "{\"complete\":true,\"grounded\":false,\"missingFacts\":[],\"unsupportedClaims\":[\"in nesting order\"],\"reason\":\"The answer states the file path plus describe titles joined by ` › `, but adds 'in nesting order', which the requirement text does not state.\"}"
+}

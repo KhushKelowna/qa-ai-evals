@@ -1,0 +1,7 @@
+{
+  "key": "f903c8203ec7bc46833b5cb9b87a45ceeb95d63e83fab1342b99eac39483351a",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:01.384Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states flip rate as flipped commits divided by commits with 2 or more results, matching REQ-SCORE-005, and the flip definition is supported by REQ-SCORE-004.\"}"
+}

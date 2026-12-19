@@ -1,0 +1,7 @@
+{
+  "key": "d3902f5b9e45c66b0b32a0f72bb143a8d275526d2df4663a4b337d6f201e02ef",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:31.564Z",
+  "text": "No, if both uploads have the same run URL within the project, the second upload replaces the earlier results instead of duplicating them [REQ-INGEST-006]."
+}

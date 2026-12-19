@@ -1,0 +1,7 @@
+{
+  "key": "5f27cd04563c91891f2683263f474ef31f870e8cf982495c979a97991efd3f23",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:19.514Z",
+  "text": "The home page shows a line chart of suite pass rate per day for the last 30 days [REQ-DASH-001]. If fewer than two days have results, the chart says so and labels the single day's value instead [REQ-DASH-008]."
+}

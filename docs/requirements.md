@@ -107,3 +107,57 @@ Deterministic metrics run on every pull request, with no model and no cost.
   the report to `reports/retrieval.json`. With `--check` it fails if any overall metric is below
   the committed `baselines/retrieval.json`, and with `--update` it rewrites the baseline. CI runs
   the check, so a change that makes retrieval worse cannot merge unnoticed.
+
+## Calling Claude (`REQ-LLM`)
+
+- **REQ-LLM-001:** Every model call goes through the Claude Code CLI in print mode, authenticated
+  with `CLAUDE_CODE_OAUTH_TOKEN` from the owner's Claude plan. No API key and no paid per-use API
+  is ever used. If `ANTHROPIC_API_KEY` is set, the call refuses to run, so a key can't take over
+  billing by accident.
+- **REQ-LLM-002:** A call runs `claude -p` with JSON output, the given model, its own system
+  prompt, no tools, no MCP servers and no saved session, from an empty temporary folder, so
+  nothing from this repo (such as `CLAUDE.md`) leaks into what the model sees. The prompt is sent
+  on stdin.
+- **REQ-LLM-003:** The CLI's JSON output is validated. An error result, invalid JSON or an empty
+  answer is a failed call with a message that says which.
+- **REQ-LLM-004:** Every answer is stored in `cache/llm/<key>.json`, where the key is a SHA-256
+  of the model, system prompt and prompt. The file keeps the model, the answer, the model the CLI
+  reports it used, and the time.
+- **REQ-LLM-005:** `EVAL_MODE` picks how calls run: `replay` (the default) only reads the cache
+  and fails on a miss with a message to run the live eval; `live` calls Claude and writes the
+  cache. Pull request CI always replays, so it never uses the plan's quota.
+
+## LLM-as-judge (`REQ-JUDGE`)
+
+The judge grades what code can't: whether an answer is correct and stays inside the spec.
+
+- **REQ-JUDGE-001:** The judge sees the question, the expected facts, the requirement text the
+  answer may use and the answer. It does not see the dataset's evidence quotes or tags.
+- **REQ-JUDGE-002:** The rubric has two criteria, each pass or fail: *complete* (every expected
+  fact is stated or clearly implied, and nothing contradicts one) and *grounded* (every claim is
+  supported by the requirement text given). The answer passes only if both pass.
+- **REQ-JUDGE-003:** The judge replies with JSON only: `complete`, `grounded`, `missingFacts`,
+  `unsupportedClaims` and a one-sentence `reason` (a Markdown code fence around it is allowed).
+  Anything else is a judge error, which fails the case and is counted apart from a model failure.
+- **REQ-JUDGE-004:** The judge prompt has a version (`JUDGE_VERSION`). Changing the prompt means
+  changing the version, so cached verdicts and human agreement figures always name the prompt
+  they belong to.
+- **REQ-JUDGE-005:** The judge uses a stronger model than the one that answers (Sonnet judges
+  Haiku by default), so it is not grading its own answer style.
+
+## Answer eval (`REQ-ANS`)
+
+- **REQ-ANS-001:** `npm run eval:answers` runs the spec question set through Promptfoo: for each
+  question it retrieves the top 5 requirements (REQ-RAG-003), asks Claude with the answer prompt
+  (REQ-RAG-004), and grades the answer.
+- **REQ-ANS-002:** An answerable question passes when the answer is not an abstention, cites at
+  least one requirement, has no unsupported citation (REQ-MET-004), and the judge passes it. An
+  unanswerable question passes when the answer is an abstention (REQ-MET-005); it needs no judge.
+- **REQ-ANS-003:** The summary reports, overall and per tag: pass rate, judge complete and
+  grounded rates, citation precision and recall, unsupported citation count, wrong refusals and
+  wrong answers to unanswerable questions, and judge errors. It is written to
+  `reports/answers.json`.
+- **REQ-ANS-004:** `npm run eval:answers -- --check` fails if the pass rate, complete rate or
+  grounded rate drops more than 5 points below `baselines/answers.json`, or if unsupported
+  citations or wrong answers to unanswerable questions rise above it. The margin allows for model
+  non-determinism; milestone 6 measures that non-determinism directly.

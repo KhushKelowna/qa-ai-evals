@@ -1,0 +1,7 @@
+{
+  "key": "52e8c76972b9e067a2bed34b449346347e571942c003ca1c05ea8fca59991dbb",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:39.846Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states projects are sorted by name and that sorting ignores case and is independent of database collation, all supported by REQ-MOB-005 and REQ-MOB-009.\"}"
+}

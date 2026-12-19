@@ -1,0 +1,73 @@
+name: Live eval
+
+# Calls Claude through the Claude Code CLI with the owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never an
+# API key (REQ-LLM-001). Pull request CI only replays the recorded answers (REQ-LLM-005).
+#
+# - Label a pull request "eval-live": answer and judge every question live, check against the
+#   baseline, and commit the recorded answers to the PR branch.
+# - Label it "eval-baseline": the same, but also rewrite baselines/answers.json.
+# - Run it by hand on main: check against the baseline and show the results in the job summary.
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+concurrency:
+  group: eval-live-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  answers:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.event.label.name == 'eval-live' || github.event.label.name == 'eval-baseline'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.353
+      - name: Answer and judge live
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          EVAL_MODE: live
+          MODE: ${{ github.event.label.name == 'eval-baseline' && '--update' || '--check' }}
+        shell: bash
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret (claude setup-token) first."
+            exit 1
+          fi
+          npm run eval:answers -- "$MODE" | tee eval-output.txt
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo '## Live eval'
+            echo '```'
+            sed -n '/^Answers (/,$p' eval-output.txt 2>/dev/null || echo "No results."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the recorded answers to the PR branch
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cache/llm baselines
+          if git diff --cached --quiet; then echo "Nothing new to record."; exit 0; fi
+          git commit -m "chore: record live eval answers" -m "Recorded by the Live eval workflow (run ${{ github.run_id }})."
+          git push origin "HEAD:${{ github.head_ref }}"

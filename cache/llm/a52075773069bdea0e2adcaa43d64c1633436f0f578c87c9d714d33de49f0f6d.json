@@ -1,0 +1,7 @@
+{
+  "key": "a52075773069bdea0e2adcaa43d64c1633436f0f578c87c9d714d33de49f0f6d",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:19.261Z",
+  "text": "Uploads to `POST /api/runs` are authenticated with a per-project API token sent in the `Authorization: Bearer <token>` header [REQ-INGEST-001]. A missing or wrong token returns HTTP 401 [REQ-INGEST-001]."
+}

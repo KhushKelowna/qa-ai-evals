@@ -1,0 +1,7 @@
+{
+  "key": "3610bfed8131243fbd3196638126ce6e39438324df7854be5e5d3bbcfe1955ef",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:09.660Z",
+  "text": "Once recency weighting is included, the score is the sum of the weights of flipped commits divided by the sum of the weights of commits with 2 or more results. A commit weighs 2 if its most recent run started in the last 7 days, otherwise 1 [REQ-SCORE-009]."
+}

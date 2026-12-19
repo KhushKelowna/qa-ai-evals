@@ -1,0 +1,7 @@
+{
+  "key": "3c9574efde5b44fe588c46e437bd97dd56f394c102aa0a4821305042d751fc87",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:21.093Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer states the per-project Bearer token and the HTTP 401 on a missing or wrong token, both directly supported by REQ-INGEST-001.\"}"
+}

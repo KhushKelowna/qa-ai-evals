@@ -1,0 +1,7 @@
+{
+  "key": "96a4143eb490aa554317d2375cba147060a913a7087f39eac9484459868d8a7a",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:35.263Z",
+  "text": "A successful upload returns HTTP 201 with the run ID and the counts of passed, failed, and skipped results [REQ-INGEST-008]."
+}

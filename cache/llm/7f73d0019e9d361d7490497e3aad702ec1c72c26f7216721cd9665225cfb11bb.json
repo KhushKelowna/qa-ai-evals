@@ -1,0 +1,7 @@
+{
+  "key": "7f73d0019e9d361d7490497e3aad702ec1c72c26f7216721cd9665225cfb11bb",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:48.463Z",
+  "text": "No, the only supported formats are JUnit XML and Playwright JSON reporter output, and other content types return HTTP 415 [REQ-INGEST-002]. The specs don't name TestNG or NUnit, but neither is among the supported formats."
+}

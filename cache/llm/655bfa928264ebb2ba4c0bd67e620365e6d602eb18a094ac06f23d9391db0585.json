@@ -1,0 +1,7 @@
+{
+  "key": "655bfa928264ebb2ba4c0bd67e620365e6d602eb18a094ac06f23d9391db0585",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:42.830Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states HTTP 404 for an unknown slug, which matches the expected fact and is supported by REQ-MOB-006.\"}"
+}

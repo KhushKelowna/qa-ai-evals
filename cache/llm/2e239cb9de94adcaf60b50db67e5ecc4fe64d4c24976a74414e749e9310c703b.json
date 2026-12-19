@@ -1,0 +1,7 @@
+{
+  "key": "2e239cb9de94adcaf60b50db67e5ecc4fe64d4c24976a74414e749e9310c703b",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:41.168Z",
+  "text": "It returns HTTP 404 for an unknown slug [REQ-MOB-006]."
+}

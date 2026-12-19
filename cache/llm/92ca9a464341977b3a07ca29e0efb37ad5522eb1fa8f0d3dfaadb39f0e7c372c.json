@@ -1,0 +1,7 @@
+{
+  "key": "92ca9a464341977b3a07ca29e0efb37ad5522eb1fa8f0d3dfaadb39f0e7c372c",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:59.694Z",
+  "text": "The flip rate is the number of flipped commits divided by the number of commits that have 2 or more results for the test [REQ-SCORE-005]. A commit counts as flipped when it has both a pass and a fail for the test [REQ-SCORE-004]."
+}

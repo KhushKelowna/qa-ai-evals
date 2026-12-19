@@ -1,0 +1,7 @@
+{
+  "key": "27f8d72233a46cd4971f8b268f17d8430236a45c890ff12e4d02993ab26f1d7d",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:44.076Z",
+  "text": "{\"complete\": true, \"grounded\": false, \"missingFacts\": [], \"unsupportedClaims\": [\"only `passed` and `failed` results count toward the flaky score\"], \"reason\": \"The answer correctly says an <error> child means failed, but REQ-SCORE-001 does not mention a 'flaky score', so that part of the claim goes beyond the requirement text.\"}"
+}

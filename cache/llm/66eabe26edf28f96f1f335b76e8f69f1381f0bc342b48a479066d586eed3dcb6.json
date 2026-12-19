@@ -1,0 +1,7 @@
+{
+  "key": "66eabe26edf28f96f1f335b76e8f69f1381f0bc342b48a479066d586eed3dcb6",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:17.076Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states POST /api/runs and the bearer-token authentication detail, both directly supported by REQ-INGEST-001.\"}"
+}

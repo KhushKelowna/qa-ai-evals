@@ -1,0 +1,7 @@
+{
+  "key": "3647169dc1ad92e9f7cf23dfbc4c1d8bf0a77093e28797d96ccec08bb2db927c",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:24.010Z",
+  "text": "{\"complete\":true,\"grounded\":false,\"missingFacts\":[],\"unsupportedClaims\":[\"Flaky Test Radar accepts\"],\"reason\":\"The answer states both expected formats and its Content-Type details match REQ-INGEST-002, but the product name 'Flaky Test Radar' does not appear in the requirement text.\"}"
+}

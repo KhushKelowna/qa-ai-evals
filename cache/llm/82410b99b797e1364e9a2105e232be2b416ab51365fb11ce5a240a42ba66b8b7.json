@@ -1,0 +1,7 @@
+{
+  "key": "82410b99b797e1364e9a2105e232be2b416ab51365fb11ce5a240a42ba66b8b7",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:16.013Z",
+  "text": "No. A test that fails on every run of one commit and passes on every run of the next is a regression and a fix, not flakiness, and it scores 0 [REQ-SCORE-012]."
+}

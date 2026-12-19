@@ -1,0 +1,7 @@
+{
+  "key": "cbed6e9c009d593fcd85818ff1200ae3742b26df18cc39775fda8db9cd0e1775",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:02.086Z",
+  "text": "Results from the last 7 days count twice as much as older results, so once a test is fixed, its older failures carry less weight and it falls off the list quickly [REQ-SCORE-006]. The score uses the last 30 days of runs on any branch [REQ-SCORE-003]."
+}

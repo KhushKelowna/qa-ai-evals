@@ -1,0 +1,7 @@
+{
+  "key": "6bab0f46533cc1df23272e1b6c58b48e0ef0c7374ddc3bcfcaad855a427079f9",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:08.531Z",
+  "text": "Recency weighting is applied per commit, not per result. A commit weighs 2 if its most recent run started in the last 7 days, otherwise 1 [REQ-SCORE-009]."
+}

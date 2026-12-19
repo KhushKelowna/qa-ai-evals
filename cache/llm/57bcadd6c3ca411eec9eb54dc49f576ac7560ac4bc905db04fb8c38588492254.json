@@ -1,0 +1,7 @@
+{
+  "key": "57bcadd6c3ca411eec9eb54dc49f576ac7560ac4bc905db04fb8c38588492254",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:05.669Z",
+  "text": "A test with a score of 10 or more is labelled **Flaky** [REQ-SCORE-008]."
+}

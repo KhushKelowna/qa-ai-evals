@@ -1,0 +1,7 @@
+{
+  "key": "ff9c796ca5506dcc20af5dd2a7c9e6546e37ce1ca4dd7979c4cbceef626ffb5b",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:03.958Z",
+  "text": "{\"complete\": false, \"grounded\": true, \"missingFacts\": [\"The weighting is per commit; a commit weighs 2 if its most recent run started in the last 7 days\"], \"unsupportedClaims\": [], \"reason\": \"The answer states the 7-day double weighting and is supported by the text, but omits the per-commit detail that a commit weighs 2 if its most recent run started in the last 7 days.\"}"
+}

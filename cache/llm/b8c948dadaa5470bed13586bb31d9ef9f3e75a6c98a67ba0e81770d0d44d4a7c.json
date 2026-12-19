@@ -1,0 +1,7 @@
+{
+  "key": "b8c948dadaa5470bed13586bb31d9ef9f3e75a6c98a67ba0e81770d0d44d4a7c",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:21.836Z",
+  "text": "{\"complete\": false, \"grounded\": true, \"missingFacts\": [\"The label is Flaky\", \"5 counted results, so it gets a score (not explicitly stated)\", \"Score expressed as 50 (answer gives 0.5, equivalent scale unclear)\"], \"unsupportedClaims\": [], \"reason\": \"The score computation of 2/(2+2) is grounded, but the answer says the label isn't covered and never gives 'Flaky', so it misses an expected fact.\"}"
+}

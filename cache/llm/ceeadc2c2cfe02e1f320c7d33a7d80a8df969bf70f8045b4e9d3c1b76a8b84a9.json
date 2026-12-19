@@ -1,0 +1,7 @@
+{
+  "key": "ceeadc2c2cfe02e1f320c7d33a7d80a8df969bf70f8045b4e9d3c1b76a8b84a9",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:28.744Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that tests without a score are left out because they have no flaky score to rank by, and the added 5-result threshold is supported by REQ-SCORE-002.\"}"
+}

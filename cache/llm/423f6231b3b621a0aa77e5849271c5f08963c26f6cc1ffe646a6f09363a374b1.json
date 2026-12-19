@@ -1,0 +1,7 @@
+{
+  "key": "423f6231b3b621a0aa77e5849271c5f08963c26f6cc1ffe646a6f09363a374b1",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:03.649Z",
+  "text": "The flaky score is shown as a whole-number percentage from 0 to 100 [REQ-SCORE-007]. Each score also carries a label: **Flaky** for 10 or more, **Watch** for 1 to 9, and **Stable** for 0 [REQ-SCORE-008]."
+}

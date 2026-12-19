@@ -1,0 +1,7 @@
+{
+  "key": "3af242a3c1acde6c0d2d4f8e78e3e798f95157560067d31be6928913c2ea5a75",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:14.023Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer states the score is null (\\\"Not enough data\\\") and explains that flakiness can't be observed without a commit having 2+ results, matching both expected facts and REQ-SCORE-010.\"}"
+}

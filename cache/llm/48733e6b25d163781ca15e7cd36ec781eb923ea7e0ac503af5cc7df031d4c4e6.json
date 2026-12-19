@@ -1,0 +1,7 @@
+{
+  "key": "48733e6b25d163781ca15e7cd36ec781eb923ea7e0ac503af5cc7df031d4c4e6",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:48:37.734Z",
+  "text": "On mobile, each interactive element has an accessibility identifier that matches the web `data-testid`, so a mobile test can locate the same control using the same identifier as on the web [REQ-MOB-004]."
+}

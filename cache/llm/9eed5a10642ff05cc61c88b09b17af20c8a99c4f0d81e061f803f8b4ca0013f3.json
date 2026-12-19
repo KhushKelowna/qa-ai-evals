@@ -1,0 +1,7 @@
+{
+  "key": "9eed5a10642ff05cc61c88b09b17af20c8a99c4f0d81e061f803f8b4ca0013f3",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:38.018Z",
+  "text": "When a JUnit `<testcase>` has no `classname`, its suite is the parent `<testsuite>`'s `name`, and its name is the `<testcase>`'s `name` [REQ-INGEST-010]."
+}

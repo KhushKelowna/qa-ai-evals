@@ -1,0 +1,7 @@
+{
+  "key": "1ae91ba162bc4717c4b3ea951cdb3d85aa7ca92452a327481c11456922a3586d",
+  "model": "haiku",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-19T04:47:22.177Z",
+  "text": "Flaky Test Radar accepts JUnit XML and Playwright JSON reporter output, chosen by `Content-Type`: `application/xml` or `text/xml` for JUnit, and `application/json` for Playwright. Any other type returns HTTP 415 [REQ-INGEST-002]."
+}

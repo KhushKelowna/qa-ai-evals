@@ -1,0 +1,7 @@
+{
+  "key": "45832ee15ae2ea7f8c5346083fd3ebd654109f1ac63ad87af6d5a024ea407d28",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:39.353Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states that every interactive element has an accessibility identifier matching the web data-testid, which matches REQ-MOB-004 and the expected fact.\"}"
+}

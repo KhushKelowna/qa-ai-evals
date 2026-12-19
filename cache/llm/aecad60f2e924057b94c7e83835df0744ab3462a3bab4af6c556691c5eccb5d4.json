@@ -1,0 +1,7 @@
+{
+  "key": "aecad60f2e924057b94c7e83835df0744ab3462a3bab4af6c556691c5eccb5d4",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:48.822Z",
+  "text": "{\"complete\":true,\"grounded\":true,\"missingFacts\":[],\"unsupportedClaims\":[],\"reason\":\"The answer states two results are stored, each retry attempt being its own result, because fail-then-pass on retry is the flakiness measured; the failed/passed split follows from REQ-INGEST-012's mapping.\"}"
+}

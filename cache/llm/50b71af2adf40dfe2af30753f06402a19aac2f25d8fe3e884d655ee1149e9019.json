@@ -1,0 +1,7 @@
+{
+  "key": "50b71af2adf40dfe2af30753f06402a19aac2f25d8fe3e884d655ee1149e9019",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:48:36.390Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the last loaded data and a \\\"last updated\\\" time when offline, exactly matching REQ-MOB-003 and both expected facts.\"}"
+}

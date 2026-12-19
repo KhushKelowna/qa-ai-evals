@@ -1,0 +1,7 @@
+{
+  "key": "02a10441efd4a2db848220d0f6547cd15547a5a05df31a75280c3d00eb6cb193",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-19T04:47:48.296Z",
+  "text": "{\"complete\": true, \"grounded\": true, \"missingFacts\": [], \"unsupportedClaims\": [], \"reason\": \"The answer states the 2,000-character trim for the first failure message, matching REQ-INGEST-013, and its caveat about later messages is a cautious reading of the requirement's scope rather than an unsupported claim.\"}"
+}
