@@ -32,3 +32,6 @@ jobs:
       # REQ-VAL-003: a broken dataset cannot merge.
       - name: Validate datasets
         run: npm run validate
+      # REQ-MET-006: retrieval may not get worse than the committed baseline.
+      - name: Retrieval eval against the baseline
+        run: npm run eval:retrieval -- --check
