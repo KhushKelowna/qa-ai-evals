@@ -60,7 +60,7 @@ for (const row of output.results.results) {
 }
 
 const report = summarizeAnswers(cases);
-await writeFile(join(ROOT, "reports", "answers.json"), `${JSON.stringify({ evalMode, ...report, errors }, null, 2)}\n`);
+await writeFile(join(ROOT, "reports", "answers.json"), `${JSON.stringify({ evalMode, ...report, errors, cases }, null, 2)}\n`);
 
 console.log(`\nAnswers (${evalMode}): ${JSON.stringify(report.overall)}`);
 for (const [tag, s] of Object.entries(report.byTag)) {

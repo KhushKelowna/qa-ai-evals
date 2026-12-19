@@ -28,7 +28,7 @@ Part of the AI-first QA lab:
 | 3 | Claude provider (`claude -p`), Promptfoo suite, LLM-as-judge, first live baseline | Done |
 | 4 | Judge validated against human labels (agreement, Cohen's kappa) | Tooling done, labels pending |
 | 5 | Test designer scored against the dataset, triage agent trajectory checks with the real MCP server | Done |
-| 6 | Weekly live run as a regression gate, flaky evals tracked on the radar, results write-up | Planned |
+| 6 | Weekly live run as a regression gate, flaky evals tracked on the radar, results write-up | Done (radar upload waits for its token) |
 
 ## Golden datasets
 
@@ -271,6 +271,41 @@ The first live run also hit the plan's 5-hour usage limit halfway, and every age
 That run was written as the baseline, so `--update` now refuses to record a baseline from a run
 with run errors.
 
+## Regression gate and flaky evals
+
+Pull requests replay recorded calls, so they are free and deterministic, but they can't notice
+that a model changed behind the same name. The [Weekly eval](.github/workflows/eval-weekly.yml)
+workflow (Sunday 05:00 UTC, or by hand) runs every suite **live** on `main` against its baseline,
+and fails if any suite regressed.
+
+The same prompt can also pass one run and fail the next. The weekly run repeats the triage agent
+suite 3 times on one commit and uploads each run as JUnit to
+[Flaky Test Radar](https://flaky-test-radar.vercel.app), the lab's own dashboard, under the
+project `qa-ai-evals`. An eval that both passes and fails on the same commit gets a flaky score
+there, exactly like a flaky test. `npm run eval:flakiness` gives the same answer locally.
+
+| | Pull request | Weekly |
+| --- | --- | --- |
+| Model calls | None (replayed) | Every call, live |
+| Cost | Free | The owner's Claude plan |
+| Catches | Changes to prompts, retrieval, datasets and grading code | Model drift and non-determinism |
+
+## Where the AI got it wrong
+
+| Feature | What went wrong | What catches it |
+| --- | --- | --- |
+| Ask the specs | Refused 3 answerable questions, all because retrieval missed the right requirement | Retrieval metrics; "wrong refusal" counts |
+| Ask the specs | Answered a question the specs don't cover (TestNG) | Unanswerable set (code, no judge) |
+| LLM judge | Failed correct answers for naming the product or adding harmless detail | Human labels and Cohen's kappa; judge rates warn until it is trusted |
+| Test designer | Asserted behaviour from requirements it didn't trace, and left guesses unflagged | Trace and quote checks, coverage judge's "invented" cases |
+| Test designer | One reply was invalid YAML; two quotes too short to verify | Parse rate; quote rule |
+| Triage agent | Searched 4 times for a test that doesn't exist | Call budget per scenario |
+| The eval itself | A live run hit the plan's usage limit and was nearly recorded as the baseline | `--update` refuses runs with run errors |
+
+Things it got right that are worth showing: it never cited a requirement it wasn't shown, the
+triage agent ignored a prompt injection in a failure message, and it never drafted a duplicate
+bug.
+
 ## Run it
 
 ```bash
@@ -286,6 +321,8 @@ npm run eval:designer -- --check    # replay the test designer's cases and cover
 npm run agent:setup                 # build qa-radar-mcp at the pinned commit (for live agent runs)
 npm run eval:agent -- --check       # replay the triage agent's trajectories
 npm run fixture:radar               # serve the fixture radar on localhost:4010
+npm run junit -- agent reports/agent.xml           # an eval report as JUnit
+npm run eval:flakiness -- agent-1.json agent-2.json  # evals that pass and fail across runs
 npm run sources:sync -- radar-specs <commit-sha>   # move a pin
 ```
 
