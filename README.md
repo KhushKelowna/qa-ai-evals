@@ -26,7 +26,7 @@ Part of the AI-first QA lab:
 | 1 | Pinned sources, golden datasets, dataset checks, CI | Done |
 | 2 | "Ask the specs" with local BM25 retrieval, retrieval and citation metrics | Done |
 | 3 | Claude provider (`claude -p`), Promptfoo suite, LLM-as-judge, first live baseline | Done |
-| 4 | Judge validated against human labels (agreement, Cohen's kappa) | Tooling done, labels pending |
+| 4 | Judge validated against human labels (agreement, Cohen's kappa) | Done: judge not trusted yet |
 | 5 | Test designer scored against the dataset, triage agent trajectory checks with the real MCP server | Done |
 | 6 | Weekly live run as a regression gate, flaky evals tracked on the radar, results write-up | Done (radar upload waits for its token) |
 
@@ -169,8 +169,29 @@ An LLM judge is a model too, so its verdicts are measured before they decide any
    is tied to `judge-v1`, so changing the judge prompt makes it untrusted again until it is
    re-labelled.
 
-Status: the tooling is done and tested. The 50 labels are waiting on the owner, so the judge is
-**not yet trusted** and its rates only warn.
+### Results: the owner's 50 labels against `judge-v1`
+
+| Criterion | Agreement | Cohen's kappa | False pass | False fail |
+| --- | --- | --- | --- | --- |
+| Complete | 96% | 0.49 | 0 | 4.1% |
+| Grounded | 92% | -0.03 | 1 answer | 6.1% |
+| **Overall pass** | **90%** | **0.26** | **0** | **10.2%** |
+
+The judge agrees with the person on 90% of answers, yet it is **not trusted** (kappa 0.26, under
+0.6). That gap is the point of measuring kappa: 45 of the 50 answers are good, so a judge that
+passed everything would also agree 90% of the time. What matters is how it handles the few bad
+ones, and the disagreements show its error is **strictness**, not leniency:
+
+- All 5 overall disagreements are the judge failing an answer the person passed. It never passed
+  an answer the person failed.
+- It failed answers for naming the product ("Flaky Test Radar" is not in the requirement text),
+  for "in nesting order", and for calling the score a "flaky score": wording a reader accepts.
+- On *grounded*, the one answer it let through (RAG-038) was one the person failed for being
+  incomplete, so the criteria themselves blur at the edges.
+
+A strict judge is the safer failure for a gate (it never lets a bad answer through here), but a
+judge that cries wolf gets ignored. Until a revised judge reaches kappa 0.6 on the same labels,
+judge-based rates only warn, exactly as designed.
 
 ## Test designer eval
 

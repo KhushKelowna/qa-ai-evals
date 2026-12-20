@@ -1,46 +1,46 @@
 {
   "judgeVersion": "judge-v1",
   "judgedAnswers": 50,
-  "passN": 0,
-  "passKappa": null,
+  "passN": 50,
+  "passKappa": 0.26,
   "complete": {
-    "n": 0,
+    "n": 50,
     "matrix": {
-      "bothPass": 0,
+      "bothPass": 47,
       "judgePassHumanFail": 0,
-      "judgeFailHumanPass": 0,
-      "bothFail": 0
+      "judgeFailHumanPass": 2,
+      "bothFail": 1
     },
-    "accuracy": null,
-    "kappa": null,
-    "falsePassRate": null,
-    "falseFailRate": null
+    "accuracy": 0.96,
+    "kappa": 0.485,
+    "falsePassRate": 0,
+    "falseFailRate": 0.041
   },
   "grounded": {
-    "n": 0,
+    "n": 50,
     "matrix": {
-      "bothPass": 0,
-      "judgePassHumanFail": 0,
-      "judgeFailHumanPass": 0,
+      "bothPass": 46,
+      "judgePassHumanFail": 1,
+      "judgeFailHumanPass": 3,
       "bothFail": 0
     },
-    "accuracy": null,
-    "kappa": null,
-    "falsePassRate": null,
-    "falseFailRate": null
+    "accuracy": 0.92,
+    "kappa": -0.031,
+    "falsePassRate": 1,
+    "falseFailRate": 0.061
   },
   "pass": {
-    "n": 0,
+    "n": 50,
     "matrix": {
-      "bothPass": 0,
+      "bothPass": 44,
       "judgePassHumanFail": 0,
-      "judgeFailHumanPass": 0,
-      "bothFail": 0
+      "judgeFailHumanPass": 5,
+      "bothFail": 1
     },
-    "accuracy": null,
-    "kappa": null,
-    "falsePassRate": null,
-    "falseFailRate": null
+    "accuracy": 0.9,
+    "kappa": 0.26,
+    "falsePassRate": 0,
+    "falseFailRate": 0.102
   },
   "stale": [],
   "unmatched": [],

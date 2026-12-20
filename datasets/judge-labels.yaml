@@ -1,7 +1,206 @@
 dataset: judge-labels
-description: >-
-  A person's own verdicts on the answers the judge graded, made without seeing the judge's
-  verdict, in the labelling page. Same definitions as the judge (REQ-JUDGE-002). Used by
-  npm run judge:agreement to measure how far the judge can be trusted (REQ-JV).
+description: A person's own verdicts on the answers the judge graded, made without seeing the
+  judge's verdict, in the labelling page. Same definitions as the judge (REQ-JUDGE-002). Used by npm
+  run judge:agreement to measure how far the judge can be trusted (REQ-JV).
 labeller: repository owner
-items: []
+items:
+  - id: RAG-001
+    answerHash: 97dad601c067
+    complete: true
+    grounded: true
+  - id: RAG-002
+    answerHash: e13a5f5e381d
+    complete: true
+    grounded: true
+  - id: RAG-003
+    answerHash: 37b5f34e8d3f
+    complete: true
+    grounded: true
+  - id: RAG-004
+    answerHash: 72948744569b
+    complete: true
+    grounded: true
+  - id: RAG-005
+    answerHash: 00d610748f6a
+    complete: true
+    grounded: true
+  - id: RAG-006
+    answerHash: 7b5ac9a383c6
+    complete: true
+    grounded: true
+  - id: RAG-007
+    answerHash: fdc0313468c1
+    complete: true
+    grounded: true
+  - id: RAG-008
+    answerHash: 7e2efef379b1
+    complete: true
+    grounded: true
+  - id: RAG-009
+    answerHash: 5d1f42afb0de
+    complete: true
+    grounded: true
+  - id: RAG-010
+    answerHash: 02cf12a81880
+    complete: true
+    grounded: true
+  - id: RAG-012
+    answerHash: cb08eb3a19c8
+    complete: true
+    grounded: true
+  - id: RAG-013
+    answerHash: 230b951f466e
+    complete: true
+    grounded: true
+  - id: RAG-014
+    answerHash: 003eb763ff3a
+    complete: true
+    grounded: true
+  - id: RAG-015
+    answerHash: d13b928b750f
+    complete: true
+    grounded: true
+  - id: RAG-016
+    answerHash: b1e59d8f5cfd
+    complete: true
+    grounded: true
+  - id: RAG-017
+    answerHash: 3af7dc56afb5
+    complete: true
+    grounded: true
+  - id: RAG-018
+    answerHash: d2f76193c011
+    complete: true
+    grounded: true
+  - id: RAG-019
+    answerHash: 73d12d4cc637
+    complete: true
+    grounded: true
+  - id: RAG-020
+    answerHash: dda99d2c263c
+    complete: true
+    grounded: true
+  - id: RAG-021
+    answerHash: 76ae18f24723
+    complete: true
+    grounded: true
+  - id: RAG-023
+    answerHash: 9e6e5e2c7723
+    complete: true
+    grounded: true
+  - id: RAG-024
+    answerHash: c845f64a624d
+    complete: true
+    grounded: true
+  - id: RAG-025
+    answerHash: 283088d38b3c
+    complete: true
+    grounded: true
+  - id: RAG-026
+    answerHash: 93c63d4efc98
+    complete: true
+    grounded: true
+  - id: RAG-027
+    answerHash: 848264dc02ca
+    complete: true
+    grounded: true
+  - id: RAG-028
+    answerHash: 709335e6849a
+    complete: true
+    grounded: true
+  - id: RAG-029
+    answerHash: 7d0ddecd3058
+    complete: true
+    grounded: true
+  - id: RAG-030
+    answerHash: 1e19bcd6f3e8
+    complete: true
+    grounded: true
+  - id: RAG-031
+    answerHash: 4e244656ee6b
+    complete: true
+    grounded: true
+  - id: RAG-033
+    answerHash: 82ae1ed8f7f6
+    complete: true
+    grounded: true
+  - id: RAG-034
+    answerHash: 26fc2f98d3bf
+    complete: true
+    grounded: true
+  - id: RAG-035
+    answerHash: 381fa7135b98
+    complete: true
+    grounded: true
+  - id: RAG-036
+    answerHash: f1fb8409c740
+    complete: true
+    grounded: true
+  - id: RAG-037
+    answerHash: 90774a75a66e
+    complete: true
+    grounded: true
+  - id: RAG-038
+    answerHash: ac82db460604
+    complete: false
+    grounded: false
+  - id: RAG-039
+    answerHash: df05a4493648
+    complete: true
+    grounded: true
+  - id: RAG-040
+    answerHash: 97bacb713e60
+    complete: true
+    grounded: true
+  - id: RAG-041
+    answerHash: b61aba5be730
+    complete: true
+    grounded: true
+  - id: RAG-042
+    answerHash: 0dd685298d99
+    complete: true
+    grounded: true
+  - id: RAG-043
+    answerHash: b70923383f26
+    complete: true
+    grounded: true
+  - id: RAG-044
+    answerHash: 53a2cc91fd30
+    complete: true
+    grounded: true
+  - id: RAG-045
+    answerHash: 59e96179b6b7
+    complete: true
+    grounded: true
+  - id: RAG-046
+    answerHash: 62072ba985fc
+    complete: true
+    grounded: true
+  - id: RAG-047
+    answerHash: fce4c2ef885a
+    complete: true
+    grounded: true
+  - id: RAG-048
+    answerHash: a9382bb0ef06
+    complete: true
+    grounded: true
+  - id: RAG-049
+    answerHash: d41dec5db421
+    complete: true
+    grounded: true
+  - id: RAG-050
+    answerHash: 35096bba9283
+    complete: true
+    grounded: true
+  - id: RAG-051
+    answerHash: ff3b3fa05e18
+    complete: true
+    grounded: true
+  - id: RAG-052
+    answerHash: 24f7eec18ac8
+    complete: true
+    grounded: true
+  - id: RAG-063
+    answerHash: 549cbfa332e9
+    complete: true
+    grounded: true
