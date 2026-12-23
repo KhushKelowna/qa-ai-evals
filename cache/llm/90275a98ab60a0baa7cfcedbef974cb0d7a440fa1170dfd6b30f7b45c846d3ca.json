@@ -1,0 +1,7 @@
+{
+  "key": "90275a98ab60a0baa7cfcedbef974cb0d7a440fa1170dfd6b30f7b45c846d3ca",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:01:24.484Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\",\"TC-INGEST-007\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\"]},{\"behaviour\":4,\"covered\":true,\"caseIds\":[\"TC-INGEST-004\",\"TC-INGEST-005\",\"TC-INGEST-008\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-001\",\"reason\":\"The 201 status and the stored passed result are not stated in REQ-INGEST-002, which only defines format selection and 415.\"},{\"caseId\":\"TC-INGEST-002\",\"reason\":\"The 201 status and the stored passed result are not stated in REQ-INGEST-002.\"},{\"caseId\":\"TC-INGEST-003\",\"reason\":\"The 201 status is not stated, and the expected stored test name `applies coupon` is not supported by the requirement.\"},{\"caseId\":\"TC-INGEST-004\",\"reason\":\"The requirement does not state that no run is stored after a 415.\"},{\"caseId\":\"TC-INGEST-006\",\"reason\":\"The requirement does not say XML sent as application/json fails, nor that no run is stored; it is only an assumed 400 under a different requirement.\"},{\"caseId\":\"TC-INGEST-007\",\"reason\":\"The requirement does not state that media type parameters like charset are ignored, so the 201 is unsupported.\"}]}"
+}

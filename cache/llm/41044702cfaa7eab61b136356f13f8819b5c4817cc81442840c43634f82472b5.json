@@ -1,0 +1,7 @@
+{
+  "key": "41044702cfaa7eab61b136356f13f8819b5c4817cc81442840c43634f82472b5",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:56.710Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-DASH-001\",\"TC-DASH-002\",\"TC-DASH-003\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-DASH-004\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-DASH-007\",\"reason\":\"The 30-day window comes from REQ-DASH-001, which is not among the given requirement texts, so excluding days outside it is not stated or implied by REQ-DASH-008.\"}]}"
+}

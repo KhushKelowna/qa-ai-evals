@@ -244,6 +244,10 @@ The test designer agent from spec-to-test-cases is scored on the 20 items in
   because both rest on the coverage judge, which has no human labels yet (REQ-JV-004 applies the
   same rule to the answer judge).
 
+- **REQ-TD-007:** In a live run, a designer call that fails (a timeout, or the plan's usage limit)
+  is a run error: its item fails, the other items are still graded and reported, `--check` fails
+  and `--update` refuses to write a baseline.
+
 ## Triage agent eval (`REQ-AGT`)
 
 The triage skill from qa-radar-mcp is run as an agent against the real MCP server, built at a
@@ -285,7 +289,8 @@ Recorded replays cannot see either, so a scheduled live run does.
 - **REQ-REG-001:** Every week (Sunday 05:00 UTC) and on demand, the Weekly eval workflow runs the
   answer, test designer and triage agent suites live on `main`, without reusing the cache, and
   checks each against its baseline. A regression fails the workflow; the job summary shows every
-  suite's results. The weekly run commits nothing.
+  suite's results. The weekly run commits nothing. A run that stops before it writes its report
+  has no result: an earlier run's report is never counted in its place.
 - **REQ-REG-002:** Each suite's report lists every item it graded. `npm run junit -- <suite>
   <file>` turns `reports/<answers|designer|agent>.json` into JUnit XML: one test case per item,
   named by its ID, in a test suite named after the eval suite, with a `failure` that lists why

@@ -1,0 +1,7 @@
+{
+  "key": "77a9480bfb46fb29c463cd6ad932a3ecec0d946ae105fee052df7620cd1188c3",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:09.263Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-004\",\"TC-SCORE-006\",\"TC-SCORE-008\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-002\",\"TC-SCORE-003\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-SCORE-005\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-007\",\"reason\":\"It expects skipped results to be excluded from the per-commit result count, a rule that REQ-SCORE-004 does not state and that comes only from REQ-SCORE-001, which was not provided.\"}]}"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "b50eb655ae0a3a447e657fd86ba2cacc4c43ab581f866e040fe1221cde2e3109",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:02:12.295Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-006\",\"TC-INGEST-007\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-008\",\"reason\":\"The requirement lists only four statuses and says nothing about unknown statuses being rejected with a 400, a message, or no run stored; the case itself admits this is an assumption.\"}]}"
+}

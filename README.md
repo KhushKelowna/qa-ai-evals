@@ -240,6 +240,20 @@ twice the reference's cases) but **sloppy about traceability**, which is what fa
 - **Format slips.** One reply was not valid YAML (TD-001), and two items quote two-word phrases
   ("otherwise `passed`"), under spec-to-test-cases' own three-word minimum.
 
+**What happened next.** The weekly live run of December 20 failed: four replies were not valid case
+files. The format guide the designer reads showed unquoted text and did not mention the three-word
+minimum, so the fix went there (in spec-to-test-cases), not into a threshold. One live run after it:
+
+| Metric | First run | Dec 20 weekly | After the fix |
+| --- | --- | --- | --- |
+| Replies that parse as a case file | 19 of 20 | 16 of 20 | **20 of 20** |
+| Quotes verbatim and long enough | 97.6% | 97.3% | **98.9%** |
+| Items passing every check | 2 of 20 | 4 of 20 | 5 of 20 |
+| Cases judged invented | 30 | 27 (from 16 parsed replies) | 37 |
+
+Invented cases did not improve, because the fix does not address them, and this is one run, so small
+differences can be chance. The baseline stays where it was.
+
 Some verdicts look harsh (TD-011 calls a case a contradiction where it only adds detail), and the judge is not validated against a person yet,
 which is why its rates only warn. This is the kind of result the eval exists to find: the
 reference cases went through a reviewer agent that fixed exactly these problems, and this run

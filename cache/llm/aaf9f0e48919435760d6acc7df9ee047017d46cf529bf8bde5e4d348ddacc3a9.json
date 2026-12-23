@@ -1,0 +1,7 @@
+{
+  "key": "aaf9f0e48919435760d6acc7df9ee047017d46cf529bf8bde5e4d348ddacc3a9",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:51.830Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-DASH-004\",\"TC-DASH-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-DASH-001\",\"TC-DASH-006\",\"TC-DASH-007\"]}],\"unsupportedCases\":[]}"
+}

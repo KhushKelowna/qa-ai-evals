@@ -1,0 +1,7 @@
+{
+  "key": "f1d6818d94067d2ca71dd9741cc1af621438daccbb8fb7fc3dbebcb88b7f6ef2",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:01:36.728Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\",\"TC-INGEST-007\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-004\"]},{\"behaviour\":4,\"covered\":true,\"caseIds\":[\"TC-INGEST-008\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-007\",\"reason\":\"The requirement does not state that a token identifies a single project or that runs are stored per project, so expecting no run under demo-blog goes beyond it (though a per-project token implies it somewhat).\"},{\"caseId\":\"TC-INGEST-008\",\"reason\":\"The requirement does not specify that the digest is stored as a lower-case hex string, so equality with the digest as computed asserts an unstated format.\"}]}"
+}

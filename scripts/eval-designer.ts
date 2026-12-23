@@ -38,6 +38,9 @@ const specs = await readSourceFiles("radar-specs");
 const systemPrompt = buildDesignerSystemPrompt(await readSourceFiles("designer-prompt"));
 const texts = new Map(requirements.map((r) => [r.id, r.text]));
 
+/** Live designer calls that failed (REQ-TD-007). */
+const runErrors: string[] = [];
+
 async function runItem(item: TestDesignItem): Promise<DesignResult> {
   const requirement = requirements.find((r) => r.id === item.requirement);
   if (!requirement) throw new Error(`${item.id}: ${item.requirement} is not in the specs`);
@@ -48,8 +51,16 @@ async function runItem(item: TestDesignItem): Promise<DesignResult> {
     specText: specs.get(requirement.file) ?? "",
     overviewText: specs.get("00-overview.md") ?? "",
   });
-  const reply = await complete(DESIGNER_MODEL, systemPrompt, prompt);
-  const parsed = parseDesignerReply(reply.text);
+  let reply: string;
+  try {
+    reply = (await complete(DESIGNER_MODEL, systemPrompt, prompt)).text;
+  } catch (error: unknown) {
+    if (evalMode === "replay") throw error;
+    const message = `the designer call failed: ${error instanceof Error ? error.message : String(error)}`;
+    runErrors.push(`${item.id}: ${message}`);
+    return gradeDesignItem({ ...base, parseError: message });
+  }
+  const parsed = parseDesignerReply(reply);
   if (!parsed.ok) return gradeDesignItem({ ...base, parseError: parsed.message });
 
   const checks = checkCases(parsed.cases, item.requirement, texts);
@@ -93,7 +104,11 @@ for (const r of results) {
   console.log(`  ${line}${r.failures.length > 0 ? `\n      ${r.failures.join("\n      ")}` : ""}`);
 }
 
+for (const e of runErrors) console.log(`RUN ERROR: ${e}`);
+if (mode !== "report" && runErrors.length > 0) process.exitCode = 1;
+
 if (mode === "--update") {
+  if (runErrors.length > 0) throw new Error(`Not moving the baseline: ${runErrors.length} designer calls failed (REQ-TD-007)`);
   if (only) throw new Error("Don't move the baseline from a subset (EVAL_ONLY is set)");
   await writeFile(BASELINE, `${JSON.stringify(summary, null, 2)}\n`);
   console.log("Baseline updated.");

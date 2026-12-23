@@ -1,0 +1,7 @@
+{
+  "key": "396026b138bacb448129a25042cd9c5be05a14b75ea051c30832f17335386354",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:04.536Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-003\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-006\",\"TC-INGEST-007\",\"TC-INGEST-008\",\"TC-INGEST-009\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-010\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-001\",\"reason\":\"The expected upload status 201 is not stated or implied by the requirement.\"},{\"caseId\":\"TC-INGEST-013\",\"reason\":\"The expected upload status 201 is not stated or implied by the requirement.\"}]}"
+}

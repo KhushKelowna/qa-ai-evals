@@ -1,0 +1,7 @@
+{
+  "key": "e2ceed3037106b32df8591b1e2b1bce81518f85a3ffb39eb14933d6b516d29e9",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:25.680Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-003\",\"TC-SCORE-005\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-002\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-004\",\"reason\":\"The requirement does not say whether a result exactly 30 days old is inside the window, so expecting it to be counted (inclusive edge) is an unsupported rule.\"}]}"
+}

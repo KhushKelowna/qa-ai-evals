@@ -1,0 +1,7 @@
+{
+  "key": "053249d5d685955244c7965e6e39571abd16fbf7362e52eb85d2cf07c9c9e59e",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:04:14.371Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-MOB-002\",\"TC-MOB-006\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-MOB-005\",\"TC-MOB-006\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-MOB-009\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-MOB-006\",\"reason\":\"The requirement does not say which results are kept when there are more than 50, so asserting that the 50 newest are kept and result 1 is dropped is unsupported.\"},{\"caseId\":\"TC-MOB-010\",\"reason\":\"The requirement only specifies 404 for an unknown id and does not define a malformed id or say it returns 404.\"}]}"
+}

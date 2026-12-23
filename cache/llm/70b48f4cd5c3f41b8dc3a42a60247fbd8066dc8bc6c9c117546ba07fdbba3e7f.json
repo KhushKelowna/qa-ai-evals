@@ -1,0 +1,7 @@
+{
+  "key": "70b48f4cd5c3f41b8dc3a42a60247fbd8066dc8bc6c9c117546ba07fdbba3e7f",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:01:38.675Z",
+  "text": "{\"behaviours\": [{\"behaviour\": 1, \"covered\": true, \"caseIds\": [\"TC-INGEST-002\", \"TC-INGEST-004\"]}, {\"behaviour\": 2, \"covered\": true, \"caseIds\": [\"TC-INGEST-001\"]}], \"unsupportedCases\": [{\"caseId\": \"TC-INGEST-001\", \"reason\": \"Expects a 201 status and a stored run, but no given requirement states the success status code or that a run is stored.\"}, {\"caseId\": \"TC-INGEST-002\", \"reason\": \"The expectation that no run is stored on a 413 is not stated or clearly implied by the requirements given.\"}, {\"caseId\": \"TC-INGEST-003\", \"reason\": \"Expects a 201 status on success, which is not stated in the given requirements.\"}, {\"caseId\": \"TC-INGEST-005\", \"reason\": \"Expects 401 to take precedence over 413 for an oversized upload with a wrong token, an ordering the requirements do not specify.\"}]}"
+}

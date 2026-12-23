@@ -1,0 +1,7 @@
+{
+  "key": "d00fc24a4207bc50a65aa991053815c0c11c74285c7fa93d8293667417e26c65",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:29.908Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-004\",\"TC-SCORE-005\"]}],\"unsupportedCases\":[]}"
+}
