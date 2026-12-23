@@ -30,6 +30,8 @@ function runCli(args: string[], prompt: string, cwd: string): Promise<{ code: nu
       clearTimeout(timer);
       resolve({ code, stdout, stderr });
     });
+    // A CLI that exits before reading its prompt breaks the pipe; its exit is handled above.
+    child.stdin.on("error", () => {});
     child.stdin.end(prompt);
   });
 }

@@ -66,6 +66,7 @@ jobs:
             for run in $(seq 1 "$runs"); do
               # The first run of each suite is the gate; repeats only measure flakiness.
               mode=report; if [ "$run" = 1 ]; then mode=--check; fi
+              rm -f "reports/$suite.json" # so a run that crashes never reuses the last run's report
               echo "::group::$suite run $run of $runs ($mode)"
               if ! npm run "eval:$suite" -- "$mode" 2>&1 | tee "reports/$suite-output-$run.txt"; then
                 if [ "$run" = 1 ]; then status=1; fi
@@ -77,7 +78,13 @@ jobs:
               fi
             done
             if [ "$runs" -gt 1 ]; then
-              npm run --silent eval:flakiness -- reports/repeats/"$suite"-*.json | tee "reports/$suite-flakiness.txt"
+              reports=$(find reports/repeats -name "$suite-*.json" | sort)
+              if [ "$(echo "$reports" | grep -c .)" -ge 2 ]; then
+                # shellcheck disable=SC2086
+                npm run --silent eval:flakiness -- $reports | tee "reports/$suite-flakiness.txt"
+              else
+                echo "Fewer than 2 runs finished, so flakiness was not measured." | tee "reports/$suite-flakiness.txt"
+              fi
             fi
           done
           exit $status

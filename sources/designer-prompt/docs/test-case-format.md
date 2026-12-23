@@ -8,27 +8,39 @@ area: INGEST
 spec: 01-ingest.md
 cases:
   - id: TC-INGEST-001
-    title: Upload with a wrong token is rejected with 401
+    title: "Upload with a wrong token is rejected with 401"
     traces:
       - requirement: REQ-INGEST-001
-        quote: A missing or wrong token returns HTTP 401
+        quote: "A missing or wrong token returns HTTP 401"
     technique: negative
     level: api
     priority: P1
     risk: high
     preconditions:
-      - A project exists with a known API token
+      - "A project exists with a known API token"
     steps:
       - "Send POST /api/runs with a valid JUnit report and `Authorization: Bearer wrong-token`"
     expected:
-      - The response status is 401
-      - No run is stored for the project
+      - "The response status is 401"
+      - "No run is stored for the project"
     confidence:
       score: 90
-      rationale: The requirement states the status code exactly.
+      rationale: "The requirement states the status code exactly."
     review:
       status: draft
 ```
+
+## Writing text values
+
+Put every text value in double quotes, on one line: `title`, `quote`, `rationale`, `notes`, and each
+item of `preconditions`, `steps`, `expected`, `assumptions` and `testData`. Without quotes, a colon and a
+space turns the text into a map, and a leading backtick, `[`, `{` or `*` breaks the file.
+
+- Write `\"` for a double quote inside the text, and `\\` for a backslash.
+- IDs, numbers and the fixed values in the table below need no quotes.
+
+A trace quote needs at least three words. When the words that matter are fewer, quote
+more of the sentence around them.
 
 ## Fields
 
@@ -38,7 +50,7 @@ cases:
 | `spec` | yes | Spec file name in `specs/flaky-test-radar/` |
 | `cases[].id` | yes | `TC-<AREA>-<NNN>`, unique (REQ-FMT-002) |
 | `cases[].title` | yes | What is checked and the expected outcome, in one line |
-| `cases[].traces` | yes, 1+ | `requirement` ID and a verbatim `quote` from it (REQ-FMT-003, 004) |
+| `cases[].traces` | yes, 1+ | `requirement` ID and a verbatim `quote` of at least three words from it (REQ-FMT-003, 004) |
 | `cases[].technique` | yes | `happy-path`, `equivalence-partitioning`, `boundary-value`, `decision-table`, `state-transition`, `negative`, `error-guessing` |
 | `cases[].level` | yes | `unit`, `api`, `ui`, `mobile`, `e2e` |
 | `cases[].priority` | yes | `P1` (must pass to release), `P2`, `P3` |
