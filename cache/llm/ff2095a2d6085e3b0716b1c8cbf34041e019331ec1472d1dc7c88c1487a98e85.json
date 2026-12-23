@@ -1,0 +1,7 @@
+{
+  "key": "ff2095a2d6085e3b0716b1c8cbf34041e019331ec1472d1dc7c88c1487a98e85",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:01:24.871Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-003\",\"TC-INGEST-004\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-005\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-001\",\"reason\":\"It expects a 201 status, which REQ-INGEST-003 does not state.\"},{\"caseId\":\"TC-INGEST-005\",\"reason\":\"It expects a 201 status, which REQ-INGEST-003 does not state.\"},{\"caseId\":\"TC-INGEST-006\",\"reason\":\"It expects a 201 status and normalisation of offset timestamps to the same instant, neither of which the requirement states.\"},{\"caseId\":\"TC-INGEST-007\",\"reason\":\"The requirement does not say that a non-ISO 8601 startedAt is rejected.\"},{\"caseId\":\"TC-INGEST-008\",\"reason\":\"The requirement does not say that an empty value counts as missing and is rejected.\"}]}"
+}

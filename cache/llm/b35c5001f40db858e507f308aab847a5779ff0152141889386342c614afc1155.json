@@ -1,0 +1,7 @@
+{
+  "key": "b35c5001f40db858e507f308aab847a5779ff0152141889386342c614afc1155",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:01:53.400Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-005\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-005\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-INGEST-004\",\"TC-INGEST-005\"]},{\"behaviour\":4,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\",\"TC-INGEST-005\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-007\",\"reason\":\"It expects exactly one result to be stored for a testcase with two failing children, which neither requirement states or implies.\"}]}"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "bb57bb81dc38d06fec1216848bee7ff3f506487c4f0aedeb6d2519270bd31107",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:02:32.053Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-002\",\"TC-INGEST-004\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-006\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-007\",\"reason\":\"The requirement says nothing about results that did not fail, so the expected 'no failure message' for a passed result is not stated or clearly implied.\"}]}"
+}

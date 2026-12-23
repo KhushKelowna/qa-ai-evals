@@ -1,0 +1,7 @@
+{
+  "key": "20ff2e192d6893b3de306061a19de49bc124632d3c62183f87f57020815f2ec7",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:53.659Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-003\"]},{\"behaviour\":3,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\",\"TC-SCORE-005\",\"TC-SCORE-007\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-001\",\"reason\":\"The 'Flaky' label is not stated or implied by either requirement.\"},{\"caseId\":\"TC-SCORE-002\",\"reason\":\"The 'Flaky' label is not stated or implied by either requirement.\"},{\"caseId\":\"TC-SCORE-006\",\"reason\":\"The requirement does not define whether exactly 7 days ago is inclusive, so this boundary result is an assumption not supported by the text.\"},{\"caseId\":\"TC-SCORE-007\",\"reason\":\"The 'Flaky' label is not stated or implied by either requirement.\"},{\"caseId\":\"TC-SCORE-008\",\"reason\":\"The 'Flaky' label is not stated or implied by either requirement.\"}]}"
+}

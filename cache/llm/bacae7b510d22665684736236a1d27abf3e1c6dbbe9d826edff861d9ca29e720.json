@@ -1,0 +1,7 @@
+{
+  "key": "bacae7b510d22665684736236a1d27abf3e1c6dbbe9d826edff861d9ca29e720",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:03:40.025Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-004\",\"reason\":\"Expected results state a score of exactly 100 and a 'Flaky' label, which the requirement does not define.\"},{\"caseId\":\"TC-SCORE-002\",\"reason\":\"Expected results state a score range of 0 to 100, which the requirement does not state or clearly imply.\"}]}"
+}

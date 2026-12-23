@@ -1,0 +1,7 @@
+{
+  "key": "76f298c4d3a749d1a5d4a38555451dd56a21cb6285e031ec810d1e32a31e9b91",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:02:14.754Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-INGEST-001\",\"TC-INGEST-005\",\"TC-INGEST-006\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-INGEST-003\",\"TC-INGEST-004\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-INGEST-002\",\"reason\":\"The expected result of a 201 status and a response reporting 1 passed, 0 failed and 0 skipped is not stated or implied by any given requirement.\"},{\"caseId\":\"TC-INGEST-007\",\"reason\":\"The expected 201 status and the response counts of passed, failed and skipped results are not stated in the requirements, nor is it stated that skipped tests count as results.\"}]}"
+}

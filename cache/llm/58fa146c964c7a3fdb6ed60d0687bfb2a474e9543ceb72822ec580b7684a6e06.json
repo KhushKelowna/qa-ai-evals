@@ -1,0 +1,7 @@
+{
+  "key": "58fa146c964c7a3fdb6ed60d0687bfb2a474e9543ceb72822ec580b7684a6e06",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:04:04.766Z",
+  "text": "{\"behaviours\": [{\"behaviour\": 1, \"covered\": true, \"caseIds\": [\"TC-MOB-001\", \"TC-MOB-005\"]}, {\"behaviour\": 2, \"covered\": true, \"caseIds\": [\"TC-MOB-002\", \"TC-MOB-003\"]}], \"unsupportedCases\": [{\"caseId\": \"TC-MOB-001\", \"reason\": \"The requirement does not state that a refresh indicator is shown while data loads.\"}, {\"caseId\": \"TC-MOB-004\", \"reason\": \"The requirement does not state that a failed offline refresh leaves the last updated time unchanged, so this is an added rule.\"}, {\"caseId\": \"TC-MOB-005\", \"reason\": \"The requirement does not state that the last updated time advances after a refresh, so this is an added rule.\"}]}"
+}

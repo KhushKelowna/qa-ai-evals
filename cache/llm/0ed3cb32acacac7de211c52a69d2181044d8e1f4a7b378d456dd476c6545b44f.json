@@ -1,0 +1,7 @@
+{
+  "key": "0ed3cb32acacac7de211c52a69d2181044d8e1f4a7b378d456dd476c6545b44f",
+  "model": "sonnet",
+  "modelUsed": "claude-sonnet-5-5",
+  "createdAt": "2026-12-23T20:02:48.924Z",
+  "text": "{\"behaviours\":[{\"behaviour\":1,\"covered\":true,\"caseIds\":[\"TC-SCORE-001\",\"TC-SCORE-002\"]},{\"behaviour\":2,\"covered\":true,\"caseIds\":[\"TC-SCORE-002\",\"TC-SCORE-004\",\"TC-SCORE-005\",\"TC-SCORE-007\",\"TC-SCORE-008\"]}],\"unsupportedCases\":[{\"caseId\":\"TC-SCORE-001\",\"reason\":\"The expected result that the score is a number from 0 to 100 is a range not stated or implied by the requirements.\"},{\"caseId\":\"TC-SCORE-003\",\"reason\":\"The expected result that the score is a number from 0 to 100 is a range not stated or implied by the requirements.\"},{\"caseId\":\"TC-SCORE-006\",\"reason\":\"The expected result that the score is a number from 0 to 100 is a range not stated or implied by the requirements.\"}]}"
+}
